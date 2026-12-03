@@ -1,0 +1,36 @@
+name: Nouvelle fiche
+description: Proposer un problème à documenter (avec ou sans la solution)
+title: "[Fiche] "
+labels: ["nouvelle-fiche"]
+body:
+  - type: dropdown
+    id: domaine
+    attributes:
+      label: Domaine
+      options: [UTIL, POSTE, MSO, IMP, ADS, ENTRA, NET, LIN, DEB, WEB, BDD, VIRT, DOCK, K8S, CICD, IAC, SEC, SUP, AZ, AWS, GCP, MW, GLPI]
+    validations: { required: true }
+  - type: dropdown
+    id: niveau
+    attributes:
+      label: Niveau
+      options: [N1, N2, N3]
+    validations: { required: true }
+  - type: input
+    id: titre
+    attributes:
+      label: Titre proposé
+      placeholder: "Ex. : « Too many open files » sur un serveur nginx"
+    validations: { required: true }
+  - type: textarea
+    id: symptomes
+    attributes:
+      label: Symptômes et messages d'erreur exacts
+    validations: { required: true }
+  - type: textarea
+    id: solution
+    attributes:
+      label: Diagnostic et solution qui ont fonctionné (si connus)
+  - type: input
+    id: systemes
+    attributes:
+      label: Systèmes et versions concernés
