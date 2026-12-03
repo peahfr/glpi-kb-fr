@@ -3,18 +3,22 @@
 glpi-kb-fr : outil de gestion de la base de connaissances.
 
 Commandes :
-  lint                 Vérifie toutes les fiches (métadonnées, sections, doublons).
-  build                Génère dist/ : CSV (Data Injection), catégories, JSONL (RAG), HTML.
+  lint                 Vérifie toutes les fiches (métadonnées, sections, doublons, renvois).
+  build                Génère dist/ : CSV (GLPI Data Injection + générique), JSONL (RAG),
+                       pages HTML, archives Markdown et HTML.
   stats                Affiche le nombre de fiches par domaine et par niveau.
   new DOMAINE "Titre"  Crée une fiche vide avec le prochain identifiant libre.
-  push                 Importe / met à jour les fiches dans GLPI via l'API REST v1.
+  push --cible OUTIL   Importe / met à jour les fiches dans un outil ITSM :
+                       glpi (défaut), confluence (Jira Service Management), servicenow,
+                       zendesk, freshservice, itop.
 
 Exemples :
   python tools/kb.py lint
   python tools/kb.py build
   python tools/kb.py new LIN "Le serveur ne répond plus en SSH"
-  GLPI_URL=https://glpi.exemple.fr GLPI_APP_TOKEN=xxx GLPI_USER_TOKEN=yyy \
-      python tools/kb.py push --dry-run
+  python tools/kb.py push --cible glpi --dry-run
+  python tools/kb.py push --cible confluence --domaine LIN DEB
+La configuration de chaque outil se fait par variables d'environnement (voir IMPORT.md).
 """
 from __future__ import annotations
 
@@ -23,10 +27,10 @@ import csv
 import datetime as dt
 import html
 import json
-import os
 import re
 import sys
 import unicodedata
+import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -42,7 +46,7 @@ DIST_DIR = ROOT / "dist"
 REPO_URL = "https://github.com/peahfr/glpi-kb-fr"
 LICENCE = "CC BY-SA 4.0"
 
-# Préfixe d'identifiant -> (dossier, catégorie racine GLPI)
+# Préfixe d'identifiant -> (dossier, catégorie racine)
 DOMAINES: dict[str, tuple[str, str]] = {
     "UTIL": ("01-comptes-acces", "Comptes et accès"),
     "POSTE": ("02-poste-windows", "Poste de travail Windows"),
@@ -91,7 +95,20 @@ class Fiche:
     def prefixe(self) -> str:
         return self.id.split("-")[0] if "-" in self.id else ""
 
+    @property
+    def titre(self) -> str:
+        return str(self.meta.get("titre", ""))
 
+    @property
+    def categorie(self) -> str:
+        return str(self.meta.get("categorie", ""))
+
+    @property
+    def chemin_categorie(self) -> list[str]:
+        return [p.strip() for p in self.categorie.split(">")]
+
+
+# --------------------------------------------------------------------------- lecture / vérification
 def slugify(texte: str, maxlen: int = 60) -> str:
     texte = unicodedata.normalize("NFKD", texte).encode("ascii", "ignore").decode()
     texte = re.sub(r"[^a-zA-Z0-9]+", "-", texte).strip("-").lower()
@@ -114,7 +131,7 @@ def charger_fiches() -> list[Fiche]:
     return [lire_fiche(p) for p in sorted(KB_DIR.rglob("*.md"))]
 
 
-def verifier(fiches: list[Fiche]) -> int:
+def verifier(fiches: list[Fiche], afficher: bool = True) -> int:
     ids: dict[str, Path] = {}
     titres: dict[str, Path] = {}
     for f in fiches:
@@ -133,7 +150,7 @@ def verifier(fiches: list[Fiche]) -> int:
             dossier, racine = DOMAINES[mid.group(1)]
             if f.path.parent.name != dossier:
                 f.erreurs.append(f"mauvais dossier : attendu kb/{dossier}/")
-            if not str(m.get("categorie", "")).startswith(racine):
+            if not f.categorie.startswith(racine):
                 f.erreurs.append(f"la catégorie doit commencer par « {racine} »")
         if m.get("niveau") not in NIVEAUX:
             f.erreurs.append(f"niveau invalide : {m.get('niveau')!r} (N1, N2 ou N3)")
@@ -143,6 +160,8 @@ def verifier(fiches: list[Fiche]) -> int:
             f.erreurs.append("mots_cles : au moins 2 mots-clés")
         if not RE_MAJ.match(str(m.get("maj", ""))):
             f.erreurs.append("maj doit être au format AAAA-MM")
+        if len(f.titre) > 160:
+            f.erreurs.append("titre trop long (> 160 caractères, limite de certains outils ITSM)")
         for section in SECTIONS_OBLIGATOIRES:
             if section not in f.corps:
                 f.erreurs.append(f"section manquante : {section}")
@@ -151,7 +170,7 @@ def verifier(fiches: list[Fiche]) -> int:
         if f.id in ids:
             f.erreurs.append(f"id en double avec {ids[f.id].relative_to(ROOT)}")
         ids.setdefault(f.id, f.path)
-        cle_titre = str(m.get("titre", "")).strip().lower()
+        cle_titre = f.titre.strip().lower()
         if cle_titre in titres:
             f.erreurs.append(f"titre en double avec {titres[cle_titre].relative_to(ROOT)}")
         titres.setdefault(cle_titre, f.path)
@@ -166,13 +185,14 @@ def verifier(fiches: list[Fiche]) -> int:
     nb_err = 0
     for f in fiches:
         for e in f.erreurs:
-            print(f"✗ {f.path.relative_to(ROOT)} : {e}")
+            if afficher:
+                print(f"✗ {f.path.relative_to(ROOT)} : {e}")
             nb_err += 1
     return nb_err
 
 
-def rendu_html(f: Fiche) -> str:
-    corps = markdown.markdown(f.corps, extensions=["fenced_code", "tables", "sane_lists"])
+# --------------------------------------------------------------------------- rendus
+def _pied(f: Fiche, br: str, hr: str) -> str:
     m = f.meta
     refs = m.get("references") or []
     refs_html = ""
@@ -186,31 +206,77 @@ def rendu_html(f: Fiche) -> str:
                 items.append(f"<li>{html.escape(r)}</li>")
         refs_html = "<p><strong>Références :</strong></p><ul>" + "".join(items) + "</ul>"
     systemes = ", ".join(map(str, m.get("systemes") or [])) or "—"
-    pied = (
-        "<hr><p><small>"
+    return refs_html + (
+        f"{hr}<p><small>"
         f"<strong>Réf. :</strong> {html.escape(f.id)} · <strong>Niveau :</strong> {m['niveau']} · "
-        f"<strong>Systèmes :</strong> {html.escape(systemes)} · <strong>Mise à jour :</strong> {m['maj']}<br>"
-        f"<strong>Mots-clés :</strong> {html.escape(', '.join(map(str, m['mots_cles'])))}<br>"
+        f"<strong>Systèmes :</strong> {html.escape(systemes)} · <strong>Mise à jour :</strong> {m['maj']}{br}"
+        f"<strong>Mots-clés :</strong> {html.escape(', '.join(map(str, m['mots_cles'])))}{br}"
         f'Fiche issue de <a href="{REPO_URL}">glpi-kb-fr</a> — licence {LICENCE}.'
         "</small></p>"
     )
-    return corps + refs_html + pied
+
+
+def rendu_html(f: Fiche) -> str:
+    """HTML classique (GLPI, Zendesk, Freshservice, ServiceNow, iTop, pages statiques)."""
+    corps = markdown.markdown(f.corps, extensions=["fenced_code", "tables", "sane_lists"])
+    return corps + _pied(f, "<br>", "<hr>")
+
+
+def rendu_xhtml(f: Fiche) -> str:
+    """XHTML bien formé (base du format de stockage Confluence)."""
+    corps = markdown.markdown(f.corps, extensions=["fenced_code", "tables", "sane_lists"], output_format="xhtml")
+    return corps + _pied(f, "<br />", "<hr />")
+
+
+_RE_CODE = re.compile(r'<pre><code(?: class="language-([\w+-]+)")?>(.*?)</code></pre>', re.S)
+_LANGAGES_CONFLUENCE = {"bash": "bash", "sh": "bash", "powershell": "powershell", "cmd": "text", "yaml": "yaml",
+                        "json": "json", "sql": "sql", "python": "py", "hcl": "text", "dockerfile": "text",
+                        "nginx": "text", "vcl": "text", "kusto": "text", "ini": "text", "text": "text"}
+
+
+def rendu_confluence(f: Fiche) -> str:
+    """Format de stockage Confluence : XHTML + macros « code » pour les blocs de commandes."""
+    def macro(m: re.Match) -> str:
+        lang = _LANGAGES_CONFLUENCE.get((m.group(1) or "text").lower(), "text")
+        code = html.unescape(m.group(2)).rstrip("\n").replace("]]>", "]]]]><![CDATA[>")
+        return ('<ac:structured-macro ac:name="code"><ac:parameter ac:name="language">'
+                f'{lang}</ac:parameter><ac:plain-text-body><![CDATA[{code}]]></ac:plain-text-body>'
+                '</ac:structured-macro>')
+    return _RE_CODE.sub(macro, rendu_xhtml(f))
+
+
+def resume(f: Fiche, maxlen: int = 250) -> str:
+    """Résumé en texte brut : premier paragraphe de la section Symptômes."""
+    m = re.search(r"## Symptômes\s*\n+(.+?)(?:\n\s*\n|$)", f.corps, re.S)
+    texte = m.group(1) if m else f.titre
+    texte = re.sub(r"[`*_>#]", "", texte)
+    texte = re.sub(r"\s+", " ", texte).strip()
+    return texte if len(texte) <= maxlen else texte[: maxlen - 1].rsplit(" ", 1)[0] + "…"
+
+
+def etiquettes(f: Fiche) -> list[str]:
+    """Étiquettes sans espace (Confluence, Zendesk, Freshservice)."""
+    e = ["glpi-kb-fr", f.prefixe.lower(), f"niveau-{f.meta['niveau'].lower()}"]
+    if f.meta.get("faq"):
+        e.append("faq")
+    return e
 
 
 def categories_chemins(fiches: list[Fiche]) -> list[str]:
     chemins: set[str] = set()
     for f in fiches:
-        parties = [p.strip() for p in str(f.meta["categorie"]).split(">")]
+        parties = f.chemin_categorie
         for i in range(1, len(parties) + 1):
             chemins.add(" > ".join(parties[:i]))
     return sorted(chemins, key=lambda c: (c.count(">"), c))
 
 
+# --------------------------------------------------------------------------- exports
 def construire(fiches: list[Fiche], prefixe_niveau: bool) -> None:
     DIST_DIR.mkdir(exist_ok=True)
     (DIST_DIR / "html").mkdir(exist_ok=True)
 
-    # 1. Catégories (à importer en premier dans Data Injection)
+    # 1. Catégories (à importer en premier dans GLPI Data Injection)
     with open(DIST_DIR / "categories.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, delimiter=";", quoting=csv.QUOTE_ALL)
         w.writerow(["nom", "parent", "chemin_complet"])
@@ -218,33 +284,65 @@ def construire(fiches: list[Fiche], prefixe_niveau: bool) -> None:
             parties = chemin.split(" > ")
             w.writerow([parties[-1], " > ".join(parties[:-1]), chemin])
 
-    # 2. Fiches pour Data Injection
+    # 2. Fiches pour GLPI Data Injection
     with open(DIST_DIR / "glpi-kb-fr.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, delimiter=";", quoting=csv.QUOTE_ALL)
         w.writerow(["id", "titre", "categorie", "niveau", "faq", "mots_cles", "contenu_html"])
         for f in fiches:
             m = f.meta
-            titre = f"[{m['niveau']}] {m['titre']}" if prefixe_niveau else m["titre"]
-            w.writerow([f.id, titre, m["categorie"], m["niveau"], "1" if m["faq"] else "0",
+            titre = f"[{m['niveau']}] {f.titre}" if prefixe_niveau else f.titre
+            w.writerow([f.id, titre, f.categorie, m["niveau"], "1" if m["faq"] else "0",
                         ", ".join(map(str, m["mots_cles"])), rendu_html(f)])
 
-    # 3. JSONL pour un RAG hors GLPI (Open WebUI, n8n, AnythingLLM…)
+    # 3. CSV générique (import CSV de n'importe quel outil : ServiceNow, Freshservice, TOPdesk, etc.)
+    with open(DIST_DIR / "kb-generique.csv", "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.writer(fh, delimiter=",", quoting=csv.QUOTE_ALL)
+        w.writerow(["id", "titre", "categorie", "sous_categorie", "chemin_categorie", "niveau", "faq",
+                    "mots_cles", "etiquettes", "resume", "contenu_html", "contenu_markdown", "maj", "source"])
+        for f in fiches:
+            c = f.chemin_categorie
+            w.writerow([f.id, f.titre, c[0], " > ".join(c[1:]), f.categorie, f.meta["niveau"],
+                        "oui" if f.meta["faq"] else "non", ", ".join(map(str, f.meta["mots_cles"])),
+                        " ".join(etiquettes(f)), resume(f), rendu_html(f), f.corps, f.meta["maj"],
+                        f"{REPO_URL}/blob/main/{f.path.relative_to(ROOT).as_posix()}"])
+
+    # 4. JSONL pour un RAG hors outil ITSM (Open WebUI, n8n, AnythingLLM…)
     with open(DIST_DIR / "glpi-kb-fr.jsonl", "w", encoding="utf-8") as fh:
         for f in fiches:
             m = f.meta
             fh.write(json.dumps({
-                "id": f.id, "titre": m["titre"], "categorie": m["categorie"],
-                "niveau": m["niveau"], "faq": m["faq"], "mots_cles": m["mots_cles"],
-                "systemes": m.get("systemes") or [], "maj": m["maj"],
-                "contenu_markdown": f.corps, "source": f"{REPO_URL}/blob/main/{f.path.relative_to(ROOT).as_posix()}",
-                "licence": LICENCE,
+                "id": f.id, "titre": f.titre, "categorie": f.categorie, "niveau": m["niveau"],
+                "faq": m["faq"], "mots_cles": m["mots_cles"], "systemes": m.get("systemes") or [],
+                "maj": m["maj"], "resume": resume(f), "contenu_markdown": f.corps,
+                "source": f"{REPO_URL}/blob/main/{f.path.relative_to(ROOT).as_posix()}", "licence": LICENCE,
             }, ensure_ascii=False) + "\n")
 
-    # 4. Pages HTML individuelles (aperçu, copier-coller manuel)
+    # 5. Pages HTML individuelles + index (consultation, wiki, intranet)
     for f in fiches:
-        page = (f"<!DOCTYPE html><html lang=\"fr\"><meta charset=\"utf-8\"><title>{html.escape(f.meta['titre'])}</title>"
-                f"<body><h1>{html.escape(f.meta['titre'])}</h1>{rendu_html(f)}</body></html>")
+        page = (f"<!DOCTYPE html><html lang=\"fr\"><meta charset=\"utf-8\"><title>{html.escape(f.titre)}</title>"
+                f"<body><p><a href=\"index.html\">← Index</a> · {html.escape(f.categorie)}</p>"
+                f"<h1>{html.escape(f.titre)}</h1>{rendu_html(f)}</body></html>")
         (DIST_DIR / "html" / f"{f.id}.html").write_text(page, encoding="utf-8")
+    index, courant = ["<!DOCTYPE html><html lang=\"fr\"><meta charset=\"utf-8\"><title>glpi-kb-fr</title><body>",
+                      f"<h1>glpi-kb-fr — {len(fiches)} fiches</h1>"], None
+    for f in sorted(fiches, key=lambda x: (x.categorie, x.titre)):
+        if f.categorie != courant:
+            index.append(("</ul>" if courant else "") + f"<h2>{html.escape(f.categorie)}</h2><ul>")
+            courant = f.categorie
+        index.append(f'<li><a href="{f.id}.html">{html.escape(f.titre)}</a> <small>({f.meta["niveau"]})</small></li>')
+    index.append("</ul></body></html>")
+    (DIST_DIR / "html" / "index.html").write_text("".join(index), encoding="utf-8")
+
+    # 6. Archives prêtes à importer dans un wiki (Wiki.js, BookStack, Outline, MkDocs…) ou un intranet
+    with zipfile.ZipFile(DIST_DIR / "glpi-kb-fr-markdown.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in fiches:
+            dossier = "/".join(slugify(p, 40) for p in f.chemin_categorie)
+            z.writestr(f"glpi-kb-fr/{dossier}/{f.path.name}", f.path.read_text(encoding="utf-8"))
+        z.write(ROOT / "LICENSE", "glpi-kb-fr/LICENSE")
+    with zipfile.ZipFile(DIST_DIR / "glpi-kb-fr-html.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted((DIST_DIR / "html").glob("*.html")):
+            z.write(p, f"glpi-kb-fr-html/{p.name}")
+        z.write(ROOT / "LICENSE", "glpi-kb-fr-html/LICENSE")
 
     print(f"✓ {len(fiches)} fiches, {len(categories_chemins(fiches))} catégories → {DIST_DIR.relative_to(ROOT)}/")
 
@@ -281,115 +379,29 @@ def nouvelle_fiche(prefixe: str, titre: str) -> Path:
     return chemin
 
 
-# --------------------------------------------------------------------------- API GLPI
-class GlpiApi:
-    """Client minimal pour l'API REST v1 de GLPI (apirest.php)."""
+# --------------------------------------------------------------------------- CLI
+def main(argv: list[str] | None = None) -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from connecteurs import CONNECTEURS, pousser  # noqa: E402
 
-    def __init__(self, url: str, app_token: str, user_token: str, verify: bool = True):
-        import requests  # import tardif : inutile pour lint/build
-        self.r = requests.Session()
-        self.r.verify = verify
-        self.base = url.rstrip("/") + "/apirest.php"
-        self.r.headers.update({"App-Token": app_token, "Content-Type": "application/json"})
-        rep = self.r.get(f"{self.base}/initSession", headers={"Authorization": f"user_token {user_token}"})
-        rep.raise_for_status()
-        self.r.headers["Session-Token"] = rep.json()["session_token"]
-
-    def lister(self, itemtype: str) -> list[dict]:
-        resultat, debut, pas = [], 0, 500
-        while True:
-            rep = self.r.get(f"{self.base}/{itemtype}", params={"range": f"{debut}-{debut + pas - 1}", "expand_dropdowns": "false"})
-            if rep.status_code not in (200, 206):
-                break
-            lot = rep.json()
-            resultat.extend(lot)
-            if rep.status_code == 200 or len(lot) < pas:
-                break
-            debut += pas
-        return resultat
-
-    def creer(self, itemtype: str, data: dict) -> int:
-        rep = self.r.post(f"{self.base}/{itemtype}", json={"input": data})
-        rep.raise_for_status()
-        corps = rep.json()
-        return int(corps["id"] if isinstance(corps, dict) else corps[0]["id"])
-
-    def maj(self, itemtype: str, item_id: int, data: dict) -> None:
-        rep = self.r.put(f"{self.base}/{itemtype}/{item_id}", json={"input": data})
-        rep.raise_for_status()
-
-    def sous_items(self, itemtype: str, item_id: int, sous: str) -> list[dict]:
-        rep = self.r.get(f"{self.base}/{itemtype}/{item_id}/{sous}")
-        return rep.json() if rep.status_code == 200 else []
-
-    def fermer(self) -> None:
-        self.r.get(f"{self.base}/killSession")
-
-
-def pousser(fiches: list[Fiche], args: argparse.Namespace) -> None:
-    url, app, user = os.environ.get("GLPI_URL"), os.environ.get("GLPI_APP_TOKEN"), os.environ.get("GLPI_USER_TOKEN")
-    if not (url and app and user):
-        sys.exit("Définir GLPI_URL, GLPI_APP_TOKEN et GLPI_USER_TOKEN (voir IMPORT.md).")
-    selection = [f for f in fiches if not args.domaine or f.prefixe in args.domaine]
-    print(f"{'[SIMULATION] ' if args.dry_run else ''}{len(selection)} fiches à synchroniser vers {url}")
-    api = GlpiApi(url, app, user, verify=not args.insecure)
-    try:
-        # Catégories : complétées par chemin complet
-        # GLPI 10 peut renvoyer les textes encodés en HTML (&#62;, &#039;) : on les décode pour comparer
-        existantes = {html.unescape(c.get("completename") or ""): c["id"] for c in api.lister("KnowbaseItemCategory")}
-        for chemin in categories_chemins(selection):
-            if chemin in existantes:
-                continue
-            parties = chemin.split(" > ")
-            parent = existantes.get(" > ".join(parties[:-1]), 0) if len(parties) > 1 else 0
-            print(f"  + catégorie {chemin}")
-            existantes[chemin] = -1 if args.dry_run else api.creer(
-                "KnowbaseItemCategory", {"name": parties[-1], "knowbaseitemcategories_id": parent, "is_recursive": 1})
-
-        # Articles : rapprochés par titre exact
-        articles = {html.unescape(a.get("name") or ""): a["id"] for a in api.lister("KnowbaseItem")}
-        crees = maj = 0
-        for f in selection:
-            m = f.meta
-            titre = f"[{m['niveau']}] {m['titre']}" if args.prefixe_niveau else m["titre"]
-            data = {"name": titre, "answer": rendu_html(f), "is_faq": 1 if m["faq"] else 0}
-            if titre in articles:
-                maj += 1
-                if not args.dry_run:
-                    api.maj("KnowbaseItem", articles[titre], data)
-                continue
-            crees += 1
-            print(f"  + {f.id} {titre}")
-            if args.dry_run:
-                continue
-            kid = api.creer("KnowbaseItem", data)
-            api.creer("KnowbaseItem_KnowbaseItemCategory",
-                      {"knowbaseitems_id": kid, "knowbaseitemcategories_id": existantes[m["categorie"]]})
-            # Ciblage : sans cible, l'article reste « non publié »
-            api.creer("Entity_KnowbaseItem", {"knowbaseitems_id": kid, "entities_id": args.entite, "is_recursive": 1})
-        print(f"✓ {crees} créées, {maj} mises à jour{' (simulation)' if args.dry_run else ''}")
-    finally:
-        api.fermer()
-
-
-def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd", required=True)
     sp.add_parser("lint")
     b = sp.add_parser("build")
-    b.add_argument("--prefixe-niveau", action="store_true", help="Préfixer les titres par [N1]/[N2]/[N3]")
-    s = sp.add_parser("stats")
-    s.add_argument("--markdown", action="store_true")
+    b.add_argument("--prefixe-niveau", action="store_true", help="Préfixer les titres GLPI par [N1]/[N2]/[N3]")
+    sp.add_parser("stats")
     n = sp.add_parser("new")
     n.add_argument("domaine")
     n.add_argument("titre")
-    pu = sp.add_parser("push")
-    pu.add_argument("--dry-run", action="store_true", help="Simuler sans rien écrire dans GLPI")
+    pu = sp.add_parser("push", help="Importer dans un outil ITSM")
+    pu.add_argument("--cible", choices=sorted(CONNECTEURS), default="glpi", help="Outil cible (défaut : glpi)")
+    pu.add_argument("--dry-run", action="store_true", help="Simuler sans rien écrire")
     pu.add_argument("--domaine", nargs="*", help="Limiter à certains préfixes (ex. LIN DEB)")
-    pu.add_argument("--entite", type=int, default=0, help="Entité cible (0 = racine, récursif)")
-    pu.add_argument("--prefixe-niveau", action="store_true")
+    pu.add_argument("--brouillon", action="store_true", help="Créer les articles en brouillon (non publiés)")
+    pu.add_argument("--prefixe-niveau", action="store_true", help="Titres préfixés par [N1]/[N2]/[N3]")
+    pu.add_argument("--entite", type=int, default=0, help="GLPI : entité cible (0 = racine, récursif)")
     pu.add_argument("--insecure", action="store_true", help="Ne pas vérifier le certificat TLS (lab uniquement)")
-    args = p.parse_args()
+    args = p.parse_args(argv)
 
     if args.cmd == "new":
         print(f"✓ Fiche créée : {nouvelle_fiche(args.domaine, args.titre).relative_to(ROOT)}")

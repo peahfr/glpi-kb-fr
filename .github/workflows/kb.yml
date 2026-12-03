@@ -27,6 +27,9 @@ jobs:
       - name: Vérification des fiches
         run: python tools/kb.py lint
 
+      - name: Tests (rendus, exports, connecteurs ITSM simulés)
+        run: python -m unittest discover -s tests -v
+
       - name: Génération des exports
         run: python tools/kb.py build
 
@@ -40,19 +43,25 @@ jobs:
           path: |
             dist/glpi-kb-fr.csv
             dist/categories.csv
+            dist/kb-generique.csv
             dist/glpi-kb-fr.jsonl
+            dist/glpi-kb-fr-markdown.zip
+            dist/glpi-kb-fr-html.zip
 
       - name: Joindre les exports à la release (tag v* ou release publiée)
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name || github.ref_name }}
+          FICHIERS: >-
+            dist/glpi-kb-fr.csv dist/categories.csv dist/kb-generique.csv dist/glpi-kb-fr.jsonl
+            dist/glpi-kb-fr-markdown.zip dist/glpi-kb-fr-html.zip
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/glpi-kb-fr.csv dist/categories.csv dist/glpi-kb-fr.jsonl --clobber
+            gh release upload "$TAG" $FICHIERS --clobber
           else
             python tools/kb.py stats > notes.md
-            printf '\n\nImport : voir [IMPORT.md](https://github.com/%s/blob/main/IMPORT.md)\n' "$GITHUB_REPOSITORY" >> notes.md
-            gh release create "$TAG" dist/glpi-kb-fr.csv dist/categories.csv dist/glpi-kb-fr.jsonl \
+            printf '\n\nCompatible GLPI, Jira Service Management (Confluence), ServiceNow, Zendesk, Freshservice, iTop. Import : voir [IMPORT.md](https://github.com/%s/blob/main/IMPORT.md)\n' "$GITHUB_REPOSITORY" >> notes.md
+            gh release create "$TAG" $FICHIERS \
               --title "glpi-kb-fr $TAG" --notes-file notes.md
           fi

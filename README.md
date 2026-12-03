@@ -1,5 +1,7 @@
 # glpi-kb-fr — Base de connaissances IT en français, prête à importer dans GLPI
 
+**Compatible avec** GLPI · Jira Service Management (Confluence) · ServiceNow · Zendesk · Freshservice · iTop — et tout outil via CSV, Markdown ou JSONL.
+
 **337 fiches de dépannage** pour le support N1, l'administration système et réseau (N2) et l'expertise cloud, DevOps et sécurité (N3), rédigées en français, structurées pour la recherche GLPI **et pour l'IA** (GLPI AI, RAG), importables en une commande.
 
 > Une IA de support ne vaut que ce que vaut sa base de connaissances. Sans fiche pertinente, elle ne peut s'appuyer que sur la description du ticket. Ce dépôt existe pour combler ce vide.
@@ -45,6 +47,8 @@ python tools/kb.py push --dry-run     # simulation
 python tools/kb.py push               # import (catégories + articles + ciblage)
 ```
 
+Autre outil ? Même commande avec `--cible confluence | servicenow | zendesk | freshservice | itop` ([guide par outil](IMPORT.md#autres-outils-itsm)).
+
 Pas de Python ? Téléchargez les CSV de la [dernière release](https://github.com/peahfr/glpi-kb-fr/releases/latest) et importez-les avec le plugin **Data Injection**. Tout est détaillé dans [IMPORT.md](IMPORT.md).
 
 ## Format d'une fiche
@@ -65,12 +69,13 @@ Symptômes → Diagnostic → Causes probables → Résolution → Vérification
 | Commande | Rôle |
 |---|---|
 | `python tools/kb.py lint` | vérifie métadonnées, sections, doublons et renvois |
-| `python tools/kb.py build` | génère `dist/` : CSV pour Data Injection, catégories, JSONL pour RAG, pages HTML |
+| `python tools/kb.py build` | génère `dist/` : CSV Data Injection, CSV générique, JSONL pour RAG, pages HTML, archives Markdown et HTML |
 | `python tools/kb.py stats` | tableau des fiches par domaine et niveau |
 | `python tools/kb.py new LIN "Titre"` | crée une fiche à partir du modèle avec le prochain identifiant |
-| `python tools/kb.py push` | importe / met à jour dans GLPI via l'API REST |
+| `python tools/kb.py push --cible …` | importe / met à jour dans GLPI (défaut), Confluence/JSM, ServiceNow, Zendesk, Freshservice ou iTop |
+| `python -m unittest discover -s tests` | tests hors ligne : rendus, exports et connecteurs contre des API simulées |
 
-La CI GitHub Actions vérifie chaque contribution ; publier une release (ou pousser un tag `vX.Y.Z`) y joint automatiquement les exports CSV et JSONL.
+La CI GitHub Actions vérifie chaque contribution (lint + tests) ; publier une release (ou pousser un tag `vX.Y.Z`) y joint automatiquement tous les exports.
 
 ## Utiliser la base avec une IA
 

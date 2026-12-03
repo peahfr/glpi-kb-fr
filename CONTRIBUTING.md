@@ -48,9 +48,14 @@ Pour renvoyer vers une autre fiche, écrivez simplement son identifiant (ex. « 
 ```bash
 python tools/kb.py lint      # métadonnées, sections, doublons, renvois
 python tools/kb.py build     # génère les exports
+python -m unittest discover -s tests   # rendus (dont XHTML Confluence) et connecteurs ITSM simulés
 ```
 
 La CI exécute les mêmes vérifications sur chaque pull request.
+
+## Ajouter un connecteur ITSM
+
+Créez `tools/connecteurs/<outil>.py` : une classe dérivée de `Connecteur` (voir `base.py`) avec ses `variables` d'environnement et quatre méthodes (`preparer_categories`, `articles_existants`, `creer`, `mettre_a_jour`), déclarez-la dans `connecteurs/__init__.py`, puis ajoutez un faux serveur dans `tests/faux_serveurs.py` et un test d'idempotence (deux imports successifs = aucun doublon). Indiquez dans la PR sur quelle version réelle de l'outil vous l'avez essayé.
 
 ## Proposer sans coder
 
