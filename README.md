@@ -1,0 +1,93 @@
+# glpi-kb-fr — Base de connaissances IT en français, prête à importer dans GLPI
+
+**337 fiches de dépannage** pour le support N1, l'administration système et réseau (N2) et l'expertise cloud, DevOps et sécurité (N3), rédigées en français, structurées pour la recherche GLPI **et pour l'IA** (GLPI AI, RAG), importables en une commande.
+
+> Une IA de support ne vaut que ce que vaut sa base de connaissances. Sans fiche pertinente, elle ne peut s'appuyer que sur la description du ticket. Ce dépôt existe pour combler ce vide.
+
+## Contenu
+
+| Domaine | N1 | N2 | N3 | Total |
+|---|---:|---:|---:|---:|
+| Comptes et accès | 9 | 3 | 0 | 12 |
+| Poste de travail Windows | 11 | 7 | 0 | 18 |
+| Microsoft 365 (utilisateurs) | 17 | 0 | 0 | 17 |
+| Impression et périphériques | 7 | 3 | 0 | 10 |
+| Windows Server et Active Directory | 0 | 15 | 3 | 18 |
+| Microsoft 365, Entra ID et Intune (administration) | 0 | 11 | 0 | 11 |
+| Réseau | 0 | 17 | 11 | 28 |
+| Linux | 0 | 30 | 0 | 30 |
+| Debian et Ubuntu | 0 | 15 | 0 | 15 |
+| Serveurs web et certificats | 0 | 10 | 0 | 10 |
+| Bases de données | 0 | 7 | 5 | 12 |
+| Virtualisation et sauvegarde | 1 | 9 | 2 | 12 |
+| Conteneurs (Docker / Podman) | 0 | 0 | 10 | 10 |
+| Kubernetes (dont OpenShift) | 0 | 0 | 23 | 23 |
+| CI/CD (GitHub Actions, GitLab CI, Azure DevOps, Jenkins, Argo CD) | 0 | 1 | 17 | 18 |
+| Infrastructure as Code (Terraform, Ansible, AWX, Vault) | 0 | 0 | 10 | 10 |
+| Sécurité et réponse à incident | 3 | 9 | 5 | 17 |
+| Supervision (Prometheus, Grafana, Zabbix, Datadog, Dynatrace) | 0 | 10 | 0 | 10 |
+| Microsoft Azure | 0 | 13 | 3 | 16 |
+| Amazon Web Services | 0 | 12 | 4 | 16 |
+| Google Cloud | 0 | 4 | 1 | 5 |
+| Middleware (Redis, Varnish, HAProxy, Tomcat, Elasticsearch, Kafka) | 0 | 0 | 10 | 10 |
+| GLPI (dont GLPI AI avec une IA locale) | 0 | 8 | 1 | 9 |
+| **Total** | **48** | **184** | **105** | **337** |
+
+Et une [feuille de route](ROADMAP.md) de plus de 150 fiches à venir : la base est faite pour grandir.
+
+## Démarrage rapide
+
+```bash
+git clone https://github.com/peahfr/glpi-kb-fr && cd glpi-kb-fr
+pip install -r requirements.txt
+export GLPI_URL=https://glpi.entreprise.local GLPI_APP_TOKEN=… GLPI_USER_TOKEN=…
+python tools/kb.py push --dry-run     # simulation
+python tools/kb.py push               # import (catégories + articles + ciblage)
+```
+
+Pas de Python ? Téléchargez les CSV de la [dernière release](https://github.com/peahfr/glpi-kb-fr/releases/latest) et importez-les avec le plugin **Data Injection**. Tout est détaillé dans [IMPORT.md](IMPORT.md).
+
+## Format d'une fiche
+
+Chaque fiche est un fichier Markdown avec des métadonnées, toujours structurée de la même façon :
+
+```
+Symptômes → Diagnostic → Causes probables → Résolution → Vérification → Escalader si
+```
+
+- **Messages d'erreur exacts** dans les symptômes et les mots-clés : la recherche GLPI et la recherche sémantique les retrouvent.
+- **Commandes prêtes à l'emploi** (PowerShell, Bash, kubectl, az, aws, gcloud…).
+- **Niveau** (N1/N2/N3) et **FAQ** : les fiches marquées FAQ sont rédigées pour les utilisateurs finaux.
+- **Renvois** entre fiches (ex. « voir UTIL-002 »), vérifiés automatiquement.
+
+## Outils
+
+| Commande | Rôle |
+|---|---|
+| `python tools/kb.py lint` | vérifie métadonnées, sections, doublons et renvois |
+| `python tools/kb.py build` | génère `dist/` : CSV pour Data Injection, catégories, JSONL pour RAG, pages HTML |
+| `python tools/kb.py stats` | tableau des fiches par domaine et niveau |
+| `python tools/kb.py new LIN "Titre"` | crée une fiche à partir du modèle avec le prochain identifiant |
+| `python tools/kb.py push` | importe / met à jour dans GLPI via l'API REST |
+
+La CI GitHub Actions vérifie chaque contribution ; pousser un tag `vX.Y.Z` publie une release avec les exports CSV et JSONL.
+
+## Utiliser la base avec une IA
+
+- **GLPI AI** : une fois importées, les fiches servent de contexte aux suggestions de résolution et au chat. Pour une IA 100 % locale (Ollama), voir la fiche [GLPI-001](kb/23-glpi/).
+- **Hors GLPI** : `dist/glpi-kb-fr.jsonl` s'indexe directement dans Open WebUI, AnythingLLM, n8n ou tout pipeline RAG.
+
+## Contribuer
+
+Une fiche manque ? Une commande est obsolète ? Voir [CONTRIBUTING.md](CONTRIBUTING.md) — ou ouvrez simplement une issue « Nouvelle fiche » avec le problème et la solution qui a marché pour vous.
+
+## Avertissement
+
+Ces fiches sont fournies sans garantie. Testez toujours une procédure hors production, adaptez-la à votre contexte et respectez vos procédures internes de changement et de sécurité.
+
+## Licence
+
+- Contenu des fiches (`kb/`, `templates/`, documentation) : [CC BY-SA 4.0](LICENSE) — réutilisation libre, y compris commerciale, avec attribution et partage dans les mêmes conditions.
+- Code (`tools/`, CI) : [MIT](LICENSE-CODE).
+
+Les fiches sont rédigées en propre ; les documentations officielles citées en références restent la propriété de leurs auteurs.
