@@ -70,7 +70,7 @@ Symptômes → Diagnostic → Causes probables → Résolution → Vérification
 | `python tools/kb.py new LIN "Titre"` | crée une fiche à partir du modèle avec le prochain identifiant |
 | `python tools/kb.py push` | importe / met à jour dans GLPI via l'API REST |
 
-La CI GitHub Actions vérifie chaque contribution ; pousser un tag `vX.Y.Z` publie une release avec les exports CSV et JSONL.
+La CI GitHub Actions vérifie chaque contribution ; publier une release (ou pousser un tag `vX.Y.Z`) y joint automatiquement les exports CSV et JSONL.
 
 ## Utiliser la base avec une IA
 
