@@ -12788,6 +12788,97 @@ curl -s -o /dev/null -w '%{http_code}\n' http://srv-ia.entreprise.local:8000/v1/
 <p>Une restauration sur un serveur de test affiche les tickets, les documents joints et permet la connexion LDAP.</p>
 <h2>Escalader si</h2>
 <p>Restauration vers une version plus récente : restaurer d'abord à l'identique, puis suivre la procédure de mise à jour (GLPI-007).</p><p><strong>Références :</strong></p><ul><li><a href=""https://glpi-install.readthedocs.io/fr/latest/"">https://glpi-install.readthedocs.io/fr/latest/</a></li></ul><hr><p><small><strong>Réf. :</strong> GLPI-014 · <strong>Niveau :</strong> N2 · <strong>Systèmes :</strong> GLPI 10 / 11, MariaDB, MySQL · <strong>Mise à jour :</strong> 2026-12<br><strong>Mots-clés :</strong> GLPI, sauvegarde, restauration, mysqldump, files, config, marketplace, migration serveur<br>Fiche issue de <a href=""https://github.com/peahfr/glpi-kb-fr"">glpi-kb-fr</a> — licence CC BY-SA 4.0.</small></p>"
+"GLPI-015";"Assistant IA interne sans abonnement GLPI Network : vLLM, Open WebUI et glpi-kb-fr";"GLPI > GLPI AI";"N3";"0";"Open WebUI, vLLM, assistant IA, RAG, base de connaissances, GLPI API, sans GLPI Network, IA locale, souveraineté";"<h2>Symptômes</h2>
+<p>Vous voulez donner aux techniciens un assistant IA qui connaît vos procédures et sait lire un ticket GLPI, <strong>sans abonnement GLPI Network</strong> (prérequis du plugin officiel GLPI AI, GLPI-010) et sans envoyer de données hors de l'entreprise.</p>
+<h2>Diagnostic</h2>
+<p>Architecture proposée, entièrement interne :</p>
+<table>
+<thead>
+<tr>
+<th>Brique</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>vLLM</strong> (GLPI-010, étapes 1 à 5)</td>
+<td>sert le modèle de chat (Ministral 3) et le modèle d'embeddings (BGE-M3) via une API compatible OpenAI</td>
+</tr>
+<tr>
+<td><strong>Open WebUI</strong></td>
+<td>interface de chat pour les techniciens, base de connaissances (RAG), gestion des comptes</td>
+</tr>
+<tr>
+<td><strong>glpi-kb-fr</strong></td>
+<td>la base de connaissances, importée dans Open WebUI (export Markdown)</td>
+</tr>
+<tr>
+<td><strong>Outil GLPI</strong> (<code>integrations/openwebui/outil_glpi.py</code> du dépôt)</td>
+<td>permet à l'assistant de lire un ticket par l'API REST de GLPI, en lecture seule</td>
+</tr>
+</tbody>
+</table>
+<p>Ce que l'on perd par rapport au plugin officiel : l'assistant n'est pas <strong>dans</strong> l'écran du ticket (c'est un onglet à côté), il n'y a pas d'indexation sémantique des tickets ni de suggestion automatique de catégorie à la création. Ce que l'on gagne : aucun abonnement, et un assistant utilisable aussi hors de GLPI.</p>
+<p>Licence : Open WebUI est gratuit, y compris en entreprise, tant que sa marque reste visible (licence BSD-3 avec clause de marque depuis la version 0.6.6, non reconnue comme open source par l'OSI selon l'éditeur). Si une licence OSI est exigée, LibreChat ou AnythingLLM (MIT) remplissent le même rôle.</p>
+<h2>Résolution</h2>
+<ol>
+<li>
+<p><strong>vLLM</strong> : déployer les deux services et la clé d'API comme dans GLPI-010 (étapes 1 à 5). Autoriser le serveur Open WebUI sur les ports 8000 et 8001 dans le pare-feu du serveur IA.</p>
+</li>
+<li>
+<p><strong>Open WebUI</strong> (Docker Compose, sur un serveur interne) :</p>
+</li>
+</ol>
+<pre><code class=""language-yaml"">services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main   # épingler une version précise en production
+    restart: unless-stopped
+    ports:
+      - &quot;127.0.0.1:3000:8080&quot;                   # publié derrière un reverse proxy HTTPS (WEB-011)
+    environment:
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY}
+      ENABLE_SIGNUP: &quot;false&quot;
+      ENABLE_OLLAMA_API: &quot;false&quot;
+      OPENAI_API_BASE_URL: http://srv-ia.entreprise.local:8000/v1
+      OPENAI_API_KEY: ${VLLM_API_KEY}
+      RAG_EMBEDDING_ENGINE: openai
+      RAG_OPENAI_API_BASE_URL: http://srv-ia.entreprise.local:8001/v1
+      RAG_OPENAI_API_KEY: ${VLLM_API_KEY}
+      RAG_EMBEDDING_MODEL: bge-m3
+    volumes:
+      - open-webui:/app/backend/data
+volumes:
+  open-webui:
+</code></pre>
+<p>Les secrets vont dans un fichier <code>.env</code> non versionné (<code>WEBUI_SECRET_KEY</code>, <code>VLLM_API_KEY</code>). Attention : au premier démarrage, Open WebUI enregistre une partie de ces réglages dans sa base ; les modifications ultérieures se font ensuite dans l'interface d'administration (ou avec <code>ENABLE_PERSISTENT_CONFIG=false</code>).</p>
+<ol start=""3"">
+<li>
+<p><strong>Premier compte</strong> : le premier utilisateur créé devient administrateur. Le créer immédiatement, puis brancher l'authentification de l'entreprise (LDAP / Active Directory ou Entra ID, prises en charge par Open WebUI) et réserver l'accès au groupe des techniciens.</p>
+</li>
+<li>
+<p><strong>Base de connaissances</strong> : télécharger <code>glpi-kb-fr-markdown.zip</code> depuis la dernière release (ou une sélection depuis le <a href=""https://peahfr.github.io/glpi-kb-fr/"">sélecteur</a>), l'extraire, puis dans Open WebUI : <em>Espace de travail › Connaissances › Créer</em>, nommer « glpi-kb-fr », et téléverser le dossier. Les fiches sont découpées et indexées avec BGE-M3.</p>
+</li>
+<li>
+<p><strong>Outil GLPI</strong> (facultatif, pour lire les tickets) :
+   - dans GLPI : <em>Configuration › Générales › API</em> : activer l'API REST et la connexion par jeton ; créer un <strong>client API</strong> limité à l'adresse IP du serveur Open WebUI (il fournit l'App-Token) ;
+   - créer un compte de service avec un profil <strong>en lecture seule</strong> sur les tickets (et les entités voulues), et générer son jeton d'API ;
+   - dans Open WebUI : <em>Espace de travail › Outils › Créer</em>, coller le contenu de <code>integrations/openwebui/outil_glpi.py</code>, enregistrer, puis renseigner l'URL de GLPI et les deux jetons dans ses réglages (<em>Valves</em>). Les outils exécutent du code Python sur le serveur : n'installer que du code relu.</p>
+</li>
+<li>
+<p><strong>Modèle « Assistant support »</strong> : <em>Espace de travail › Modèles › Créer</em> : modèle de base <code>ministral</code>, connaissance « glpi-kb-fr » attachée, outil GLPI activé, et une consigne système, par exemple : « Tu assistes les techniciens du support. Réponds en français, appuie-toi d'abord sur la base de connaissances et cite l'identifiant de la fiche utilisée (ex. NET-010). Si un numéro de ticket est donné, lis-le avec l'outil GLPI. Si tu ne sais pas, dis-le. » Partager le modèle avec le groupe des techniciens.</p>
+</li>
+<li>
+<p><strong>Mises à jour de la base</strong> : à chaque nouvelle release, remplacer les fichiers de la connaissance (ou recréer la collection).</p>
+</li>
+</ol>
+<h2>Vérification</h2>
+<ul>
+<li>« Comment débloquer un compte AD verrouillé ? » : la réponse suit la fiche UTIL-001 et la cite.</li>
+<li>« Résume le ticket 4127 et propose une piste » : l'assistant lit le ticket via l'outil (son appel apparaît dans la réponse) et s'appuie sur une fiche.</li>
+<li>Depuis un poste non autorisé, les ports de vLLM ne répondent pas ; le compte GLPI de l'outil ne peut rien modifier.</li>
+</ul>
+<h2>Escalader si</h2>
+<p>Les réponses n'utilisent pas la base : vérifier que la connaissance est bien attachée au modèle et que l'indexation est terminée (paramètres <em>Documents</em> de l'administration). Plusieurs dizaines d'utilisateurs simultanés : dimensionner la carte graphique (ou passer au 14B sur une carte plus grande) et superviser vLLM.</p><p><strong>Références :</strong></p><ul><li><a href=""https://docs.openwebui.com"">https://docs.openwebui.com</a></li><li><a href=""https://docs.openwebui.com/license/"">https://docs.openwebui.com/license/</a></li><li><a href=""https://docs.vllm.ai"">https://docs.vllm.ai</a></li><li><a href=""https://github.com/peahfr/glpi-kb-fr/tree/main/integrations/openwebui"">https://github.com/peahfr/glpi-kb-fr/tree/main/integrations/openwebui</a></li></ul><hr><p><small><strong>Réf. :</strong> GLPI-015 · <strong>Niveau :</strong> N3 · <strong>Systèmes :</strong> Open WebUI, vLLM, GLPI 10 / 11 / 12, Docker · <strong>Mise à jour :</strong> 2026-12<br><strong>Mots-clés :</strong> Open WebUI, vLLM, assistant IA, RAG, base de connaissances, GLPI API, sans GLPI Network, IA locale, souveraineté<br>Fiche issue de <a href=""https://github.com/peahfr/glpi-kb-fr"">glpi-kb-fr</a> — licence CC BY-SA 4.0.</small></p>"
 "FW-001";"FortiGate : tracer un flux bloqué avec diagnose debug flow";"Pare-feu > Fortinet FortiGate";"N2";"0";"FortiGate, FortiOS, diagnose debug flow, policy 0, implicit deny, flux bloqué, reverse path check fail";"<h2>Symptômes</h2>
 <p>Une application n'arrive pas à joindre un serveur à travers le FortiGate (<em>timeout</em>), alors qu'une règle semble l'autoriser. Les journaux GUI sont vides ou peu clairs.</p>
 <h2>Diagnostic</h2>

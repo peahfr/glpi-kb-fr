@@ -2,7 +2,7 @@
 
 **Compatible avec** GLPI · Jira Service Management (Confluence) · ServiceNow · Zendesk · Freshservice · iTop — et tout outil via CSV, Markdown ou JSONL.
 
-**548 fiches de dépannage** pour le support N1, l'administration système et réseau (N2) et l'expertise cloud, DevOps et sécurité (N3), rédigées en français, structurées pour la recherche GLPI **et pour l'IA** (GLPI AI, RAG), importables en une commande.
+**549 fiches de dépannage** pour le support N1, l'administration système et réseau (N2) et l'expertise cloud, DevOps et sécurité (N3), rédigées en français, structurées pour la recherche GLPI **et pour l'IA** (GLPI AI, RAG), importables en une commande.
 
 > Une IA de support ne vaut que ce que vaut sa base de connaissances. Sans fiche pertinente, elle ne peut s'appuyer que sur la description du ticket. Ce dépôt existe pour combler ce vide.
 
@@ -33,14 +33,14 @@
 | Amazon Web Services | 0 | 17 | 5 | 22 |
 | Google Cloud | 0 | 8 | 2 | 10 |
 | Middleware (Redis, RabbitMQ, Kafka, Elasticsearch, Tomcat, Keycloak…) | 0 | 3 | 11 | 14 |
-| GLPI (dont GLPI AI avec une IA locale : Ollama ou vLLM) | 0 | 11 | 3 | 14 |
-| **Total** | **79** | **306** | **163** | **548** |
+| GLPI (dont IA locale : Ollama, vLLM, Open WebUI sans GLPI Network) | 0 | 11 | 4 | 15 |
+| **Total** | **79** | **306** | **164** | **549** |
 
 Et une [feuille de route](ROADMAP.md) de près de 90 fiches à venir : la base est faite pour grandir.
 
 ## Choisir uniquement ses fiches : le sélecteur web
 
-Toutes les DSI n'ont pas besoin des 548 fiches. Le **sélecteur** permet de cocher uniquement vos technologies (par exemple Fortinet mais pas Palo Alto, VMware mais pas Proxmox), vos niveaux (N1, N2, N3) et les fiches FAQ, de prévisualiser chaque fiche, puis d'exporter pour votre outil.
+Toutes les DSI n'ont pas besoin des 549 fiches. Le **sélecteur** permet de cocher uniquement vos technologies (par exemple Fortinet mais pas Palo Alto, VMware mais pas Proxmox), vos niveaux (N1, N2, N3) et les fiches FAQ, de prévisualiser chaque fiche, puis d'exporter pour votre outil.
 
 👉 **[Ouvrir le sélecteur en ligne](https://peahfr.github.io/glpi-kb-fr/)**, ou téléchargez `glpi-kb-fr-selecteur.html` depuis la [dernière release](https://github.com/peahfr/glpi-kb-fr/releases/latest) et ouvrez-le dans votre navigateur, même sans accès Internet.
 
@@ -96,7 +96,7 @@ La CI GitHub Actions vérifie chaque contribution (lint + tests) ; publier une r
 
 ## Utiliser la base avec une IA
 
-- **GLPI AI** : une fois importées, les fiches servent de contexte aux suggestions de résolution et au chat. Pour une IA 100 % locale, voir les fiches [GLPI-001](kb/23-glpi/) (Ollama) et GLPI-010 (vLLM).
+- **GLPI AI** : une fois importées, les fiches servent de contexte aux suggestions de résolution et au chat. Pour une IA 100 % locale, voir les fiches [GLPI-001](kb/23-glpi/) (Ollama), GLPI-010 (vLLM) et GLPI-015 (Open WebUI, sans abonnement GLPI Network).
 - **Hors GLPI** : `dist/glpi-kb-fr.jsonl` s'indexe directement dans Open WebUI, AnythingLLM, n8n ou tout pipeline RAG.
 
 ## Contribuer
