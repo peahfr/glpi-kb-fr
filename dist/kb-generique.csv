@@ -19718,21 +19718,22 @@ Un producteur et un consommateur de test fonctionnent depuis le réseau client (
 
 Authentification SASL/ACL refusée : vérifier les comptes et ACL Kafka avec l'équipe qui administre le cluster.
 ","2026-12","https://github.com/peahfr/glpi-kb-fr/blob/main/kb/22-middleware/MW-010-kafka-les-clients-n-arrivent-pas-a-se-connecter-advertised-l.md"
-"GLPI-001","Brancher GLPI AI sur une IA locale (Ollama) hébergée en interne","GLPI","GLPI AI","GLPI > GLPI AI","N2","non","GLPI AI, Ollama, IA locale, LLM interne, embeddings, bge-m3, souveraineté, RGPD, plugin glpiai","glpi-kb-fr glpi niveau-n2","Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de résolution s'appuyant sur la base de connaissances, classification, recherche de tickets similaires) sans envoyer les tickets à un fournisseur externe.","<h2>Symptômes</h2>
+"GLPI-001","Brancher GLPI AI sur une IA locale (Ollama) hébergée en interne","GLPI","GLPI AI","GLPI > GLPI AI","N2","non","GLPI AI, Ollama, IA locale, LLM interne, embeddings, bge-m3, Ministral, Mistral, souveraineté, RGPD, plugin glpiai","glpi-kb-fr glpi niveau-n2","Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de résolution s'appuyant sur la base de connaissances, classification, recherche de tickets similaires) sans envoyer les tickets à un fournisseur externe.","<h2>Symptômes</h2>
 <p>Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de résolution s'appuyant sur la base de connaissances, classification, recherche de tickets similaires) <strong>sans envoyer les tickets à un fournisseur externe</strong>.</p>
 <h2>Diagnostic</h2>
 <p>Prérequis à vérifier :
 1. GLPI 11 ou 12 et le plugin <strong>GLPI AI</strong> (disponible avec un abonnement GLPI Network).
 2. Avec le fournisseur <strong>Ollama</strong>, la documentation du plugin indique que le chat, les actions et les embeddings (recherche par le sens) fonctionnent ; le traitement par lot et la dictée ne sont pas disponibles.
-3. Un serveur pour l'IA : une carte graphique de 16 Go de VRAM permet de faire tourner confortablement des modèles de 12 à 20 milliards de paramètres ; les embeddings tournent même sans GPU.</p>
+3. Un serveur pour l'IA : une carte graphique de 16 Go de VRAM (ex. RTX 5060 Ti 16 Go, 180 W) fait tourner confortablement un modèle de 12 à 20 milliards de paramètres en laissant de la place au contexte ; les embeddings tournent même sans GPU. Le modèle doit tenir <strong>entièrement</strong> en VRAM, sinon les réponses deviennent très lentes.</p>
 <h2>Résolution</h2>
 <ol>
 <li><strong>Installer Ollama</strong> sur le serveur IA (Linux) et télécharger les modèles :</li>
 </ol>
 <pre><code class=""language-bash"">curl -fsSL https://ollama.com/install.sh | sh
-ollama pull gpt-oss:20b        # chat et rédaction (ou un modèle 14B bon en français)
-ollama pull qwen3:8b           # petit modèle rapide pour résumés et classification
+ollama pull ministral-3:14b    # chat et rédaction : Mistral AI, très bon en français, Apache 2.0 (~9 Go)
+ollama pull ministral-3:8b     # petit modèle rapide pour résumés et classification (~6 Go)
 ollama pull bge-m3             # embeddings multilingues (recherche par le sens)
+# alternatives sur 16 Go : gemma4:12b, gpt-oss:20b
 </code></pre>
 <ol start=""2"">
 <li><strong>Exposer Ollama au seul serveur GLPI</strong> : <code>systemctl edit ollama</code> puis <code>[Service]</code> / <code>Environment=""OLLAMA_HOST=0.0.0.0:11434""</code>, redémarrer, et filtrer le port 11434 au pare-feu pour n'autoriser que l'IP de GLPI (Ollama n'a pas d'authentification native : ne jamais l'exposer plus largement ; sinon placer un reverse proxy avec authentification et TLS).</li>
@@ -19740,12 +19741,13 @@ ollama pull bge-m3             # embeddings multilingues (recherche par le sens)
 <li>Activer les fonctions voulues et les <strong>profils</strong> autorisés (commencer par un groupe pilote de techniciens).</li>
 <li><strong>Dimensionner PHP-FPM</strong> : chaque appel au modèle occupe un worker pendant la génération (WEB-008), et désactiver le buffering pour le streaming (nginx : <code>fastcgi_buffering off;</code>, <code>gzip off;</code> sur les chemins du plugin).</li>
 <li>Infrastructure sans accès Internet : la tâche automatique <code>updateModelsDevCatalog</code> a besoin d'un accès HTTPS sortant ; la désactiver ou autoriser le flux.</li>
+<li>Le plugin propose aussi un mode « API compatible OpenAI » : un serveur vLLM interne convient si vous préférez cette pile à Ollama (plus de requêtes simultanées).</li>
 <li><strong>Alimenter la base de connaissances</strong> (GLPI-002) : sans article pertinent, l'IA ne peut s'appuyer que sur la description du ticket.</li>
 </ol>
 <h2>Vérification</h2>
 <p>Sur un ticket test, « Résumer » et le chat fonctionnent ; la réponse cite un article de la base de connaissances quand il existe. Côté serveur IA, <code>ollama ps</code> montre le modèle chargé.</p>
 <h2>Escalader si</h2>
-<p>Temps de réponse trop longs : vérifier que le modèle tient entièrement en VRAM (<code>ollama ps</code>, colonne <em>PROCESSOR</em> à 100 % GPU), sinon choisir un modèle plus petit ou ajouter de la mémoire graphique.</p><p><strong>Références :</strong></p><ul><li><a href=""https://help.glpi-project.org/faq/plugins/glpi-ai"">https://help.glpi-project.org/faq/plugins/glpi-ai</a></li><li><a href=""https://ollama.com"">https://ollama.com</a></li></ul><hr><p><small><strong>Réf. :</strong> GLPI-001 · <strong>Niveau :</strong> N2 · <strong>Systèmes :</strong> GLPI 11/12, plugin GLPI AI 2.x, Ollama, Ubuntu 24.04 / Debian 13 · <strong>Mise à jour :</strong> 2026-12<br><strong>Mots-clés :</strong> GLPI AI, Ollama, IA locale, LLM interne, embeddings, bge-m3, souveraineté, RGPD, plugin glpiai<br>Fiche issue de <a href=""https://github.com/peahfr/glpi-kb-fr"">glpi-kb-fr</a> — licence CC BY-SA 4.0.</small></p>","## Symptômes
+<p>Temps de réponse trop longs : vérifier que le modèle tient entièrement en VRAM (<code>ollama ps</code>, colonne <em>PROCESSOR</em> à 100 % GPU), sinon choisir un modèle plus petit (<code>ministral-3:8b</code>) ou ajouter de la mémoire graphique. Deux modèles chargés en même temps (chat + petit modèle) doivent tenir ensemble : réglez <code>OLLAMA_MAX_LOADED_MODELS</code> ou utilisez le même modèle pour les deux rôles.</p><p><strong>Références :</strong></p><ul><li><a href=""https://help.glpi-project.org/faq/plugins/glpi-ai"">https://help.glpi-project.org/faq/plugins/glpi-ai</a></li><li><a href=""https://ollama.com"">https://ollama.com</a></li></ul><hr><p><small><strong>Réf. :</strong> GLPI-001 · <strong>Niveau :</strong> N2 · <strong>Systèmes :</strong> GLPI 11/12, plugin GLPI AI 2.x, Ollama, Ubuntu 24.04 / Debian 13 · <strong>Mise à jour :</strong> 2026-12<br><strong>Mots-clés :</strong> GLPI AI, Ollama, IA locale, LLM interne, embeddings, bge-m3, Ministral, Mistral, souveraineté, RGPD, plugin glpiai<br>Fiche issue de <a href=""https://github.com/peahfr/glpi-kb-fr"">glpi-kb-fr</a> — licence CC BY-SA 4.0.</small></p>","## Symptômes
 
 Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de résolution s'appuyant sur la base de connaissances, classification, recherche de tickets similaires) **sans envoyer les tickets à un fournisseur externe**.
 
@@ -19754,7 +19756,7 @@ Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de ré
 Prérequis à vérifier :
 1. GLPI 11 ou 12 et le plugin **GLPI AI** (disponible avec un abonnement GLPI Network).
 2. Avec le fournisseur **Ollama**, la documentation du plugin indique que le chat, les actions et les embeddings (recherche par le sens) fonctionnent ; le traitement par lot et la dictée ne sont pas disponibles.
-3. Un serveur pour l'IA : une carte graphique de 16 Go de VRAM permet de faire tourner confortablement des modèles de 12 à 20 milliards de paramètres ; les embeddings tournent même sans GPU.
+3. Un serveur pour l'IA : une carte graphique de 16 Go de VRAM (ex. RTX 5060 Ti 16 Go, 180 W) fait tourner confortablement un modèle de 12 à 20 milliards de paramètres en laissant de la place au contexte ; les embeddings tournent même sans GPU. Le modèle doit tenir **entièrement** en VRAM, sinon les réponses deviennent très lentes.
 
 ## Résolution
 
@@ -19762,9 +19764,10 @@ Prérequis à vérifier :
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
-ollama pull gpt-oss:20b        # chat et rédaction (ou un modèle 14B bon en français)
-ollama pull qwen3:8b           # petit modèle rapide pour résumés et classification
+ollama pull ministral-3:14b    # chat et rédaction : Mistral AI, très bon en français, Apache 2.0 (~9 Go)
+ollama pull ministral-3:8b     # petit modèle rapide pour résumés et classification (~6 Go)
 ollama pull bge-m3             # embeddings multilingues (recherche par le sens)
+# alternatives sur 16 Go : gemma4:12b, gpt-oss:20b
 ```
 
 2. **Exposer Ollama au seul serveur GLPI** : `systemctl edit ollama` puis `[Service]` / `Environment=""OLLAMA_HOST=0.0.0.0:11434""`, redémarrer, et filtrer le port 11434 au pare-feu pour n'autoriser que l'IP de GLPI (Ollama n'a pas d'authentification native : ne jamais l'exposer plus largement ; sinon placer un reverse proxy avec authentification et TLS).
@@ -19772,7 +19775,8 @@ ollama pull bge-m3             # embeddings multilingues (recherche par le sens)
 4. Activer les fonctions voulues et les **profils** autorisés (commencer par un groupe pilote de techniciens).
 5. **Dimensionner PHP-FPM** : chaque appel au modèle occupe un worker pendant la génération (WEB-008), et désactiver le buffering pour le streaming (nginx : `fastcgi_buffering off;`, `gzip off;` sur les chemins du plugin).
 6. Infrastructure sans accès Internet : la tâche automatique `updateModelsDevCatalog` a besoin d'un accès HTTPS sortant ; la désactiver ou autoriser le flux.
-7. **Alimenter la base de connaissances** (GLPI-002) : sans article pertinent, l'IA ne peut s'appuyer que sur la description du ticket.
+7. Le plugin propose aussi un mode « API compatible OpenAI » : un serveur vLLM interne convient si vous préférez cette pile à Ollama (plus de requêtes simultanées).
+8. **Alimenter la base de connaissances** (GLPI-002) : sans article pertinent, l'IA ne peut s'appuyer que sur la description du ticket.
 
 ## Vérification
 
@@ -19780,7 +19784,7 @@ Sur un ticket test, « Résumer » et le chat fonctionnent ; la réponse cite un
 
 ## Escalader si
 
-Temps de réponse trop longs : vérifier que le modèle tient entièrement en VRAM (`ollama ps`, colonne *PROCESSOR* à 100 % GPU), sinon choisir un modèle plus petit ou ajouter de la mémoire graphique.
+Temps de réponse trop longs : vérifier que le modèle tient entièrement en VRAM (`ollama ps`, colonne *PROCESSOR* à 100 % GPU), sinon choisir un modèle plus petit (`ministral-3:8b`) ou ajouter de la mémoire graphique. Deux modèles chargés en même temps (chat + petit modèle) doivent tenir ensemble : réglez `OLLAMA_MAX_LOADED_MODELS` ou utilisez le même modèle pour les deux rôles.
 ","2026-12","https://github.com/peahfr/glpi-kb-fr/blob/main/kb/23-glpi/GLPI-001-brancher-glpi-ai-sur-une-ia-locale-ollama-hebergee-en-intern.md"
 "GLPI-002","Importer la base de connaissances glpi-kb-fr dans GLPI","GLPI","Base de connaissances","GLPI > Base de connaissances","N2","non","import base de connaissances, glpi-kb-fr, Data Injection, API GLPI, KnowbaseItem, catégories, ciblage, articles non publiés","glpi-kb-fr glpi niveau-n2","Vous voulez démarrer avec une base de connaissances fournie (fiches N1 à N3) plutôt qu'une base vide, et la mettre à jour régulièrement.","<h2>Symptômes</h2>
 <p>Vous voulez démarrer avec une base de connaissances fournie (fiches N1 à N3) plutôt qu'une base vide, et la mettre à jour régulièrement.</p>
