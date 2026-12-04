@@ -38,6 +38,21 @@
 
 Et une [feuille de route](ROADMAP.md) de près de 90 fiches à venir : la base est faite pour grandir.
 
+## Choisir uniquement ses fiches : le sélecteur web
+
+Toutes les DSI n'ont pas besoin des 548 fiches. Le **sélecteur** permet de cocher uniquement vos technologies (par exemple Fortinet mais pas Palo Alto, VMware mais pas Proxmox), vos niveaux (N1, N2, N3) et les fiches FAQ, de prévisualiser chaque fiche, puis d'exporter pour votre outil.
+
+👉 **[Ouvrir le sélecteur en ligne](https://peahfr.github.io/glpi-kb-fr/)**, ou téléchargez `glpi-kb-fr-selecteur.html` depuis la [dernière release](https://github.com/peahfr/glpi-kb-fr/releases/latest) et ouvrez-le dans votre navigateur, même sans accès Internet.
+
+- Profils de départ : support N1, environnement Microsoft, réseau et sécurité, Linux et DevOps, cloud.
+- Exports : CSV GLPI et catégories, CSV générique, JSONL pour un RAG, archive Markdown, et un fichier `selection.json` à passer au script d'import :
+
+```bash
+python tools/kb.py push --cible glpi --selection selection.json
+```
+
+Tout se passe dans le navigateur : aucune donnée n'est envoyée.
+
 ## Démarrage rapide
 
 ```bash
@@ -70,10 +85,11 @@ Symptômes → Diagnostic → Causes probables → Résolution → Vérification
 | Commande | Rôle |
 |---|---|
 | `python tools/kb.py lint` | vérifie métadonnées, sections, doublons et renvois |
-| `python tools/kb.py build` | génère `dist/` : CSV Data Injection, CSV générique, JSONL pour RAG, pages HTML, archives Markdown et HTML |
+| `python tools/kb.py build` | génère `dist/` : CSV Data Injection, CSV générique, JSONL pour RAG, pages HTML, archives Markdown et HTML, sélecteur web |
 | `python tools/kb.py stats` | tableau des fiches par domaine et niveau |
 | `python tools/kb.py new LIN "Titre"` | crée une fiche à partir du modèle avec le prochain identifiant |
 | `python tools/kb.py push --cible …` | importe / met à jour dans GLPI (défaut), Confluence/JSM, ServiceNow, Zendesk, Freshservice ou iTop |
+| `… push --selection selection.json` / `--niveau N1 N2` / `--domaine FW NET` | limite l'import à une sélection du sélecteur web, à des niveaux ou à des domaines |
 | `python -m unittest discover -s tests` | tests hors ligne : rendus, exports et connecteurs contre des API simulées |
 
 La CI GitHub Actions vérifie chaque contribution (lint + tests) ; publier une release (ou pousser un tag `vX.Y.Z`) y joint automatiquement tous les exports.

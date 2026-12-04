@@ -355,12 +355,14 @@ Enable-ADAccount jdupont
 "UTIL-014";"Le nouveau mot de passe est refusé (exigences de complexité ou d'historique)";"Comptes et accès > Mots de passe";"N1";"1";"mot de passe refusé, complexité, historique, longueur minimale, changement de mot de passe, Ctrl Alt Suppr";"<h2>Symptômes</h2>
 <p>Lors du changement de mot de passe, le message « Le mot de passe fourni ne répond pas aux exigences de longueur, de complexité ou d'historique » apparaît.</p>
 <h2>Diagnostic</h2>
-<p>Le nouveau mot de passe est refusé s'il :
-- est trop court (la longueur minimale est fixée par votre entreprise, souvent 12 caractères ou plus) ;
-- ne mélange pas assez de types de caractères (majuscules, minuscules, chiffres, caractères spéciaux) ;
-- contient votre nom ou identifiant ;
-- ressemble à un ancien mot de passe (historique) ;
-- a déjà été changé il y a moins d'un jour (durée minimale).</p>
+<p>Le nouveau mot de passe est refusé s'il :</p>
+<ul>
+<li>est trop court (la longueur minimale est fixée par votre entreprise, souvent 12 caractères ou plus) ;</li>
+<li>ne mélange pas assez de types de caractères (majuscules, minuscules, chiffres, caractères spéciaux) ;</li>
+<li>contient votre nom ou identifiant ;</li>
+<li>ressemble à un ancien mot de passe (historique) ;</li>
+<li>a déjà été changé il y a moins d'un jour (durée minimale).</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Choisir une <strong>phrase de passe</strong> longue et facile à retenir, par exemple quatre mots sans lien entre eux, avec un chiffre et un signe de ponctuation.</li>
@@ -392,10 +394,12 @@ Enable-ADAccount jdupont
 <p>Un manager demande l'accès à la messagerie d'un collaborateur absent (congé, arrêt maladie, départ) pour assurer la continuité de service.</p>
 <h2>Diagnostic</h2>
 <p>L'accès à la messagerie d'une autre personne touche à la <strong>vie privée</strong> : il doit suivre la procédure interne (validation écrite de la direction ou des RH, information du salarié selon la charte informatique).</p>
-<p>Avant tout accès complet, envisager des solutions moins intrusives :
-- message d'absence (MSO-012) ;
-- transfert des <strong>nouveaux</strong> messages vers un collègue ;
-- délégation du calendrier uniquement (MSO-014).</p>
+<p>Avant tout accès complet, envisager des solutions moins intrusives :</p>
+<ul>
+<li>message d'absence (MSO-012) ;</li>
+<li>transfert des <strong>nouveaux</strong> messages vers un collègue ;</li>
+<li>délégation du calendrier uniquement (MSO-014).</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Vérifier la validation écrite et l'attacher au ticket.</li>
@@ -409,11 +413,13 @@ Enable-ADAccount jdupont
 "UTIL-017";"Demande d'accès à une application métier : circuit de validation";"Comptes et accès > Demandes d'accès";"N1";"0";"demande d'accès, application métier, validation manager, habilitation, catalogue de services, GLPI";"<h2>Symptômes</h2>
 <p>Un utilisateur demande l'accès à une application (ERP, logiciel RH, outil comptable) par téléphone ou par e-mail.</p>
 <h2>Diagnostic</h2>
-<p>Informations à recueillir dans le ticket :
-1. Application et <strong>profil</strong> demandé (consultation, saisie, administration).
-2. Motif (nouvelle mission, remplacement temporaire, arrivée).
-3. Durée (permanente ou jusqu'à une date).
-4. Valideur : manager <strong>et</strong> propriétaire de l'application si le profil est sensible.</p>
+<p>Informations à recueillir dans le ticket :</p>
+<ol>
+<li>Application et <strong>profil</strong> demandé (consultation, saisie, administration).</li>
+<li>Motif (nouvelle mission, remplacement temporaire, arrivée).</li>
+<li>Durée (permanente ou jusqu'à une date).</li>
+<li>Valideur : manager <strong>et</strong> propriétaire de l'application si le profil est sensible.</li>
+</ol>
 <h2>Résolution</h2>
 <ol>
 <li>Orienter vers le formulaire du catalogue de services s'il existe (traçabilité, validation automatique).</li>
@@ -473,12 +479,14 @@ Enable-ADAccount jdupont
 "UTIL-020";"Windows refuse le mot de passe alors que l'utilisateur est sûr de lui";"Comptes et accès > Mots de passe";"N1";"1";"mot de passe incorrect, ouverture de session, verr maj, clavier, domaine, nom d'utilisateur incorrect";"<h2>Symptômes</h2>
 <p>À l'ouverture de session : « Le nom d'utilisateur ou le mot de passe est incorrect », alors que l'utilisateur est certain de son mot de passe.</p>
 <h2>Diagnostic</h2>
-<p>Vérifier dans l'ordre :
-1. <strong>Verr. Maj</strong> activé (voyant du clavier) ?
-2. <strong>Langue du clavier</strong> : l'icône en bas à droite de l'écran de connexion indique FR ou EN (un clavier en anglais inverse A/Q et Z/W, et déplace les chiffres).
-3. <strong>Pavé numérique</strong> désactivé sur un portable ?
-4. Le bon <strong>compte</strong> est-il sélectionné (compte du domaine et non un compte local, ou ancien utilisateur du poste) ?
-5. Le mot de passe a-t-il été changé récemment sur un autre appareil ?</p>
+<p>Vérifier dans l'ordre :</p>
+<ol>
+<li><strong>Verr. Maj</strong> activé (voyant du clavier) ?</li>
+<li><strong>Langue du clavier</strong> : l'icône en bas à droite de l'écran de connexion indique FR ou EN (un clavier en anglais inverse A/Q et Z/W, et déplace les chiffres).</li>
+<li><strong>Pavé numérique</strong> désactivé sur un portable ?</li>
+<li>Le bon <strong>compte</strong> est-il sélectionné (compte du domaine et non un compte local, ou ancien utilisateur du poste) ?</li>
+<li>Le mot de passe a-t-il été changé récemment sur un autre appareil ?</li>
+</ol>
 <h2>Résolution</h2>
 <ol>
 <li>Désactiver Verr. Maj, sélectionner le clavier français, activer le pavé numérique si besoin.</li>
@@ -992,10 +1000,12 @@ Add-LocalGroupMember -Group &quot;Utilisateurs du Bureau à distance&quot; -Memb
 "POSTE-019";"Installer un logiciel sans droits administrateur (Portail d'entreprise, catalogue)";"Poste de travail Windows > Logiciels";"N1";"1";"installer logiciel, droits administrateur, Portail d'entreprise, Company Portal, catalogue, UAC";"<h2>Symptômes</h2>
 <p>L'utilisateur veut installer un logiciel et Windows demande un compte administrateur (fenêtre de contrôle de compte d'utilisateur).</p>
 <h2>Diagnostic</h2>
-<p>Les utilisateurs n'ont volontairement pas les droits administrateur (sécurité, SEC-026). Les logiciels autorisés sont proposés dans un <strong>catalogue</strong> :
-- application <strong>Portail d'entreprise</strong> (Intune) ;
-- <strong>Centre logiciel</strong> (Configuration Manager) ;
-- ou un formulaire de demande dans l'outil de ticketing.</p>
+<p>Les utilisateurs n'ont volontairement pas les droits administrateur (sécurité, SEC-026). Les logiciels autorisés sont proposés dans un <strong>catalogue</strong> :</p>
+<ul>
+<li>application <strong>Portail d'entreprise</strong> (Intune) ;</li>
+<li><strong>Centre logiciel</strong> (Configuration Manager) ;</li>
+<li>ou un formulaire de demande dans l'outil de ticketing.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Ouvrir le menu Démarrer, taper « Portail d'entreprise » (ou « Centre logiciel »), rechercher le logiciel et cliquer sur <strong>Installer</strong>.</li>
@@ -1093,10 +1103,12 @@ Add-LocalGroupMember -Group &quot;Utilisateurs du Bureau à distance&quot; -Memb
 "POSTE-024";"« Votre connexion n'est pas privée » sur un site interne";"Poste de travail Windows > Navigateurs";"N2";"0";"connexion pas privée, NET::ERR_CERT_DATE_INVALID, certificat, NET::ERR_CERT_COMMON_NAME_INVALID, site interne, HTTPS";"<h2>Symptômes</h2>
 <p>En ouvrant un site interne (intranet, GLPI, interface d'un équipement), le navigateur affiche « Votre connexion n'est pas privée » avec un code <code>NET::ERR_CERT_...</code>.</p>
 <h2>Diagnostic</h2>
-<p>Lire le code exact :
-- <code>ERR_CERT_DATE_INVALID</code> : certificat expiré <strong>ou</strong> horloge du PC fausse ;
-- <code>ERR_CERT_COMMON_NAME_INVALID</code> : le nom tapé ne correspond pas au certificat (adresse IP au lieu du nom, ancien nom) ;
-- <code>ERR_CERT_AUTHORITY_INVALID</code> : certificat émis par une autorité inconnue du poste (autorité interne non déployée, certificat auto-signé, inspection SSL : FW-013).</p>
+<p>Lire le code exact :</p>
+<ul>
+<li><code>ERR_CERT_DATE_INVALID</code> : certificat expiré <strong>ou</strong> horloge du PC fausse ;</li>
+<li><code>ERR_CERT_COMMON_NAME_INVALID</code> : le nom tapé ne correspond pas au certificat (adresse IP au lieu du nom, ancien nom) ;</li>
+<li><code>ERR_CERT_AUTHORITY_INVALID</code> : certificat émis par une autorité inconnue du poste (autorité interne non déployée, certificat auto-signé, inspection SSL : FW-013).</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Vérifier l'heure du PC (POSTE-014).</li>
@@ -1111,11 +1123,13 @@ Add-LocalGroupMember -Group &quot;Utilisateurs du Bureau à distance&quot; -Memb
 "POSTE-025";"Fichier supprimé par erreur sur le PC : le récupérer";"Poste de travail Windows > Fichiers";"N1";"1";"fichier supprimé, corbeille, récupérer fichier, OneDrive, versions précédentes, restauration";"<h2>Symptômes</h2>
 <p>L'utilisateur a supprimé un fichier ou un dossier par erreur, ou l'a écrasé avec une mauvaise version.</p>
 <h2>Diagnostic</h2>
-<p>Où était le fichier ?
-- Bureau, Documents, Images synchronisés avec <strong>OneDrive</strong> (icône de nuage dans l'explorateur) ;
-- disque local non synchronisé ;
-- partage réseau (voir VIRT-009) ;
-- Teams ou SharePoint (voir MSO-017).</p>
+<p>Où était le fichier ?</p>
+<ul>
+<li>Bureau, Documents, Images synchronisés avec <strong>OneDrive</strong> (icône de nuage dans l'explorateur) ;</li>
+<li>disque local non synchronisé ;</li>
+<li>partage réseau (voir VIRT-009) ;</li>
+<li>Teams ou SharePoint (voir MSO-017).</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li><strong>Corbeille</strong> de Windows : clic droit sur le fichier › <em>Restaurer</em>.</li>
@@ -1130,9 +1144,11 @@ Add-LocalGroupMember -Group &quot;Utilisateurs du Bureau à distance&quot; -Memb
 "POSTE-026";"L'écran se verrouille ou se met en veille trop vite";"Poste de travail Windows > Paramètres";"N1";"1";"veille, verrouillage écran, écran de veille, délai, alimentation, GPO";"<h2>Symptômes</h2>
 <p>L'écran s'éteint ou la session se verrouille au bout de quelques minutes, ce qui gêne pendant une lecture ou une présentation.</p>
 <h2>Diagnostic</h2>
-<p>Deux réglages différents :
-- <strong>mise en veille de l'écran / du PC</strong> : réglable par l'utilisateur ;
-- <strong>verrouillage automatique</strong> après inactivité : souvent imposé par la sécurité de l'entreprise (stratégie de groupe), non modifiable par l'utilisateur.</p>
+<p>Deux réglages différents :</p>
+<ul>
+<li><strong>mise en veille de l'écran / du PC</strong> : réglable par l'utilisateur ;</li>
+<li><strong>verrouillage automatique</strong> après inactivité : souvent imposé par la sécurité de l'entreprise (stratégie de groupe), non modifiable par l'utilisateur.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li><em>Paramètres › Système › Alimentation et batterie › Écran et mise en veille</em> : allonger les délais, sur batterie et sur secteur.</li>
@@ -1465,13 +1481,17 @@ Remove-Item &quot;$env:LOCALAPPDATA\Packages\MSTeams_8wekyb3d8bbwe\LocalCache\Mi
 <li>La personne indiquée a-t-elle le fichier ouvert, éventuellement sur un autre PC ou une session RDP ?</li>
 </ol>
 <h2>Résolution</h2>
-<p><strong>Sur SharePoint / Teams / OneDrive</strong> (recommandé) :
-1. Ouvrir le fichier dans l'application de bureau depuis SharePoint : la <strong>co-édition</strong> permet à plusieurs personnes de travailler en même temps.
-2. Si le verrou persiste plus de 10 minutes après fermeture chez l'autre utilisateur, ouvrir le fichier dans le navigateur, ou attendre l'expiration du verrou.</p>
-<p><strong>Sur un partage réseau</strong> :
-1. Demander à l'utilisateur cité de fermer Excel/Word (vérifier dans le Gestionnaire des tâches qu'aucun processus ne reste).
-2. Supprimer le fichier propriétaire caché <code>~$NomDuFichier.xlsx</code> du dossier, s'il est orphelin.
-3. Admin (N2) : sur le serveur, <strong>Gestion de l'ordinateur</strong> &gt; <strong>Dossiers partagés</strong> &gt; <strong>Fichiers ouverts</strong> &gt; clic droit sur le fichier &gt; <strong>Fermer le fichier ouvert</strong> (ou <code>Get-SmbOpenFile | Where-Object Path -like ""*Budget*"" | Close-SmbOpenFile</code>).</p>
+<p><strong>Sur SharePoint / Teams / OneDrive</strong> (recommandé) :</p>
+<ol>
+<li>Ouvrir le fichier dans l'application de bureau depuis SharePoint : la <strong>co-édition</strong> permet à plusieurs personnes de travailler en même temps.</li>
+<li>Si le verrou persiste plus de 10 minutes après fermeture chez l'autre utilisateur, ouvrir le fichier dans le navigateur, ou attendre l'expiration du verrou.</li>
+</ol>
+<p><strong>Sur un partage réseau</strong> :</p>
+<ol>
+<li>Demander à l'utilisateur cité de fermer Excel/Word (vérifier dans le Gestionnaire des tâches qu'aucun processus ne reste).</li>
+<li>Supprimer le fichier propriétaire caché <code>~$NomDuFichier.xlsx</code> du dossier, s'il est orphelin.</li>
+<li>Admin (N2) : sur le serveur, <strong>Gestion de l'ordinateur</strong> &gt; <strong>Dossiers partagés</strong> &gt; <strong>Fichiers ouverts</strong> &gt; clic droit sur le fichier &gt; <strong>Fermer le fichier ouvert</strong> (ou <code>Get-SmbOpenFile | Where-Object Path -like ""*Budget*"" | Close-SmbOpenFile</code>).</li>
+</ol>
 <h2>Vérification</h2>
 <p>Le fichier s'ouvre en modification.</p>
 <h2>Escalader si</h2>
@@ -1536,11 +1556,13 @@ Restore-RecoverableItems jdupont@entreprise.fr -SubjectContains &quot;Facture&qu
 "MSO-014";"Partager son calendrier ou donner une délégation";"Microsoft 365 (utilisateurs) > Outlook";"N1";"1";"partager calendrier, délégation, délégué, assistant, gérer agenda, autorisations calendrier";"<h2>Symptômes</h2>
 <p>Un collègue doit voir votre agenda, ou votre assistant(e) doit gérer vos rendez-vous à votre place.</p>
 <h2>Diagnostic</h2>
-<p>Choisissez le niveau d'accès :
-- <strong>Peut voir quand je suis occupé(e)</strong> : disponibilités seulement ;
-- <strong>Peut afficher tous les détails</strong> : objets et lieux visibles ;
-- <strong>Peut modifier</strong> : création et modification de rendez-vous ;
-- <strong>Délégué</strong> : reçoit vos invitations et peut y répondre en votre nom.</p>
+<p>Choisissez le niveau d'accès :</p>
+<ul>
+<li><strong>Peut voir quand je suis occupé(e)</strong> : disponibilités seulement ;</li>
+<li><strong>Peut afficher tous les détails</strong> : objets et lieux visibles ;</li>
+<li><strong>Peut modifier</strong> : création et modification de rendez-vous ;</li>
+<li><strong>Délégué</strong> : reçoit vos invitations et peut y répondre en votre nom.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Dans Outlook, allez dans le <strong>Calendrier</strong>.</li>
@@ -1583,9 +1605,11 @@ Restore-RecoverableItems jdupont@entreprise.fr -SubjectContains &quot;Facture&qu
 <h2>Résolution</h2>
 <p><strong>Nouvel Outlook / Outlook sur le Web</strong> : engrenage <strong>Paramètres</strong> &gt; <strong>Comptes</strong> &gt; <strong>Signatures</strong> &gt; <strong>+ Nouvelle signature</strong>. Rédigez-la, puis choisissez-la pour les <strong>nouveaux messages</strong> et pour les <strong>réponses/transferts</strong>. <strong>Enregistrer</strong>.</p>
 <p><strong>Outlook classique</strong> : <strong>Fichier</strong> &gt; <strong>Options</strong> &gt; <strong>Courrier</strong> &gt; <strong>Signatures</strong> &gt; <strong>Nouveau</strong>. Collez ou rédigez votre signature, puis à droite choisissez-la comme signature par défaut.</p>
-<p>Conseils :
-- Nom, fonction, service, téléphone, adresse du site web ; évitez les grandes images (elles alourdissent les messages et arrivent souvent en pièce jointe).
-- Pour le logo, utilisez l'image fournie par la communication.</p>
+<p>Conseils :</p>
+<ul>
+<li>Nom, fonction, service, téléphone, adresse du site web ; évitez les grandes images (elles alourdissent les messages et arrivent souvent en pièce jointe).</li>
+<li>Pour le logo, utilisez l'image fournie par la communication.</li>
+</ul>
 <h2>Vérification</h2>
 <p>Créez un nouveau message : votre signature apparaît automatiquement.</p>
 <h2>Escalader si</h2>
@@ -1823,13 +1847,17 @@ Start-Service Spooler
 <h2>Diagnostic</h2>
 <p>Repérez le nom de l'imprimante (étiquette collée sur l'appareil, ex. <code>COPIEUR-RDC</code>) et le nom du serveur d'impression indiqué par le support.</p>
 <h2>Résolution</h2>
-<p><strong>Méthode la plus simple (serveur d'impression)</strong> :
-1. <code>Windows + R</code>, tapez <code>\\NOM-DU-SERVEUR</code> puis Entrée.
-2. Double-cliquez sur l'imprimante voulue : elle s'installe automatiquement.</p>
-<p><strong>Depuis les paramètres</strong> :
-1. <strong>Paramètres</strong> &gt; <strong>Bluetooth et appareils</strong> &gt; <strong>Imprimantes et scanners</strong> &gt; <strong>Ajouter un appareil</strong>.
-2. Choisissez l'imprimante dans la liste, ou cliquez sur <strong>Ajouter manuellement</strong> et indiquez <code>\\NOM-DU-SERVEUR\COPIEUR-RDC</code>.
-3. Pour la définir par défaut : cliquez dessus &gt; <strong>Définir par défaut</strong> (désactivez d'abord « Laisser Windows gérer mon imprimante par défaut »).</p>
+<p><strong>Méthode la plus simple (serveur d'impression)</strong> :</p>
+<ol>
+<li><code>Windows + R</code>, tapez <code>\\NOM-DU-SERVEUR</code> puis Entrée.</li>
+<li>Double-cliquez sur l'imprimante voulue : elle s'installe automatiquement.</li>
+</ol>
+<p><strong>Depuis les paramètres</strong> :</p>
+<ol>
+<li><strong>Paramètres</strong> &gt; <strong>Bluetooth et appareils</strong> &gt; <strong>Imprimantes et scanners</strong> &gt; <strong>Ajouter un appareil</strong>.</li>
+<li>Choisissez l'imprimante dans la liste, ou cliquez sur <strong>Ajouter manuellement</strong> et indiquez <code>\\NOM-DU-SERVEUR\COPIEUR-RDC</code>.</li>
+<li>Pour la définir par défaut : cliquez dessus &gt; <strong>Définir par défaut</strong> (désactivez d'abord « Laisser Windows gérer mon imprimante par défaut »).</li>
+</ol>
 <h2>Vérification</h2>
 <p>Imprimez une page de test depuis les propriétés de l'imprimante.</p>
 <h2>Escalader si</h2>
@@ -1909,10 +1937,12 @@ Start-Service Spooler
 <h2>Diagnostic</h2>
 <p>Depuis les correctifs « PrintNightmare » (2021), Windows exige par défaut des droits administrateur pour installer un pilote d'imprimante via Point and Print (<code>RestrictDriverInstallationToAdministrators = 1</code>).</p>
 <h2>Résolution</h2>
-<p>À privilégier (sécurisé) :
-1. <strong>Déployer les imprimantes par GPO</strong> (Préférences &gt; Paramètres du Panneau de configuration &gt; Imprimantes) ou via Intune : l'installation se fait dans le contexte système.
-2. <strong>Préinstaller les pilotes</strong> sur les postes (image de base, package logiciel).
-3. Utiliser des pilotes <strong>Type 4 / universels</strong> et la GPO <strong>Package Point and Print – Serveurs approuvés</strong> listant uniquement vos serveurs d'impression.</p>
+<p>À privilégier (sécurisé) :</p>
+<ol>
+<li><strong>Déployer les imprimantes par GPO</strong> (Préférences &gt; Paramètres du Panneau de configuration &gt; Imprimantes) ou via Intune : l'installation se fait dans le contexte système.</li>
+<li><strong>Préinstaller les pilotes</strong> sur les postes (image de base, package logiciel).</li>
+<li>Utiliser des pilotes <strong>Type 4 / universels</strong> et la GPO <strong>Package Point and Print – Serveurs approuvés</strong> listant uniquement vos serveurs d'impression.</li>
+</ol>
 <p>À éviter : remettre <code>RestrictDriverInstallationToAdministrators</code> à <code>0</code>. Cela rouvre la vulnérabilité ; si c'est indispensable temporairement, le documenter et limiter aux serveurs approuvés.</p>
 <h2>Vérification</h2>
 <p>L'utilisateur standard obtient l'imprimante sans demande d'identifiants.</p>
@@ -2550,16 +2580,20 @@ Get-HotFix | Sort InstalledOn -Descending | Select -First 5
 <li>Le DC est-il encore joignable et en état de répliquer ?</li>
 </ol>
 <h2>Résolution</h2>
-<p><strong>DC opérationnel (rétrogradation propre)</strong> :
-1. Transférer les rôles FSMO vers un autre DC.
-2. Vérifier qu'un autre catalogue global et un autre DNS existent ; mettre à jour la configuration DHCP et les cartes réseau qui pointent vers ce DC.
-3. Rétrograder : <code>Uninstall-ADDSDomainController</code> (ou l'assistant du Gestionnaire de serveur), puis retirer le serveur du domaine.</p>
-<p><strong>DC mort</strong> :
-1. <strong>Saisir</strong> les rôles FSMO qu'il portait (<code>Move-ADDirectoryServerOperationMasterRole ... -Force</code>).
-2. Supprimer son objet ordinateur dans l'unité <em>Domain Controllers</em> (console <em>Utilisateurs et ordinateurs Active Directory</em>) : l'assistant propose le nettoyage des métadonnées. Alternative : <code>ntdsutil</code> › <code>metadata cleanup</code>.
-3. Supprimer l'objet serveur dans <em>Sites et services Active Directory</em>.
-4. Nettoyer les enregistrements DNS restants (A, NS, SRV dans <code>_msdcs</code>).
-5. Ne <strong>jamais</strong> remettre en ligne l'ancien DC après un nettoyage.</p>
+<p><strong>DC opérationnel (rétrogradation propre)</strong> :</p>
+<ol>
+<li>Transférer les rôles FSMO vers un autre DC.</li>
+<li>Vérifier qu'un autre catalogue global et un autre DNS existent ; mettre à jour la configuration DHCP et les cartes réseau qui pointent vers ce DC.</li>
+<li>Rétrograder : <code>Uninstall-ADDSDomainController</code> (ou l'assistant du Gestionnaire de serveur), puis retirer le serveur du domaine.</li>
+</ol>
+<p><strong>DC mort</strong> :</p>
+<ol>
+<li><strong>Saisir</strong> les rôles FSMO qu'il portait (<code>Move-ADDirectoryServerOperationMasterRole ... -Force</code>).</li>
+<li>Supprimer son objet ordinateur dans l'unité <em>Domain Controllers</em> (console <em>Utilisateurs et ordinateurs Active Directory</em>) : l'assistant propose le nettoyage des métadonnées. Alternative : <code>ntdsutil</code> › <code>metadata cleanup</code>.</li>
+<li>Supprimer l'objet serveur dans <em>Sites et services Active Directory</em>.</li>
+<li>Nettoyer les enregistrements DNS restants (A, NS, SRV dans <code>_msdcs</code>).</li>
+<li>Ne <strong>jamais</strong> remettre en ligne l'ancien DC après un nettoyage.</li>
+</ol>
 <h2>Vérification</h2>
 <p><code>repadmin /replsummary</code> sans erreur et <code>dcdiag /e /q</code> sans échec lié à l'ancien DC.</p>
 <h2>Escalader si</h2>
@@ -2984,12 +3018,14 @@ Set-MailboxAutoReplyConfiguration jdupont@entreprise.fr -AutoReplyState Enabled 
 "ENTRA-010";"Teams et SharePoint : un invité externe ne peut pas accéder";"Microsoft 365, Entra ID et Intune (administration) > Collaboration externe";"N2";"0";"invité, accès externe, partage externe, B2B, guest, lien de partage, SharePoint partage désactivé";"<h2>Symptômes</h2>
 <p>L'invité reçoit « Vous n'avez pas accès », ne reçoit pas le code de vérification, ou le bouton « Ajouter un invité » est absent.</p>
 <h2>Diagnostic</h2>
-<p>Vérifier les niveaux dans l'ordre, du plus large au plus fin (le plus restrictif l'emporte) :
-1. <strong>Entra</strong> &gt; Identités externes &gt; <strong>Paramètres de collaboration externe</strong> : qui peut inviter ? domaines autorisés/bloqués ?
-2. <strong>Centre d'administration SharePoint</strong> &gt; Stratégies &gt; <strong>Partage</strong> : niveau de l'organisation (Tout le monde / Invités nouveaux et existants / Invités existants / Organisation uniquement).
-3. Niveau du <strong>site</strong> concerné (peut être plus restrictif).
-4. <strong>Teams</strong> : Centre d'administration Teams &gt; Utilisateurs &gt; <strong>Accès invité</strong> activé ? Paramètres de l'équipe.
-5. Accès conditionnel appliqué aux invités (MFA exigé, conditions d'utilisation).</p>
+<p>Vérifier les niveaux dans l'ordre, du plus large au plus fin (le plus restrictif l'emporte) :</p>
+<ol>
+<li><strong>Entra</strong> &gt; Identités externes &gt; <strong>Paramètres de collaboration externe</strong> : qui peut inviter ? domaines autorisés/bloqués ?</li>
+<li><strong>Centre d'administration SharePoint</strong> &gt; Stratégies &gt; <strong>Partage</strong> : niveau de l'organisation (Tout le monde / Invités nouveaux et existants / Invités existants / Organisation uniquement).</li>
+<li>Niveau du <strong>site</strong> concerné (peut être plus restrictif).</li>
+<li><strong>Teams</strong> : Centre d'administration Teams &gt; Utilisateurs &gt; <strong>Accès invité</strong> activé ? Paramètres de l'équipe.</li>
+<li>Accès conditionnel appliqué aux invités (MFA exigé, conditions d'utilisation).</li>
+</ol>
 <h2>Résolution</h2>
 <ol>
 <li>Aligner les paramètres selon la politique validée (ex. invités autorisés, domaines concurrents bloqués).</li>
@@ -3011,11 +3047,13 @@ Update-MgUser -UserId jdupont@entreprise.fr -AccountEnabled:$false   # compte cl
 Revoke-MgUserSignInSession -UserId jdupont@entreprise.fr             # invalide les jetons d'actualisation
 </code></pre>
 <p>Compte synchronisé : <code>Disable-ADAccount jdupont</code> puis <code>Start-ADSyncSyncCycle -PolicyType Delta</code> sur le serveur Entra Connect.</p>
-<p>Compléter selon le contexte :
-- réinitialiser le mot de passe deux fois ;
-- supprimer les méthodes MFA ajoutées récemment ;
-- Intune &gt; appareil perdu/volé : <strong>Réinitialisation</strong> ou <strong>Mise hors service</strong> ;
-- désactiver les règles de transfert créées par l'attaquant (SEC-002).</p>
+<p>Compléter selon le contexte :</p>
+<ul>
+<li>réinitialiser le mot de passe deux fois ;</li>
+<li>supprimer les méthodes MFA ajoutées récemment ;</li>
+<li>Intune &gt; appareil perdu/volé : <strong>Réinitialisation</strong> ou <strong>Mise hors service</strong> ;</li>
+<li>désactiver les règles de transfert créées par l'attaquant (SEC-002).</li>
+</ul>
 <p>Les jetons d'accès déjà émis restent valides jusqu'à une heure ; l'<strong>évaluation continue de l'accès</strong> (CAE) réduit ce délai pour les services compatibles.</p>
 <h2>Vérification</h2>
 <p>Les journaux de connexion montrent des refus (<em>Utilisateur désactivé</em>) pour toute nouvelle tentative.</p>
@@ -3092,9 +3130,11 @@ Revoke-MgUserSignInSession -UserId jdupont@entreprise.fr             # invalide 
 "ENTRA-015";"Intune : déployer un script ou une correction automatique sur les postes";"Microsoft 365, Entra ID et Intune (administration) > Intune";"N3";"0";"Intune, script PowerShell, remédiation, scripts de plateforme, correction automatique, détection";"<h2>Symptômes</h2>
 <p>Un réglage doit être appliqué ou corrigé sur tout le parc (clé de registre, service, nettoyage) et aucun paramètre Intune natif ne le couvre.</p>
 <h2>Diagnostic</h2>
-<p>Deux mécanismes dans <em>Appareils › Scripts et corrections</em> :
-- <strong>Scripts de plateforme</strong> : exécutés une fois (relancés seulement s'ils changent).
-- <strong>Corrections (Remediations)</strong> : un script de <strong>détection</strong> et un script de <strong>correction</strong>, exécutés selon une planification ; nécessitent une licence Windows Entreprise E3/E5 (ou équivalent éducation / Windows 365) pour les utilisateurs.</p>
+<p>Deux mécanismes dans <em>Appareils › Scripts et corrections</em> :</p>
+<ul>
+<li><strong>Scripts de plateforme</strong> : exécutés une fois (relancés seulement s'ils changent).</li>
+<li><strong>Corrections (Remediations)</strong> : un script de <strong>détection</strong> et un script de <strong>correction</strong>, exécutés selon une planification ; nécessitent une licence Windows Entreprise E3/E5 (ou équivalent éducation / Windows 365) pour les utilisateurs.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Écrire un script de détection qui renvoie le code de sortie <code>1</code> si le problème est présent, <code>0</code> sinon.</li>
@@ -3188,10 +3228,12 @@ Revoke-MgUserSignInSession -UserId jdupont@entreprise.fr             # invalide 
 "ENTRA-018";"Microsoft 365 : l'utilisateur a perdu des données anciennes (rétention et sauvegarde)";"Microsoft 365, Entra ID et Intune (administration) > Rétention et sauvegarde";"N2";"0";"rétention, sauvegarde Microsoft 365, éléments récupérables, corbeille SharePoint, Purview, Microsoft 365 Backup";"<h2>Symptômes</h2>
 <p>Un utilisateur cherche un e-mail ou un fichier supprimé il y a plusieurs mois ; les corbeilles sont vides.</p>
 <h2>Diagnostic</h2>
-<p>Délais par défaut (sans configuration particulière) :
-- <strong>Exchange</strong> : éléments supprimés récupérables pendant 14 jours (configurable jusqu'à 30) après la vidange de la corbeille ;
-- <strong>SharePoint / OneDrive</strong> : corbeilles pendant 93 jours au total ;
-- au-delà, la donnée n'est conservée que si une <strong>stratégie de rétention</strong> (Microsoft Purview), une conservation légale, ou une <strong>sauvegarde</strong> (Microsoft 365 Backup ou solution tierce) existe.</p>
+<p>Délais par défaut (sans configuration particulière) :</p>
+<ul>
+<li><strong>Exchange</strong> : éléments supprimés récupérables pendant 14 jours (configurable jusqu'à 30) après la vidange de la corbeille ;</li>
+<li><strong>SharePoint / OneDrive</strong> : corbeilles pendant 93 jours au total ;</li>
+<li>au-delà, la donnée n'est conservée que si une <strong>stratégie de rétention</strong> (Microsoft Purview), une conservation légale, ou une <strong>sauvegarde</strong> (Microsoft 365 Backup ou solution tierce) existe.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Dans les délais : restauration par l'utilisateur (MSO-013, POSTE-025) ou par l'administrateur (éléments récupérables, corbeille de second niveau).</li>
@@ -3490,10 +3532,12 @@ interface Tunnel0
 "NET-009";"Tunnel VPN IPsec site à site qui ne monte pas ou tombe";"Réseau > VPN";"N3";"0";"IPsec, VPN site à site, phase 1, phase 2, IKEv2, NO_PROPOSAL_CHOSEN, PSK, selectors, DPD";"<h2>Symptômes</h2>
 <p>Le tunnel entre deux sites (ou vers le cloud) est <em>down</em>, ou monte puis tombe régulièrement ; un seul réseau passe sur plusieurs.</p>
 <h2>Diagnostic</h2>
-<p>Lire les journaux IKE des <strong>deux</strong> côtés au moment de la négociation :
-- FortiGate : <code>diagnose debug application ike -1</code> puis <code>diagnose debug enable</code> ;
-- strongSwan : <code>journalctl -u strongswan</code> / <code>swanctl --list-sas</code> ;
-- Cisco : <code>show crypto ikev2 sa</code>, <code>debug crypto ikev2</code>.</p>
+<p>Lire les journaux IKE des <strong>deux</strong> côtés au moment de la négociation :</p>
+<ul>
+<li>FortiGate : <code>diagnose debug application ike -1</code> puis <code>diagnose debug enable</code> ;</li>
+<li>strongSwan : <code>journalctl -u strongswan</code> / <code>swanctl --list-sas</code> ;</li>
+<li>Cisco : <code>show crypto ikev2 sa</code>, <code>debug crypto ikev2</code>.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -3830,10 +3874,12 @@ show ip bgp neighbors 192.0.2.1 received-routes   ! nécessite soft-reconfigurat
 mtr -rwc 200 -T -P 443 cible.exemple.fr  # en TCP sur le port réel si l'ICMP est dépriorisé
 </code></pre>
 <p>Windows : <code>pathping cible.exemple.fr</code> ou WinMTR.</p>
-<p>Lecture correcte :
-- Une perte sur <strong>un seul saut intermédiaire</strong> qui ne se propage pas aux sauts suivants = le routeur limite simplement ses réponses ICMP, <strong>ce n'est pas un problème</strong>.
-- Une perte ou une latence qui apparaît à un saut <strong>et persiste jusqu'à la destination</strong> = problème réel à partir de ce saut.
-- Latence qui augmente brutalement sur un lien = congestion ou lien longue distance.</p>
+<p>Lecture correcte :</p>
+<ul>
+<li>Une perte sur <strong>un seul saut intermédiaire</strong> qui ne se propage pas aux sauts suivants = le routeur limite simplement ses réponses ICMP, <strong>ce n'est pas un problème</strong>.</li>
+<li>Une perte ou une latence qui apparaît à un saut <strong>et persiste jusqu'à la destination</strong> = problème réel à partir de ce saut.</li>
+<li>Latence qui augmente brutalement sur un lien = congestion ou lien longue distance.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Problème dans le réseau local (premiers sauts) : vérifier les erreurs d'interface (<code>show interfaces</code> : CRC, erreurs d'entrée), la saturation des liens, le Wi-Fi (NET-012).</li>
@@ -3950,11 +3996,13 @@ pktmon etl2pcap C:\temp\capture.etl -o C:\temp\capture.pcapng
 <p><strong>Commutateur</strong> : port miroir (SPAN) vers un poste équipé de Wireshark.</p>
 <p>Filtres Wireshark utiles : <code>ip.addr==10.0.0.25</code>, <code>tcp.flags.reset==1</code>, <code>tcp.analysis.retransmission</code>, <code>dns</code>, <code>tls.handshake</code>, <code>dhcp</code>.</p>
 <h2>Résolution</h2>
-<p>Lecture des cas typiques :
-- SYN sans réponse → filtrage ou hôte absent ;
-- SYN puis RST → port fermé (rien n'écoute) ;
-- nombreuses retransmissions → perte ou congestion (NET-018) ;
-- échec de la négociation TLS → version/certificat (WEB-009).</p>
+<p>Lecture des cas typiques :</p>
+<ul>
+<li>SYN sans réponse → filtrage ou hôte absent ;</li>
+<li>SYN puis RST → port fermé (rien n'écoute) ;</li>
+<li>nombreuses retransmissions → perte ou congestion (NET-018) ;</li>
+<li>échec de la négociation TLS → version/certificat (WEB-009).</li>
+</ul>
 <h2>Vérification</h2>
 <p>La capture permet de localiser précisément où le flux échoue.</p>
 <h2>Escalader si</h2>
@@ -4137,11 +4185,13 @@ tail -f /var/log/ltm | grep -i monitor        ! raisons des changements d'état
 <li>La procédure exige un <strong>accès console physique</strong> et un <strong>redémarrage</strong> : prévoir une fenêtre de maintenance.</li>
 </ol>
 <h2>Résolution</h2>
-<p><strong>Routeur (ISR) :</strong>
-1. Interrompre le démarrage (<code>Break</code> dans le terminal) pour arriver au prompt <code>rommon</code>.
-2. <code>confreg 0x2142</code> puis <code>reset</code> : le routeur démarre sans lire la configuration enregistrée.
-3. Refuser l'assistant de configuration, puis <code>enable</code> et <code>copy startup-config running-config</code>.
-4. <code>configure terminal</code> → <code>enable secret &lt;nouveau&gt;</code> → <code>config-register 0x2102</code> → <code>end</code> → <code>write memory</code>.</p>
+<p><strong>Routeur (ISR) :</strong></p>
+<ol>
+<li>Interrompre le démarrage (<code>Break</code> dans le terminal) pour arriver au prompt <code>rommon</code>.</li>
+<li><code>confreg 0x2142</code> puis <code>reset</code> : le routeur démarre sans lire la configuration enregistrée.</li>
+<li>Refuser l'assistant de configuration, puis <code>enable</code> et <code>copy startup-config running-config</code>.</li>
+<li><code>configure terminal</code> → <code>enable secret &lt;nouveau&gt;</code> → <code>config-register 0x2102</code> → <code>end</code> → <code>write memory</code>.</li>
+</ol>
 <p><strong>Commutateur Catalyst 9000 :</strong> maintenir le bouton <em>Mode</em> au démarrage pour obtenir le prompt <code>switch:</code>, puis <code>SWITCH_IGNORE_STARTUP_CFG=1</code> et <code>boot</code>. Une fois démarré : <code>copy startup-config running-config</code>, changer le mot de passe, puis remettre <code>no system ignore startup-config switch all</code> et <code>write memory</code>.</p>
 <h2>Vérification</h2>
 <p>Après un redémarrage normal, l'équipement charge sa configuration et accepte le nouveau mot de passe.</p>
@@ -4692,10 +4742,12 @@ mkdir -p /data
 top -o %CPU                  # ou htop
 pidstat 5 3                  # sysstat : consommation par processus
 </code></pre>
-<p>Dans <code>top</code>, regarder la ligne <code>%Cpu(s)</code> :
-- <code>us</code>/<code>sy</code> élevés → processus qui calculent ;
-- <code>wa</code> élevé → attente disque (LIN-025), pas un problème CPU ;
-- <code>st</code> élevé (steal) → la VM manque de CPU sur l'hyperviseur (VIRT-011).</p>
+<p>Dans <code>top</code>, regarder la ligne <code>%Cpu(s)</code> :</p>
+<ul>
+<li><code>us</code>/<code>sy</code> élevés → processus qui calculent ;</li>
+<li><code>wa</code> élevé → attente disque (LIN-025), pas un problème CPU ;</li>
+<li><code>st</code> élevé (steal) → la VM manque de CPU sur l'hyperviseur (VIRT-011).</li>
+</ul>
 <p>Un load average élevé avec CPU faible indique des processus bloqués en attente d'I/O (état <code>D</code>).</p>
 <h2>Causes probables</h2>
 <ul>
@@ -5086,18 +5138,22 @@ semanage port -a -t http_port_t -p tcp 8081    # port non standard
 <h2>Diagnostic</h2>
 <p>Accès à la <strong>console</strong> nécessaire (hyperviseur, iDRAC/iLO, console série cloud). Vérifier si le disque est chiffré (LUKS) : la phrase de passe sera demandée.</p>
 <h2>Résolution</h2>
-<p><strong>Debian / Ubuntu :</strong>
-1. Au menu GRUB, sélectionner l'entrée et appuyer sur <code>e</code>.
-2. Sur la ligne commençant par <code>linux</code>, ajouter à la fin : <code>init=/bin/bash</code> ; démarrer avec <code>Ctrl + X</code>.
-3. Puis :</p>
+<p><strong>Debian / Ubuntu :</strong></p>
+<ol>
+<li>Au menu GRUB, sélectionner l'entrée et appuyer sur <code>e</code>.</li>
+<li>Sur la ligne commençant par <code>linux</code>, ajouter à la fin : <code>init=/bin/bash</code> ; démarrer avec <code>Ctrl + X</code>.</li>
+<li>Puis :</li>
+</ol>
 <pre><code class=""language-bash"">mount -o remount,rw /
 passwd root
 sync
 exec /sbin/init        # ou reboot -f
 </code></pre>
-<p><strong>RHEL / Rocky / Alma :</strong>
-1. Dans GRUB, <code>e</code>, ajouter <code>rd.break</code> à la ligne <code>linux</code>, <code>Ctrl + X</code>.
-2. Puis :</p>
+<p><strong>RHEL / Rocky / Alma :</strong></p>
+<ol>
+<li>Dans GRUB, <code>e</code>, ajouter <code>rd.break</code> à la ligne <code>linux</code>, <code>Ctrl + X</code>.</li>
+<li>Puis :</li>
+</ol>
 <pre><code class=""language-bash"">mount -o remount,rw /sysroot
 chroot /sysroot
 passwd root
@@ -5531,9 +5587,11 @@ ps -eo pid,ppid,stat,cmd | awk 'NR==1 || $3 ~ /Z/'
 "LIN-039";"Copier ou synchroniser des fichiers entre serveurs avec rsync";"Linux > Fichiers";"N2";"0";"rsync, synchronisation, copie, migration, --delete, dry-run, SSH";"<h2>Symptômes</h2>
 <p>Il faut migrer des données vers un nouveau serveur, ou maintenir une copie d'un dossier, sans tout recopier à chaque fois.</p>
 <h2>Diagnostic</h2>
-<p>Points d'attention :
-- la <strong>barre oblique finale</strong> de la source change le résultat : <code>src/</code> copie le <strong>contenu</strong> de src, <code>src</code> copie le <strong>dossier</strong> lui-même ;
-- <code>--delete</code> supprime dans la destination ce qui n'existe plus dans la source : toujours tester d'abord.</p>
+<p>Points d'attention :</p>
+<ul>
+<li>la <strong>barre oblique finale</strong> de la source change le résultat : <code>src/</code> copie le <strong>contenu</strong> de src, <code>src</code> copie le <strong>dossier</strong> lui-même ;</li>
+<li><code>--delete</code> supprime dans la destination ce qui n'existe plus dans la source : toujours tester d'abord.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Simulation :</li>
@@ -5568,10 +5626,12 @@ update-ca-certificates
 <pre><code class=""language-bash"">cp ca-interne.pem /etc/pki/ca-trust/source/anchors/
 update-ca-trust
 </code></pre>
-<p>Applications qui ont leur propre magasin :
-- Python <code>requests</code> : <code>export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt</code> (Debian) ;
-- Java : importer avec <code>keytool</code> dans le magasin de la JVM ;
-- Node.js : <code>NODE_EXTRA_CA_CERTS=/chemin/ca-interne.pem</code>.</p>
+<p>Applications qui ont leur propre magasin :</p>
+<ul>
+<li>Python <code>requests</code> : <code>export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt</code> (Debian) ;</li>
+<li>Java : importer avec <code>keytool</code> dans le magasin de la JVM ;</li>
+<li>Node.js : <code>NODE_EXTRA_CA_CERTS=/chemin/ca-interne.pem</code>.</li>
+</ul>
 <h2>Vérification</h2>
 <p><code>curl https://srv-interne.entreprise.local</code> répond sans erreur de certificat.</p>
 <h2>Escalader si</h2>
@@ -6126,11 +6186,13 @@ ssl_certificate_key /etc/ssl/site/privkey.pem;
 <h2>Diagnostic</h2>
 <pre><code class=""language-bash"">tail -n 50 /var/log/nginx/error.log
 </code></pre>
-<p>Messages typiques :
-- <code>connect() failed (111: Connection refused) while connecting to upstream</code> → le backend n'écoute pas ;
-- <code>connect() to unix:/run/php/php8.2-fpm.sock failed (2: No such file or directory)</code> → mauvais socket PHP-FPM ou service arrêté ;
-- <code>(13: Permission denied)</code> → droits sur le socket ou SELinux (LIN-021) ;
-- <code>upstream prematurely closed connection</code> → le backend plante pendant la requête.</p>
+<p>Messages typiques :</p>
+<ul>
+<li><code>connect() failed (111: Connection refused) while connecting to upstream</code> → le backend n'écoute pas ;</li>
+<li><code>connect() to unix:/run/php/php8.2-fpm.sock failed (2: No such file or directory)</code> → mauvais socket PHP-FPM ou service arrêté ;</li>
+<li><code>(13: Permission denied)</code> → droits sur le socket ou SELinux (LIN-021) ;</li>
+<li><code>upstream prematurely closed connection</code> → le backend plante pendant la requête.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Vérifier le backend : <code>systemctl status php8.2-fpm</code> (ou l'application), <code>ss -tlnp</code> / <code>ls -l /run/php/</code>.</li>
@@ -6284,10 +6346,12 @@ openssl s_client -connect mail.site.fr:587 -starttls smtp
 "WEB-010";"Erreur 403 Forbidden sur un site web";"Serveurs web et certificats > nginx";"N2";"0";"403 Forbidden, permission denied, index manquant, autoindex, deny all, droits www-data";"<h2>Symptômes</h2>
 <p><code>403 Forbidden</code> sur tout le site ou sur certains chemins.</p>
 <h2>Diagnostic</h2>
-<p><code>error.log</code> :
-- <code>directory index of ""/var/www/site/"" is forbidden</code> → pas de fichier index (<code>index.html</code>, <code>index.php</code>) et listage désactivé ;
-- <code>open() ""…"" failed (13: Permission denied)</code> → droits Unix ou SELinux ;
-- <code>access forbidden by rule</code> → règle <code>deny</code> / <code>Require</code> de la configuration.</p>
+<p><code>error.log</code> :</p>
+<ul>
+<li><code>directory index of ""/var/www/site/"" is forbidden</code> → pas de fichier index (<code>index.html</code>, <code>index.php</code>) et listage désactivé ;</li>
+<li><code>open() ""…"" failed (13: Permission denied)</code> → droits Unix ou SELinux ;</li>
+<li><code>access forbidden by rule</code> → règle <code>deny</code> / <code>Require</code> de la configuration.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Index manquant : déployer le fichier ou corriger la directive <code>index index.php index.html;</code>.</li>
@@ -6423,12 +6487,14 @@ Import-PfxCertificate -FilePath C:\certs\intranet.pfx -CertStoreLocation Cert:\L
 <pre><code class=""language-bash"">curl -o /dev/null -s -w 'dns: %{time_namelookup}s\nconnexion: %{time_connect}s\ntls: %{time_appconnect}s\npremier octet: %{time_starttransfer}s\ntotal: %{time_total}s\ncode: %{http_code}\n' https://app.entreprise.fr/
 </code></pre>
 <p>(Sous Windows, remplacer <code>/dev/null</code> par <code>NUL</code>.)</p>
-<p>Lecture (temps cumulés depuis le début) :
-- <strong>dns</strong> élevé (&gt; 0,2 s) : résolution DNS lente (NET-007) ;
-- <strong>connexion</strong> − dns élevé : latence réseau ou port filtré qui finit par répondre ;
-- <strong>tls</strong> − connexion élevé : négociation TLS lente (vérification de révocation, chaîne incomplète) ;
-- <strong>premier octet</strong> − tls élevé : <strong>l'application</strong> met du temps à répondre (base de données, code) ;
-- <strong>total</strong> − premier octet élevé : réponse volumineuse ou débit faible.</p>
+<p>Lecture (temps cumulés depuis le début) :</p>
+<ul>
+<li><strong>dns</strong> élevé (&gt; 0,2 s) : résolution DNS lente (NET-007) ;</li>
+<li><strong>connexion</strong> − dns élevé : latence réseau ou port filtré qui finit par répondre ;</li>
+<li><strong>tls</strong> − connexion élevé : négociation TLS lente (vérification de révocation, chaîne incomplète) ;</li>
+<li><strong>premier octet</strong> − tls élevé : <strong>l'application</strong> met du temps à répondre (base de données, code) ;</li>
+<li><strong>total</strong> − premier octet élevé : réponse volumineuse ou débit faible.</li>
+</ul>
 <h2>Résolution</h2>
 <p>Orienter le diagnostic vers la couche en cause : DNS, réseau (NET-018), TLS (WEB-009), ou application (BDD-003, WEB-008, MW-006). Répéter la mesure plusieurs fois et depuis plusieurs endroits (interne, externe) pour comparer.</p>
 <h2>Vérification</h2>
@@ -6735,10 +6801,12 @@ systemctl start mariadb     # ensuite sur les autres nœuds, un par un
 <pre><code class=""language-sql"">SELECT name, recovery_model_desc, log_reuse_wait_desc FROM sys.databases;
 DBCC SQLPERF(LOGSPACE);
 </code></pre>
-<p><code>log_reuse_wait_desc</code> indique ce qui empêche la réutilisation du journal :
-- <code>LOG_BACKUP</code> : base en mode de récupération <strong>complet</strong> sans sauvegarde régulière du journal (cas le plus fréquent) ;
-- <code>ACTIVE_TRANSACTION</code> : une longue transaction ouverte ;
-- <code>REPLICATION</code> / <code>AVAILABILITY_REPLICA</code> : réplication ou groupe de disponibilité en retard.</p>
+<p><code>log_reuse_wait_desc</code> indique ce qui empêche la réutilisation du journal :</p>
+<ul>
+<li><code>LOG_BACKUP</code> : base en mode de récupération <strong>complet</strong> sans sauvegarde régulière du journal (cas le plus fréquent) ;</li>
+<li><code>ACTIVE_TRANSACTION</code> : une longue transaction ouverte ;</li>
+<li><code>REPLICATION</code> / <code>AVAILABILITY_REPLICA</code> : réplication ou groupe de disponibilité en retard.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li><code>LOG_BACKUP</code> : faire une sauvegarde du journal, puis planifier ces sauvegardes (toutes les 15 à 60 minutes) :</li>
@@ -7086,12 +7154,14 @@ Get-VHD &quot;D:\VM\SRV-APP\disque_XXXX.avhdx&quot; | Select ParentPath
 "VIRT-010";"Vérifier sa stratégie de sauvegarde (3-2-1-1-0 et immuabilité)";"Virtualisation et sauvegarde > Stratégie de sauvegarde";"N2";"0";"3-2-1, immuabilité, sauvegarde hors ligne, rançongiciel, référentiel durci, Object Lock, air gap";"<h2>Symptômes</h2>
 <p>Audit, assurance cyber ou suite à un incident : la stratégie de sauvegarde doit résister à un rançongiciel qui cible aussi les sauvegardes.</p>
 <h2>Diagnostic</h2>
-<p>Vérifier la règle <strong>3-2-1-1-0</strong> :
-- <strong>3</strong> copies des données (production + 2 sauvegardes) ;
-- <strong>2</strong> supports différents ;
-- <strong>1</strong> copie hors site ;
-- <strong>1</strong> copie <strong>immuable ou hors ligne</strong> (non modifiable même avec des droits administrateur) ;
-- <strong>0</strong> erreur lors des tests de restauration (VIRT-008).</p>
+<p>Vérifier la règle <strong>3-2-1-1-0</strong> :</p>
+<ul>
+<li><strong>3</strong> copies des données (production + 2 sauvegardes) ;</li>
+<li><strong>2</strong> supports différents ;</li>
+<li><strong>1</strong> copie hors site ;</li>
+<li><strong>1</strong> copie <strong>immuable ou hors ligne</strong> (non modifiable même avec des droits administrateur) ;</li>
+<li><strong>0</strong> erreur lors des tests de restauration (VIRT-008).</li>
+</ul>
 <p>Points de faiblesse fréquents : serveur de sauvegarde joint au domaine avec les mêmes administrateurs, référentiel en partage SMB accessible depuis la production, console de sauvegarde exposée, aucune copie immuable.</p>
 <h2>Résolution</h2>
 <ol>
@@ -7670,9 +7740,11 @@ CMD [&quot;node&quot;, &quot;dist/server.js&quot;]
 "DOCK-011";"Docker Compose : variables .env non prises en compte";"Conteneurs (Docker / Podman) > Docker Compose";"N2";"0";"Docker Compose, .env, env_file, variables d'environnement, interpolation, docker compose config";"<h2>Symptômes</h2>
 <p>Un service démarre avec des valeurs vides ou par défaut, alors que les variables sont définies dans un fichier <code>.env</code>.</p>
 <h2>Diagnostic</h2>
-<p>Deux mécanismes distincts, souvent confondus :
-- le fichier <strong><code>.env</code></strong> à côté du <code>compose.yaml</code> sert à <strong>remplacer les <code>${VARIABLES}</code> dans le fichier Compose</strong> lui-même ; il n'est pas transmis automatiquement aux conteneurs ;
-- <strong><code>env_file:</code></strong> ou <strong><code>environment:</code></strong> dans un service définissent les variables <strong>à l'intérieur</strong> du conteneur.</p>
+<p>Deux mécanismes distincts, souvent confondus :</p>
+<ul>
+<li>le fichier <strong><code>.env</code></strong> à côté du <code>compose.yaml</code> sert à <strong>remplacer les <code>${VARIABLES}</code> dans le fichier Compose</strong> lui-même ; il n'est pas transmis automatiquement aux conteneurs ;</li>
+<li><strong><code>env_file:</code></strong> ou <strong><code>environment:</code></strong> dans un service définissent les variables <strong>à l'intérieur</strong> du conteneur.</li>
+</ul>
 <p>Afficher la configuration finale, variables résolues :</p>
 <pre><code class=""language-bash"">docker compose config
 </code></pre>
@@ -8299,9 +8371,11 @@ kubectl get apiservice | grep False                                 # API agrég
 "K8S-018";"Modification de ConfigMap ou de Secret non prise en compte par les pods";"Kubernetes > Configuration";"N3";"0";"ConfigMap, Secret, variables d'environnement, rollout restart, subPath, reloader, configuration non appliquée";"<h2>Symptômes</h2>
 <p>Une valeur a été modifiée dans un ConfigMap ou un Secret mais l'application utilise toujours l'ancienne.</p>
 <h2>Diagnostic</h2>
-<p>Comment la configuration est-elle consommée ?
-- <strong>Variables d'environnement</strong> (<code>env</code>, <code>envFrom</code>) : lues au démarrage du conteneur, <strong>jamais</strong> mises à jour à chaud.
-- <strong>Volume monté</strong> : le fichier est mis à jour après un délai (jusqu'à une minute environ), sauf avec <code>subPath</code> (jamais mis à jour). L'application doit en plus relire le fichier.</p>
+<p>Comment la configuration est-elle consommée ?</p>
+<ul>
+<li><strong>Variables d'environnement</strong> (<code>env</code>, <code>envFrom</code>) : lues au démarrage du conteneur, <strong>jamais</strong> mises à jour à chaud.</li>
+<li><strong>Volume monté</strong> : le fichier est mis à jour après un délai (jusqu'à une minute environ), sauf avec <code>subPath</code> (jamais mis à jour). L'application doit en plus relire le fichier.</li>
+</ul>
 <pre><code class=""language-bash"">kubectl exec &lt;pod&gt; -n &lt;ns&gt; -- env | grep MA_VARIABLE
 kubectl exec &lt;pod&gt; -n &lt;ns&gt; -- cat /etc/config/app.yaml
 </code></pre>
@@ -8618,11 +8692,13 @@ kubectl get node &lt;nœud&gt;
 <li>Vérifier si etcd chiffre les secrets au repos (configuration <code>EncryptionConfiguration</code> sur l'API server, ou option du service Kubernetes managé).</li>
 </ol>
 <h2>Résolution</h2>
-<p>Choisir une approche compatible avec le GitOps :
-1. <strong>External Secrets Operator</strong> : les secrets restent dans un coffre (Vault, Azure Key Vault, AWS Secrets Manager, GCP Secret Manager) ; Git ne contient qu'une référence (<code>ExternalSecret</code>).
-2. <strong>Sealed Secrets</strong> : les secrets sont chiffrés avec la clé publique du cluster ; seul le contrôleur du cluster peut les déchiffrer (sauvegarder sa clé privée).
-3. Activer le chiffrement au repos d'etcd et restreindre par RBAC la lecture des secrets (<code>get</code>, <code>list</code> sur <code>secrets</code>) aux seuls comptes nécessaires.
-4. Faire tourner (renouveler) les secrets qui ont été exposés.</p>
+<p>Choisir une approche compatible avec le GitOps :</p>
+<ol>
+<li><strong>External Secrets Operator</strong> : les secrets restent dans un coffre (Vault, Azure Key Vault, AWS Secrets Manager, GCP Secret Manager) ; Git ne contient qu'une référence (<code>ExternalSecret</code>).</li>
+<li><strong>Sealed Secrets</strong> : les secrets sont chiffrés avec la clé publique du cluster ; seul le contrôleur du cluster peut les déchiffrer (sauvegarder sa clé privée).</li>
+<li>Activer le chiffrement au repos d'etcd et restreindre par RBAC la lecture des secrets (<code>get</code>, <code>list</code> sur <code>secrets</code>) aux seuls comptes nécessaires.</li>
+<li>Faire tourner (renouveler) les secrets qui ont été exposés.</li>
+</ol>
 <h2>Vérification</h2>
 <p>Plus aucun secret en clair dans Git (vérifié par un outil de détection en CI), et les applications lisent leurs secrets depuis la nouvelle source.</p>
 <h2>Escalader si</h2>
@@ -9498,13 +9574,17 @@ vault status          # Sealed: true ? Unseal Progress ? Type de descellement (s
 </code></pre>
 <p>Affiche les écarts entre le state et la réalité, sans rien proposer de modifier dans l'infrastructure.</p>
 <h2>Résolution</h2>
-<p>Pour chaque écart, décider :
-1. <strong>La modification manuelle est voulue</strong> : la reporter dans le code Terraform, puis vérifier que <code>terraform plan</code> ne propose plus rien.
-2. <strong>La modification n'est pas voulue</strong> : laisser Terraform remettre la configuration du code (<code>terraform apply</code>).
-3. Accepter l'état réel dans le state seulement (sans changer le code) : <code>terraform apply -refresh-only</code>, puis aligner le code.</p>
-<p>Pour l'avenir :
-- planifier un <code>terraform plan -detailed-exitcode</code> quotidien en CI (code de sortie <code>2</code> = changements détectés) avec alerte ;
-- restreindre les droits de modification dans la console aux cas d'urgence.</p>
+<p>Pour chaque écart, décider :</p>
+<ol>
+<li><strong>La modification manuelle est voulue</strong> : la reporter dans le code Terraform, puis vérifier que <code>terraform plan</code> ne propose plus rien.</li>
+<li><strong>La modification n'est pas voulue</strong> : laisser Terraform remettre la configuration du code (<code>terraform apply</code>).</li>
+<li>Accepter l'état réel dans le state seulement (sans changer le code) : <code>terraform apply -refresh-only</code>, puis aligner le code.</li>
+</ol>
+<p>Pour l'avenir :</p>
+<ul>
+<li>planifier un <code>terraform plan -detailed-exitcode</code> quotidien en CI (code de sortie <code>2</code> = changements détectés) avec alerte ;</li>
+<li>restreindre les droits de modification dans la console aux cas d'urgence.</li>
+</ul>
 <h2>Vérification</h2>
 <p><code>terraform plan</code> affiche « No changes ».</p>
 <h2>Escalader si</h2>
@@ -9580,19 +9660,25 @@ packer build .
 "SEC-001";"Un utilisateur a cliqué sur un lien d'hameçonnage (phishing)";"Sécurité et réponse à incident > Hameçonnage";"N1";"0";"phishing, hameçonnage, lien cliqué, faux site Microsoft, identifiants saisis, mail frauduleux, premiers gestes";"<h2>Symptômes</h2>
 <p>L'utilisateur appelle : « J'ai cliqué sur un lien dans un mail bizarre », « j'ai saisi mon mot de passe sur une page Microsoft qui n'en était pas une », ou « j'ai ouvert une pièce jointe ».</p>
 <h2>Diagnostic</h2>
-<p>Remercier l'utilisateur d'avoir appelé (ne jamais le culpabiliser : un signalement rapide limite les dégâts). Lui poser ces questions :
-1. A-t-il seulement <strong>cliqué</strong>, ou a-t-il <strong>saisi des identifiants</strong> ? Validé une demande MFA ?
-2. A-t-il <strong>ouvert une pièce jointe</strong> ou téléchargé et lancé un fichier ?
-3. Quand ? Depuis quel appareil ?
-4. Récupérer le message (le faire signaler via le bouton <strong>Signaler</strong> d'Outlook, ou le transférer <strong>en pièce jointe</strong> au support).</p>
+<p>Remercier l'utilisateur d'avoir appelé (ne jamais le culpabiliser : un signalement rapide limite les dégâts). Lui poser ces questions :</p>
+<ol>
+<li>A-t-il seulement <strong>cliqué</strong>, ou a-t-il <strong>saisi des identifiants</strong> ? Validé une demande MFA ?</li>
+<li>A-t-il <strong>ouvert une pièce jointe</strong> ou téléchargé et lancé un fichier ?</li>
+<li>Quand ? Depuis quel appareil ?</li>
+<li>Récupérer le message (le faire signaler via le bouton <strong>Signaler</strong> d'Outlook, ou le transférer <strong>en pièce jointe</strong> au support).</li>
+</ol>
 <h2>Résolution</h2>
 <p><strong>Clic seul, rien saisi ni téléchargé</strong> : fermer la page, signaler le message, surveiller ; risque faible.</p>
-<p><strong>Identifiants saisis ou MFA validée</strong> — urgence :
-1. Réinitialiser le mot de passe immédiatement (UTIL-003) et <strong>révoquer les sessions</strong> (ENTRA-011).
-2. Escalader en N2 pour la vérification du compte (SEC-002).</p>
-<p><strong>Pièce jointe ouverte / fichier exécuté</strong> :
-1. <strong>Débrancher le poste du réseau</strong> (câble et Wi-Fi), ne pas l'éteindre.
-2. Escalader immédiatement (SEC-005).</p>
+<p><strong>Identifiants saisis ou MFA validée</strong> — urgence :</p>
+<ol>
+<li>Réinitialiser le mot de passe immédiatement (UTIL-003) et <strong>révoquer les sessions</strong> (ENTRA-011).</li>
+<li>Escalader en N2 pour la vérification du compte (SEC-002).</li>
+</ol>
+<p><strong>Pièce jointe ouverte / fichier exécuté</strong> :</p>
+<ol>
+<li><strong>Débrancher le poste du réseau</strong> (câble et Wi-Fi), ne pas l'éteindre.</li>
+<li>Escalader immédiatement (SEC-005).</li>
+</ol>
 <p>Dans tous les cas : prévenir la sécurité pour bloquer l'expéditeur/l'URL et rechercher le même message chez les autres utilisateurs.</p>
 <h2>Vérification</h2>
 <p>Mot de passe changé, sessions révoquées, message supprimé de toutes les boîtes, aucune activité suspecte constatée par le N2.</p>
@@ -9631,18 +9717,22 @@ Get-Mailbox jdupont@entreprise.fr | Select ForwardingSmtpAddress, DeliverToMailb
 <h2>Diagnostic</h2>
 <p>Ne pas chercher à comprendre seul : <strong>la rapidité de l'isolement est décisive</strong>. Noter l'heure, le nom du poste, l'utilisateur, ce qui est affiché (photo de l'écran).</p>
 <h2>Résolution</h2>
-<p><strong>Premiers gestes (N1, immédiatement)</strong> :
-1. <strong>Isoler</strong> le poste du réseau : débrancher le câble, couper le Wi-Fi. <strong>Ne pas l'éteindre</strong> (la mémoire contient des éléments utiles à l'enquête et parfois des clés).
-2. Si l'EDR le permet : action d'<strong>isolement</strong> de l'appareil depuis la console.
-3. Prévenir immédiatement le N2/N3 et le responsable sécurité par téléphone, pas seulement par ticket.
-4. Ne pas payer, ne pas contacter les attaquants, ne pas supprimer la note de rançon.</p>
-<p><strong>Ensuite (N2/N3, cellule de crise)</strong> :
-1. Identifier l'étendue : autres postes, serveurs, partages (fichiers modifiés récemment), comptes utilisés.
-2. Couper si besoin les accès à grande échelle (VPN, partages, liaisons inter-sites, synchronisations OneDrive).
-3. <strong>Protéger les sauvegardes</strong> : vérifier qu'elles sont intactes et les isoler (VIRT-010).
-4. Désactiver les comptes compromis ; suspecter les comptes administrateurs.
-5. Préserver les preuves (SEC-010), déposer plainte, signaler (ANSSI / CERT-FR, cybermalveillance.gouv.fr, assureur, CNIL si données personnelles).
-6. Restaurer sur des systèmes <strong>reconstruits ou assainis</strong>, pas sur les machines infectées.</p>
+<p><strong>Premiers gestes (N1, immédiatement)</strong> :</p>
+<ol>
+<li><strong>Isoler</strong> le poste du réseau : débrancher le câble, couper le Wi-Fi. <strong>Ne pas l'éteindre</strong> (la mémoire contient des éléments utiles à l'enquête et parfois des clés).</li>
+<li>Si l'EDR le permet : action d'<strong>isolement</strong> de l'appareil depuis la console.</li>
+<li>Prévenir immédiatement le N2/N3 et le responsable sécurité par téléphone, pas seulement par ticket.</li>
+<li>Ne pas payer, ne pas contacter les attaquants, ne pas supprimer la note de rançon.</li>
+</ol>
+<p><strong>Ensuite (N2/N3, cellule de crise)</strong> :</p>
+<ol>
+<li>Identifier l'étendue : autres postes, serveurs, partages (fichiers modifiés récemment), comptes utilisés.</li>
+<li>Couper si besoin les accès à grande échelle (VPN, partages, liaisons inter-sites, synchronisations OneDrive).</li>
+<li><strong>Protéger les sauvegardes</strong> : vérifier qu'elles sont intactes et les isoler (VIRT-010).</li>
+<li>Désactiver les comptes compromis ; suspecter les comptes administrateurs.</li>
+<li>Préserver les preuves (SEC-010), déposer plainte, signaler (ANSSI / CERT-FR, cybermalveillance.gouv.fr, assureur, CNIL si données personnelles).</li>
+<li>Restaurer sur des systèmes <strong>reconstruits ou assainis</strong>, pas sur les machines infectées.</li>
+</ol>
 <h2>Vérification</h2>
 <p>Propagation stoppée, périmètre connu, sauvegardes saines confirmées.</p>
 <h2>Escalader si</h2>
@@ -9772,15 +9862,19 @@ fail2ban-client status sshd
 <h2>Diagnostic</h2>
 <p>Recueillir : date, heure, lieu, circonstances, appareil (numéro d'inventaire GLPI), appareil chiffré (BitLocker) ? Données sensibles stockées localement ?</p>
 <h2>Résolution</h2>
-<p><strong>Appareil perdu ou volé</strong> :
-1. Révoquer les sessions et changer le mot de passe de l'utilisateur (ENTRA-011, UTIL-003).
-2. Intune : <strong>Verrouillage à distance</strong> si l'appareil peut être retrouvé ; <strong>Réinitialisation</strong> (effacement complet) pour un appareil volé ; <strong>Mise hors service</strong> (données professionnelles seulement) pour un téléphone personnel.
-3. Désactiver l'appareil dans Entra ID / l'AD, retirer ses certificats VPN/Wi-Fi.
-4. Vérifier que le disque était chiffré : sans chiffrement, évaluer les données exposées (possible notification CNIL).
-5. Faire déclarer le vol à la police (récépissé pour l'assurance) et mettre à jour la fiche dans GLPI (statut « volé »).</p>
-<p><strong>Clé USB inconnue</strong> :
-1. <strong>Ne pas la brancher</strong>, ni sur un poste ni « juste pour voir ».
-2. La remettre au responsable sécurité, qui l'analysera sur une machine isolée dédiée, ou la détruira.</p>
+<p><strong>Appareil perdu ou volé</strong> :</p>
+<ol>
+<li>Révoquer les sessions et changer le mot de passe de l'utilisateur (ENTRA-011, UTIL-003).</li>
+<li>Intune : <strong>Verrouillage à distance</strong> si l'appareil peut être retrouvé ; <strong>Réinitialisation</strong> (effacement complet) pour un appareil volé ; <strong>Mise hors service</strong> (données professionnelles seulement) pour un téléphone personnel.</li>
+<li>Désactiver l'appareil dans Entra ID / l'AD, retirer ses certificats VPN/Wi-Fi.</li>
+<li>Vérifier que le disque était chiffré : sans chiffrement, évaluer les données exposées (possible notification CNIL).</li>
+<li>Faire déclarer le vol à la police (récépissé pour l'assurance) et mettre à jour la fiche dans GLPI (statut « volé »).</li>
+</ol>
+<p><strong>Clé USB inconnue</strong> :</p>
+<ol>
+<li><strong>Ne pas la brancher</strong>, ni sur un poste ni « juste pour voir ».</li>
+<li>La remettre au responsable sécurité, qui l'analysera sur une machine isolée dédiée, ou la détruira.</li>
+</ol>
 <h2>Vérification</h2>
 <p>Sessions révoquées, appareil effacé ou bloqué, déclaration faite, inventaire à jour.</p>
 <h2>Escalader si</h2>
@@ -10014,14 +10108,16 @@ ClientAliveCountMax 2
 <li><strong>État des lieux</strong> : comparer l'existant aux grandes familles de mesures de l'article 21 de la directive (analyse de risques, gestion des incidents, continuité, chaîne d'approvisionnement, sécurité des développements et de la maintenance, évaluation de l'efficacité, hygiène et formation, cryptographie, contrôle d'accès et gestion des actifs, authentification multifacteur).</li>
 </ol>
 <h2>Résolution</h2>
-<p>Actions techniques prioritaires, utiles même hors obligation :
-1. <strong>Inventaire</strong> à jour des actifs (GLPI) et des comptes à privilèges (ADS-025).
-2. <strong>MFA</strong> pour tous les accès distants et les comptes d'administration.
-3. <strong>Sauvegardes</strong> hors ligne testées (VIRT-008, VIRT-010) et plan de reprise (SEC-016).
-4. <strong>Journalisation centralisée</strong> (FW-046, SEC-013) et procédure de <strong>gestion d'incident</strong> avec circuit de notification à l'autorité.
-5. <strong>Gestion des vulnérabilités</strong> : correctifs dans des délais définis (SEC-008, SEC-021).
-6. Exigences de sécurité dans les contrats fournisseurs et accès prestataires tracés (SEC-028).
-7. Sensibilisation régulière des utilisateurs.</p>
+<p>Actions techniques prioritaires, utiles même hors obligation :</p>
+<ol>
+<li><strong>Inventaire</strong> à jour des actifs (GLPI) et des comptes à privilèges (ADS-025).</li>
+<li><strong>MFA</strong> pour tous les accès distants et les comptes d'administration.</li>
+<li><strong>Sauvegardes</strong> hors ligne testées (VIRT-008, VIRT-010) et plan de reprise (SEC-016).</li>
+<li><strong>Journalisation centralisée</strong> (FW-046, SEC-013) et procédure de <strong>gestion d'incident</strong> avec circuit de notification à l'autorité.</li>
+<li><strong>Gestion des vulnérabilités</strong> : correctifs dans des délais définis (SEC-008, SEC-021).</li>
+<li>Exigences de sécurité dans les contrats fournisseurs et accès prestataires tracés (SEC-028).</li>
+<li>Sensibilisation régulière des utilisateurs.</li>
+</ol>
 <h2>Vérification</h2>
 <p>Une feuille de route est validée par la direction, avec un responsable et une échéance pour chaque mesure.</p>
 <h2>Escalader si</h2>
@@ -10094,12 +10190,14 @@ ClientAliveCountMax 2
 <li>Rechercher d'abord s'ils ont déjà été vus : journaux du pare-feu, du proxy, du DNS, de la messagerie (trace, ENTRA-006) et de l'EDR. Un poste qui a déjà contacté le domaine doit être traité (SEC-005).</li>
 </ol>
 <h2>Résolution</h2>
-<p>Bloquer à plusieurs niveaux, en documentant chaque ajout (date, source, ticket) :
-1. <strong>Pare-feu</strong> : objet ou groupe « IOC-bloqués » utilisé dans une règle de refus en haut de la politique (entrant et sortant).
-2. <strong>DNS</strong> : zone de blocage ou politique DNS qui renvoie une réponse vide pour le domaine.
-3. <strong>Messagerie</strong> : liste d'expéditeurs et de domaines bloqués (Defender for Office 365 : <em>Tenant Allow/Block List</em>), purge des messages déjà reçus.
-4. <strong>EDR</strong> : indicateurs personnalisés (hash, domaine) en mode bloquer.
-5. <strong>Proxy / filtrage web</strong> : catégorie personnalisée bloquée.</p>
+<p>Bloquer à plusieurs niveaux, en documentant chaque ajout (date, source, ticket) :</p>
+<ol>
+<li><strong>Pare-feu</strong> : objet ou groupe « IOC-bloqués » utilisé dans une règle de refus en haut de la politique (entrant et sortant).</li>
+<li><strong>DNS</strong> : zone de blocage ou politique DNS qui renvoie une réponse vide pour le domaine.</li>
+<li><strong>Messagerie</strong> : liste d'expéditeurs et de domaines bloqués (Defender for Office 365 : <em>Tenant Allow/Block List</em>), purge des messages déjà reçus.</li>
+<li><strong>EDR</strong> : indicateurs personnalisés (hash, domaine) en mode bloquer.</li>
+<li><strong>Proxy / filtrage web</strong> : catégorie personnalisée bloquée.</li>
+</ol>
 <h2>Vérification</h2>
 <p>Un test (résolution DNS, accès web depuis un poste de test) est refusé et le refus apparaît dans les journaux.</p>
 <h2>Escalader si</h2>
@@ -10107,11 +10205,13 @@ ClientAliveCountMax 2
 "SEC-023";"Mettre en place un coffre-fort de mots de passe pour l'équipe informatique";"Sécurité et réponse à incident > Secrets";"N2";"0";"coffre-fort, gestionnaire de mots de passe, Vaultwarden, Bitwarden, KeePassXC, break glass, secrets";"<h2>Symptômes</h2>
 <p>Les mots de passe des équipements et comptes de service sont dans un fichier Excel partagé, un carnet ou la mémoire d'une seule personne ; après un départ, plus personne n'a accès à un pare-feu.</p>
 <h2>Diagnostic</h2>
-<p>Besoins à couvrir :
-1. Partage par <strong>équipe</strong> avec droits différents (réseau, systèmes, prestataires).
-2. <strong>Traçabilité</strong> de qui consulte quoi.
-3. Double authentification pour l'accès au coffre.
-4. <strong>Continuité</strong> : accès de secours si le coffre ou son administrateur est indisponible.</p>
+<p>Besoins à couvrir :</p>
+<ol>
+<li>Partage par <strong>équipe</strong> avec droits différents (réseau, systèmes, prestataires).</li>
+<li><strong>Traçabilité</strong> de qui consulte quoi.</li>
+<li>Double authentification pour l'accès au coffre.</li>
+<li><strong>Continuité</strong> : accès de secours si le coffre ou son administrateur est indisponible.</li>
+</ol>
 <h2>Résolution</h2>
 <ol>
 <li>Choisir un outil : Bitwarden (offre éditeur, ou serveur compatible Vaultwarden auto-hébergé) pour le partage en équipe ; KeePassXC (fichier chiffré) pour un usage simple ou hors ligne.</li>
@@ -10218,11 +10318,13 @@ ClientAliveCountMax 2
 "SEC-028";"Donner un accès distant à un prestataire de façon temporaire et tracée";"Sécurité et réponse à incident > Accès tiers";"N2";"0";"prestataire, accès tiers, télémaintenance, VPN prestataire, bastion, compte temporaire, traçabilité";"<h2>Symptômes</h2>
 <p>Un éditeur ou un prestataire demande un accès à distance à un serveur pour une intervention ou une maintenance.</p>
 <h2>Diagnostic</h2>
-<p>Questions à poser :
-1. Quel périmètre exact (serveurs, applications) et quels droits ?
-2. Quelle durée (intervention ponctuelle ou contrat de maintenance) ?
-3. Quel moyen (outil de prise en main fourni par le prestataire, VPN, bastion) ?
-4. Qui valide et qui supervise côté interne ?</p>
+<p>Questions à poser :</p>
+<ol>
+<li>Quel périmètre exact (serveurs, applications) et quels droits ?</li>
+<li>Quelle durée (intervention ponctuelle ou contrat de maintenance) ?</li>
+<li>Quel moyen (outil de prise en main fourni par le prestataire, VPN, bastion) ?</li>
+<li>Qui valide et qui supervise côté interne ?</li>
+</ol>
 <h2>Résolution</h2>
 <ol>
 <li><strong>Compte nominatif</strong> par intervenant (jamais de compte partagé), avec date d'expiration (UTIL-013) et double authentification.</li>
@@ -10827,10 +10929,12 @@ az vm user reset-ssh -g rg-app -n vm-web01
 <h2>Diagnostic</h2>
 <pre><code class=""language-bash"">nslookup stapp.blob.core.windows.net            # depuis la machine cliente (VM Azure ou poste sur site)
 </code></pre>
-<p>Résultat attendu : <code>stapp.privatelink.blob.core.windows.net</code> → <code>10.x.x.x</code>. La résolution privée nécessite :
-- une <strong>zone DNS privée</strong> (<code>privatelink.blob.core.windows.net</code>, etc.) contenant l'enregistrement ;
-- cette zone <strong>liée</strong> au réseau virtuel du client ;
-- un client qui utilise le DNS Azure (<code>168.63.129.16</code>) ou un résolveur qui y redirige.</p>
+<p>Résultat attendu : <code>stapp.privatelink.blob.core.windows.net</code> → <code>10.x.x.x</code>. La résolution privée nécessite :</p>
+<ul>
+<li>une <strong>zone DNS privée</strong> (<code>privatelink.blob.core.windows.net</code>, etc.) contenant l'enregistrement ;</li>
+<li>cette zone <strong>liée</strong> au réseau virtuel du client ;</li>
+<li>un client qui utilise le DNS Azure (<code>168.63.129.16</code>) ou un résolveur qui y redirige.</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Créer/associer la zone DNS privée au point de terminaison (<em>groupe de zones DNS</em> du Private Endpoint) et lier la zone aux VNet clients (y compris les VNet en étoile/hub).</li>
@@ -10934,10 +11038,12 @@ az webapp log tail -g rg-app -n app-web
 </ol>
 <h2>Résolution</h2>
 <p><strong>Fichiers seulement</strong> : élément de sauvegarde &gt; <strong>Récupération de fichiers</strong> &gt; choisir le point &gt; télécharger et exécuter le script : les disques de la sauvegarde sont montés sur une machine (VM Azure de préférence), copier les fichiers, puis <strong>démonter</strong> depuis le portail.</p>
-<p><strong>VM complète</strong> : <strong>Restaurer la VM</strong> &gt; point de restauration &gt; options :
-- <strong>Créer une machine virtuelle</strong> (nouvelle VM, nom différent : idéal pour un test sans toucher à la production) ;
-- <strong>Restaurer les disques</strong> (puis créer/attacher manuellement, pour garder une configuration particulière) ;
-- <strong>Remplacer l'existant</strong> (remplace les disques de la VM actuelle).</p>
+<p><strong>VM complète</strong> : <strong>Restaurer la VM</strong> &gt; point de restauration &gt; options :</p>
+<ul>
+<li><strong>Créer une machine virtuelle</strong> (nouvelle VM, nom différent : idéal pour un test sans toucher à la production) ;</li>
+<li><strong>Restaurer les disques</strong> (puis créer/attacher manuellement, pour garder une configuration particulière) ;</li>
+<li><strong>Remplacer l'existant</strong> (remplace les disques de la VM actuelle).</li>
+</ul>
 <p>Après restauration : vérifier IP, DNS, appartenance au domaine (UTIL-004 si la relation d'approbation est rompue), extensions et sauvegarde de la nouvelle VM.</p>
 <p>Tester ces restaurations régulièrement (VIRT-008) et activer l'<strong>immuabilité</strong> et la suppression réversible améliorée sur le coffre (VIRT-010).</p>
 <h2>Vérification</h2>
@@ -11120,13 +11226,15 @@ azcmagent check
 <li>Repérer les recommandations qui touchent des ressources <strong>exposées sur Internet</strong> ou contenant des données sensibles.</li>
 </ol>
 <h2>Résolution</h2>
-<p>Priorités habituelles :
-1. <strong>Identités</strong> : MFA pour tous les comptes ayant des droits sur l'abonnement, pas de comptes externes ou obsolètes avec des rôles propriétaires.
-2. <strong>Exposition réseau</strong> : ports d'administration (RDP, SSH) ouverts sur Internet (AZ-015), comptes de stockage et bases accessibles publiquement (AZ-010).
-3. <strong>Vulnérabilités</strong> des VM et des images de conteneurs, correctifs manquants.
-4. <strong>Chiffrement et sauvegarde</strong> des données sensibles (AZ-014).
-5. Utiliser la correction rapide (<em>Fix</em>) quand elle existe, et des stratégies Azure Policy (AZ-020) pour éviter que le problème revienne.
-6. Exempter, avec justification et date de revue, ce qui n'est pas applicable.</p>
+<p>Priorités habituelles :</p>
+<ol>
+<li><strong>Identités</strong> : MFA pour tous les comptes ayant des droits sur l'abonnement, pas de comptes externes ou obsolètes avec des rôles propriétaires.</li>
+<li><strong>Exposition réseau</strong> : ports d'administration (RDP, SSH) ouverts sur Internet (AZ-015), comptes de stockage et bases accessibles publiquement (AZ-010).</li>
+<li><strong>Vulnérabilités</strong> des VM et des images de conteneurs, correctifs manquants.</li>
+<li><strong>Chiffrement et sauvegarde</strong> des données sensibles (AZ-014).</li>
+<li>Utiliser la correction rapide (<em>Fix</em>) quand elle existe, et des stratégies Azure Policy (AZ-020) pour éviter que le problème revienne.</li>
+<li>Exempter, avec justification et date de revue, ce qui n'est pas applicable.</li>
+</ol>
 <h2>Vérification</h2>
 <p>Le Secure Score progresse et plus aucune recommandation de risque élevé ne concerne une ressource exposée.</p>
 <h2>Escalader si</h2>
@@ -11502,10 +11610,12 @@ aws cloudtrail lookup-events --lookup-attributes AttributeKey=ResourceName,Attri
 <h2>Diagnostic</h2>
 <pre><code class=""language-bash"">aws ssm describe-instance-information --query &quot;InstanceInformationList[].{id:InstanceId,ping:PingStatus,agent:AgentVersion}&quot; --output table
 </code></pre>
-<p>Trois conditions sont nécessaires :
-1. <strong>SSM Agent</strong> installé et démarré (présent par défaut sur Amazon Linux, Ubuntu et Windows AWS récents) : <code>systemctl status amazon-ssm-agent</code> (ou <code>snap.amazon-ssm-agent.amazon-ssm-agent</code> sur Ubuntu).
-2. <strong>Rôle d'instance</strong> avec la politique <code>AmazonSSMManagedInstanceCore</code> (ou la <em>Default Host Management Configuration</em> activée).
-3. <strong>Réseau</strong> sortant HTTPS vers <code>ssm</code>, <code>ssmmessages</code>, <code>ec2messages</code> (NAT ou points de terminaison VPC d'interface).</p>
+<p>Trois conditions sont nécessaires :</p>
+<ol>
+<li><strong>SSM Agent</strong> installé et démarré (présent par défaut sur Amazon Linux, Ubuntu et Windows AWS récents) : <code>systemctl status amazon-ssm-agent</code> (ou <code>snap.amazon-ssm-agent.amazon-ssm-agent</code> sur Ubuntu).</li>
+<li><strong>Rôle d'instance</strong> avec la politique <code>AmazonSSMManagedInstanceCore</code> (ou la <em>Default Host Management Configuration</em> activée).</li>
+<li><strong>Réseau</strong> sortant HTTPS vers <code>ssm</code>, <code>ssmmessages</code>, <code>ec2messages</code> (NAT ou points de terminaison VPC d'interface).</li>
+</ol>
 <h2>Résolution</h2>
 <ol>
 <li>Attacher un profil d'instance avec la politique requise (pas besoin de redémarrer ; redémarrer l'agent accélère la prise en compte).</li>
@@ -12062,11 +12172,13 @@ jcmd &lt;PID&gt; GC.heap_info
 <pre><code class=""language-bash"">for i in 1 2 3; do sudo -u tomcat jcmd &lt;PID&gt; Thread.print &gt; /var/tmp/threads_$i.txt; sleep 10; done
 </code></pre>
 <p>(Alternative : <code>jstack &lt;PID&gt;</code> ou <code>kill -3 &lt;PID&gt;</code> qui écrit le dump dans la sortie standard de la JVM.)</p>
-<p>Lecture :
-- <code>Found one Java-level deadlock</code> → interblocage (affiché en fin de dump).
-- Beaucoup de threads <code>http-nio-8080-exec-*</code> en <strong>WAITING</strong> sur <code>getConnection</code> d'un pool (HikariCP, DBCP) → <strong>pool de connexions épuisé</strong> (requêtes lentes ou connexions non rendues).
-- Threads <strong>BLOCKED</strong> sur le même verrou → contention.
-- Threads en <code>RUNNABLE</code> dans des appels réseau (<code>socketRead0</code>) → service externe qui ne répond pas (pas de délai d'expiration configuré).</p>
+<p>Lecture :</p>
+<ul>
+<li><code>Found one Java-level deadlock</code> → interblocage (affiché en fin de dump).</li>
+<li>Beaucoup de threads <code>http-nio-8080-exec-*</code> en <strong>WAITING</strong> sur <code>getConnection</code> d'un pool (HikariCP, DBCP) → <strong>pool de connexions épuisé</strong> (requêtes lentes ou connexions non rendues).</li>
+<li>Threads <strong>BLOCKED</strong> sur le même verrou → contention.</li>
+<li>Threads en <code>RUNNABLE</code> dans des appels réseau (<code>socketRead0</code>) → service externe qui ne répond pas (pas de délai d'expiration configuré).</li>
+</ul>
 <h2>Résolution</h2>
 <ol>
 <li>Débloquer en urgence par un redémarrage, <strong>après</strong> avoir pris les dumps.</li>
@@ -12290,10 +12402,12 @@ disk_free_limit.absolute = 5GB
 "GLPI-001";"Brancher GLPI AI sur une IA locale (Ollama) hébergée en interne";"GLPI > GLPI AI";"N2";"0";"GLPI AI, Ollama, IA locale, LLM interne, embeddings, bge-m3, Ministral, Mistral, souveraineté, RGPD, plugin glpiai";"<h2>Symptômes</h2>
 <p>Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de résolution s'appuyant sur la base de connaissances, classification, recherche de tickets similaires) <strong>sans envoyer les tickets à un fournisseur externe</strong>. Ollama est la voie la plus simple ; pour un serveur de production (requêtes simultanées, clé d'API native), voir GLPI-010 (vLLM).</p>
 <h2>Diagnostic</h2>
-<p>Prérequis à vérifier :
-1. GLPI 11 ou 12 et le plugin <strong>GLPI AI</strong> (disponible avec un abonnement GLPI Network).
-2. Avec le fournisseur <strong>Ollama</strong>, la documentation du plugin indique que le chat, les actions et les embeddings (recherche par le sens) fonctionnent ; le traitement par lot et la dictée ne sont pas disponibles.
-3. Un serveur pour l'IA : une carte graphique de 16 Go de VRAM (ex. RTX 5060 Ti 16 Go, 180 W) fait tourner confortablement un modèle de 12 à 20 milliards de paramètres en laissant de la place au contexte ; les embeddings tournent même sans GPU. Le modèle doit tenir <strong>entièrement</strong> en VRAM, sinon les réponses deviennent très lentes.</p>
+<p>Prérequis à vérifier :</p>
+<ol>
+<li>GLPI 11 ou 12 et le plugin <strong>GLPI AI</strong> (disponible avec un abonnement GLPI Network).</li>
+<li>Avec le fournisseur <strong>Ollama</strong>, la documentation du plugin indique que le chat, les actions et les embeddings (recherche par le sens) fonctionnent ; le traitement par lot et la dictée ne sont pas disponibles.</li>
+<li>Un serveur pour l'IA : une carte graphique de 16 Go de VRAM (ex. RTX 5060 Ti 16 Go, 180 W) fait tourner confortablement un modèle de 12 à 20 milliards de paramètres en laissant de la place au contexte ; les embeddings tournent même sans GPU. Le modèle doit tenir <strong>entièrement</strong> en VRAM, sinon les réponses deviennent très lentes.</li>
+</ol>
 <h2>Résolution</h2>
 <ol>
 <li><strong>Installer Ollama</strong> sur le serveur IA (Linux) et télécharger les modèles :</li>
@@ -12320,13 +12434,17 @@ ollama pull bge-m3             # embeddings multilingues (recherche par le sens)
 "GLPI-002";"Importer la base de connaissances glpi-kb-fr dans GLPI";"GLPI > Base de connaissances";"N2";"0";"import base de connaissances, glpi-kb-fr, Data Injection, API GLPI, KnowbaseItem, catégories, ciblage, articles non publiés";"<h2>Symptômes</h2>
 <p>Vous voulez démarrer avec une base de connaissances fournie (fiches N1 à N3) plutôt qu'une base vide, et la mettre à jour régulièrement.</p>
 <h2>Diagnostic</h2>
-<p>Deux méthodes, détaillées dans le fichier <code>IMPORT.md</code> du dépôt :
-- <strong>Script API</strong> (<code>tools/kb.py push</code>) : crée les catégories, les articles, leur catégorie et leur <strong>ciblage</strong> ; peut être relancé pour mettre à jour (rapprochement par titre).
-- <strong>Plugin Data Injection</strong> : import manuel des fichiers CSV <code>dist/categories.csv</code> puis <code>dist/glpi-kb-fr.csv</code>.</p>
+<p>Deux méthodes, détaillées dans le fichier <code>IMPORT.md</code> du dépôt :</p>
+<ul>
+<li><strong>Script API</strong> (<code>tools/kb.py push</code>) : crée les catégories, les articles, leur catégorie et leur <strong>ciblage</strong> ; peut être relancé pour mettre à jour (rapprochement par titre).</li>
+<li><strong>Plugin Data Injection</strong> : import manuel des fichiers CSV <code>dist/categories.csv</code> puis <code>dist/glpi-kb-fr.csv</code>.</li>
+</ul>
 <h2>Résolution</h2>
-<p><strong>Méthode API (recommandée)</strong> :
-1. GLPI : <em>Configuration &gt; Générale &gt; API</em> : activer l'API REST, créer un client API (filtré par IP) et noter l'<strong>App-Token</strong> ; dans les préférences d'un compte de service dédié (droits sur la base de connaissances), générer un <strong>jeton d'API</strong>.
-2. Sur un poste avec Python :</p>
+<p><strong>Méthode API (recommandée)</strong> :</p>
+<ol>
+<li>GLPI : <em>Configuration &gt; Générale &gt; API</em> : activer l'API REST, créer un client API (filtré par IP) et noter l'<strong>App-Token</strong> ; dans les préférences d'un compte de service dédié (droits sur la base de connaissances), générer un <strong>jeton d'API</strong>.</li>
+<li>Sur un poste avec Python :</li>
+</ol>
 <pre><code class=""language-bash"">git clone https://github.com/peahfr/glpi-kb-fr &amp;&amp; cd glpi-kb-fr
 pip install -r requirements.txt
 export GLPI_URL=https://glpi.entreprise.local GLPI_APP_TOKEN=… GLPI_USER_TOKEN=…
@@ -12647,11 +12765,13 @@ curl -s -o /dev/null -w '%{http_code}\n' http://srv-ia.entreprise.local:8000/v1/
 "GLPI-014";"GLPI : sauvegarder et restaurer l'instance (base et fichiers)";"GLPI > Administration";"N2";"0";"GLPI, sauvegarde, restauration, mysqldump, files, config, marketplace, migration serveur";"<h2>Symptômes</h2>
 <p>Avant une mise à jour (GLPI-007), une migration de serveur, ou pour la sauvegarde quotidienne, il faut une copie complète et restaurable de GLPI.</p>
 <h2>Diagnostic</h2>
-<p>Une instance GLPI se compose de :
-- la <strong>base de données</strong> ;
-- le dossier des <strong>données</strong> (<code>files/</code>, ou le répertoire défini par <code>GLPI_VAR_DIR</code>, souvent <code>/var/lib/glpi</code>) : documents joints, sessions, cache ;
-- le dossier de <strong>configuration</strong> (<code>config/</code> ou <code>/etc/glpi</code>), qui contient la connexion à la base et la clé de chiffrement <code>glpicrypt.key</code> ;
-- les <strong>plugins</strong> (<code>plugins/</code> et <code>marketplace/</code>).</p>
+<p>Une instance GLPI se compose de :</p>
+<ul>
+<li>la <strong>base de données</strong> ;</li>
+<li>le dossier des <strong>données</strong> (<code>files/</code>, ou le répertoire défini par <code>GLPI_VAR_DIR</code>, souvent <code>/var/lib/glpi</code>) : documents joints, sessions, cache ;</li>
+<li>le dossier de <strong>configuration</strong> (<code>config/</code> ou <code>/etc/glpi</code>), qui contient la connexion à la base et la clé de chiffrement <code>glpicrypt.key</code> ;</li>
+<li>les <strong>plugins</strong> (<code>plugins/</code> et <code>marketplace/</code>).</li>
+</ul>
 <p>Sans la clé de chiffrement, les mots de passe stockés (LDAP, collecteurs, API) ne peuvent pas être déchiffrés après restauration.</p>
 <h2>Résolution</h2>
 <ol>
@@ -12732,11 +12852,13 @@ diagnose debug flow trace start 30
 </ul>
 <p>Depuis l'interface graphique (selon le modèle) : <em>Network &gt; Diagnostics &gt; Packet Capture</em>, qui produit directement un fichier pcap.</p>
 <h2>Résolution</h2>
-<p>Lire la capture :
-- <strong>SYN entrant, pas de SYN sortant</strong> : bloqué par le pare-feu → debug flow (FW-001) ;
-- <strong>SYN sortant, pas de SYN-ACK</strong> : le serveur ne répond pas (service arrêté, pare-feu local, mauvaise passerelle) ;
-- <strong>SYN-ACK qui revient par une autre interface</strong> : routage asymétrique (NET-015) ;
-- <strong>RST</strong> du serveur : rien n'écoute sur le port.</p>
+<p>Lire la capture :</p>
+<ul>
+<li><strong>SYN entrant, pas de SYN sortant</strong> : bloqué par le pare-feu → debug flow (FW-001) ;</li>
+<li><strong>SYN sortant, pas de SYN-ACK</strong> : le serveur ne répond pas (service arrêté, pare-feu local, mauvaise passerelle) ;</li>
+<li><strong>SYN-ACK qui revient par une autre interface</strong> : routage asymétrique (NET-015) ;</li>
+<li><strong>RST</strong> du serveur : rien n'écoute sur le port.</li>
+</ul>
 <h2>Vérification</h2>
 <p>L'échange complet SYN / SYN-ACK / ACK apparaît sur les interfaces d'entrée et de sortie.</p>
 <h2>Escalader si</h2>
@@ -13307,11 +13429,13 @@ show asp drop
 <li>Téléchargement en pcap depuis un navigateur : <code>https://&lt;ip-asa&gt;/admin/capture/CAPIN/pcap</code>.</li>
 </ul>
 <h2>Résolution</h2>
-<p>Selon le motif de rejet :
-- <code>acl-drop</code> : ACL manquante (FW-021) ;
-- <code>rpf-violated</code> : vérification de chemin retour active sans route correspondante ;
-- <code>tcp-not-syn</code> : paquet hors session, souvent routage asymétrique (NET-015) ;
-- aucun paquet dans <code>CAPIN</code> : le trafic n'arrive pas jusqu'à l'ASA (routage amont, VLAN).</p>
+<p>Selon le motif de rejet :</p>
+<ul>
+<li><code>acl-drop</code> : ACL manquante (FW-021) ;</li>
+<li><code>rpf-violated</code> : vérification de chemin retour active sans route correspondante ;</li>
+<li><code>tcp-not-syn</code> : paquet hors session, souvent routage asymétrique (NET-015) ;</li>
+<li>aucun paquet dans <code>CAPIN</code> : le trafic n'arrive pas jusqu'à l'ASA (routage amont, VLAN).</li>
+</ul>
 <p>Supprimer les captures après usage : <code>no capture CAPIN</code>, <code>no capture CAPOUT</code>, <code>no capture CAPDROP</code>.</p>
 <h2>Vérification</h2>
 <p><code>CAPIN</code> et <code>CAPOUT</code> montrent l'échange complet, et <code>show asp drop</code> n'augmente plus pour ce motif.</p>
@@ -13870,10 +13994,12 @@ less mp-log ikemgr.log
 "FW-044";"Publier un service interne sur Internet de façon sécurisée (DMZ, reverse proxy)";"Pare-feu > Méthodes";"N3";"0";"DMZ, reverse proxy, publication, exposition internet, WAF, RDP exposé, sécurité";"<h2>Symptômes</h2>
 <p>Un métier demande d'accéder « de l'extérieur » à une application interne (intranet, outil métier, GLPI, bureau à distance).</p>
 <h2>Diagnostic</h2>
-<p>Questions à poser avant toute ouverture :
-1. Qui doit y accéder ? (collaborateurs → VPN ou ZTNA ; partenaires ou public → publication)
-2. L'application gère-t-elle une authentification forte (MFA, SSO) ?
-3. Est-elle à jour et maintenue ?</p>
+<p>Questions à poser avant toute ouverture :</p>
+<ol>
+<li>Qui doit y accéder ? (collaborateurs → VPN ou ZTNA ; partenaires ou public → publication)</li>
+<li>L'application gère-t-elle une authentification forte (MFA, SSO) ?</li>
+<li>Est-elle à jour et maintenue ?</li>
+</ol>
 <h2>Résolution</h2>
 <ol>
 <li><strong>Jamais</strong> d'exposition directe d'un service d'administration (RDP, SSH, interfaces d'administration, bases de données) : passer par le VPN (FW-005) ou un bastion.</li>

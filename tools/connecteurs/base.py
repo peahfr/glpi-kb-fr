@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import json
 import os
 import sys
 import time
@@ -91,11 +92,32 @@ def normaliser(titre: str) -> str:
     return html.unescape(titre or "").strip()
 
 
+def charger_selection(chemin, fiches) -> set[str] | None:
+    """Lit un selection.json (sélecteur web) : {"ids": [...]} ou simple liste d'identifiants."""
+    if not chemin:
+        return None
+    try:
+        with open(chemin, encoding="utf-8") as fh:
+            donnees = json.load(fh)
+    except (OSError, ValueError) as exc:
+        sys.exit(f"✗ Sélection illisible ({chemin}) : {exc}")
+    ids = set(donnees["ids"] if isinstance(donnees, dict) else donnees)
+    inconnus = ids - {f.id for f in fiches}
+    if inconnus:
+        print(f"  ! {len(inconnus)} identifiant(s) inconnu(s) ignoré(s) : {', '.join(sorted(inconnus)[:5])}…")
+    return ids
+
+
 def pousser(fiches, args) -> None:
     from kb import categories_chemins  # import tardif (évite l'import circulaire)
     from connecteurs import CONNECTEURS
 
-    selection = [f for f in fiches if not args.domaine or f.prefixe in args.domaine]
+    ids = charger_selection(getattr(args, "selection", None), fiches)
+    niveaux = getattr(args, "niveau", None)
+    selection = [f for f in fiches
+                 if (not args.domaine or f.prefixe in args.domaine)
+                 and (ids is None or f.id in ids)
+                 and (not niveaux or f.meta["niveau"] in niveaux)]
     connecteur = CONNECTEURS[args.cible](args)
     print(f"{'[SIMULATION] ' if connecteur.simulation else ''}{len(selection)} fiches → {connecteur.nom}")
     connecteur.ouvrir()

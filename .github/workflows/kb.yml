@@ -47,6 +47,7 @@ jobs:
             dist/glpi-kb-fr.jsonl
             dist/glpi-kb-fr-markdown.zip
             dist/glpi-kb-fr-html.zip
+            dist/glpi-kb-fr-selecteur.html
 
       - name: Joindre les exports à la release (tag v* ou release publiée)
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
@@ -55,7 +56,7 @@ jobs:
           TAG: ${{ github.event.release.tag_name || github.ref_name }}
           FICHIERS: >-
             dist/glpi-kb-fr.csv dist/categories.csv dist/kb-generique.csv dist/glpi-kb-fr.jsonl
-            dist/glpi-kb-fr-markdown.zip dist/glpi-kb-fr-html.zip
+            dist/glpi-kb-fr-markdown.zip dist/glpi-kb-fr-html.zip dist/glpi-kb-fr-selecteur.html
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" $FICHIERS --clobber

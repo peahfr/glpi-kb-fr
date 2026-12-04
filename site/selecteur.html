@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glpi-kb-fr — choisir ses fiches</title>
+<style>
+:root{--bg:#0E1014;--panel:#151920;--line:#2A2F37;--txt:#F2F2F0;--mute:#A3ABB5;--dim:#6B7480;--acc:#FF3B1F;--ok:#7FD1A8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--txt)}
+button,select,input{font:inherit;color:inherit}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background-image:linear-gradient(rgba(140,160,185,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,160,185,.06) 1px,transparent 1px);background-size:32px 32px}
+header h1{margin:0;font-size:22px}
+header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.compteur{display:flex;align-items:baseline;gap:10px}
+.compteur strong{font-size:40px;line-height:1;color:var(--acc)}
+.compteur span{color:var(--mute)}
+.niveaux-stats{color:var(--mute);font-size:13px}
+main{display:flex;flex-wrap:wrap;align-items:flex-start}
+aside{flex:1 1 340px;max-width:440px;padding:20px 24px;border-right:1px solid var(--line)}
+section.liste{flex:999 1 520px;min-width:0;padding:20px 24px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
+h2:first-child{margin-top:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--dim)}
+.btn.primaire{background:var(--acc);border-color:var(--acc);color:#120604;font-weight:600}
+.btn.primaire:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ligne{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+label.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer;min-height:32px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+input[type=search],select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:42px}
+.arbre details{border-bottom:1px solid var(--line)}
+.arbre summary{display:flex;align-items:center;gap:8px;padding:8px 0;cursor:pointer;list-style:none}
+.arbre summary::-webkit-details-marker{display:none}
+.arbre summary .fl{color:var(--dim);width:14px;transition:transform .15s}
+.arbre details[open] summary .fl{transform:rotate(90deg)}
+.arbre .nom{flex:1}
+.cpt{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.sous{padding:0 0 8px 30px}
+.sous label{display:flex;gap:8px;align-items:center;padding:3px 0;min-height:30px;cursor:pointer}
+.sous label .nom{flex:1}
+.export{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.export .cmd{background:#07080A;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0 12px;overflow-x:auto;white-space:pre;font-size:13px}
+.export .aide{color:var(--mute);font-size:13px;margin:6px 0 0}
+.fiches{list-style:none;margin:0;padding:0}
+.fiches li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.fiches li.exclue{opacity:.45}
+.fiches .info{flex:1;min-width:0}
+.fiches button.titre{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--txt);font-weight:500}
+.fiches button.titre:hover{text-decoration:underline}
+.meta{color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:12px;color:var(--txt)}
+.vide{color:var(--mute);padding:30px 0}
+dialog{width:min(900px,94vw);height:min(86vh,1000px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--txt)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg{display:flex;flex-direction:column;height:100%}
+.dlg-tete{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dlg-tete h3{margin:0;font-size:16px}
+dialog iframe{flex:1;border:0;width:100%;background:#fff}
+footer{padding:18px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>glpi-kb-fr — choisir ses fiches</h1>
+    <p>Gardez uniquement les technologies de votre DSI, puis exportez pour votre outil.</p>
+  </div>
+  <div>
+    <div class="compteur" aria-live="polite"><strong id="nb">0</strong><span id="nb-total">fiches</span></div>
+    <div class="niveaux-stats" id="stats-niveaux"></div>
+  </div>
+</header>
+
+<main>
+<aside aria-label="Filtres">
+  <h2>Profils de départ</h2>
+  <div class="presets" id="presets"></div>
+
+  <h2>Niveaux</h2>
+  <div class="ligne">
+    <label class="chk"><input type="checkbox" data-niveau="N1" checked> N1 support</label>
+    <label class="chk"><input type="checkbox" data-niveau="N2" checked> N2 système / réseau</label>
+    <label class="chk"><input type="checkbox" data-niveau="N3" checked> N3 expertise</label>
+  </div>
+  <label class="chk"><input type="checkbox" id="faq"> Uniquement les fiches FAQ (lisibles par les utilisateurs)</label>
+
+  <h2><label for="recherche">Rechercher</label></h2>
+  <input type="search" id="recherche" placeholder="FortiGate, Outlook, kubectl, NET-010…">
+
+  <h2>Domaines et technologies</h2>
+  <div class="ligne" style="margin-bottom:8px">
+    <button class="btn" type="button" id="tout">Tout cocher</button>
+    <button class="btn" type="button" id="rien">Tout décocher</button>
+  </div>
+  <div class="arbre" id="arbre"></div>
+</aside>
+
+<section class="liste" aria-label="Fiches et export">
+  <div class="export">
+    <h2 style="margin-top:0"><label for="outil">Votre outil</label></h2>
+    <select id="outil">
+      <option value="glpi">GLPI</option>
+      <option value="confluence">Jira Service Management (Confluence)</option>
+      <option value="servicenow">ServiceNow</option>
+      <option value="zendesk">Zendesk</option>
+      <option value="freshservice">Freshservice</option>
+      <option value="itop">iTop</option>
+      <option value="autre">Autre outil, wiki ou RAG</option>
+    </select>
+    <div class="cmd mono" id="cmd"></div>
+    <div class="ligne" id="actions"></div>
+    <p class="aide" id="aide"></p>
+    <h2>Tous les formats</h2>
+    <div class="ligne">
+      <button class="btn" type="button" data-export="selection">Sélection (.json)</button>
+      <button class="btn" type="button" data-export="glpi">CSV GLPI + catégories</button>
+      <button class="btn" type="button" data-export="generique">CSV générique</button>
+      <button class="btn" type="button" data-export="jsonl">JSONL (RAG)</button>
+      <button class="btn" type="button" data-export="markdown">Markdown (.zip)</button>
+      <label class="btn" style="display:inline-flex;align-items:center">Charger une sélection<input type="file" id="charger" accept=".json,application/json" class="sr"></label>
+    </div>
+  </div>
+
+  <h2 id="titre-liste">Fiches sélectionnées</h2>
+  <ul class="fiches" id="fiches"></ul>
+</section>
+</main>
+
+<footer>
+  <span id="pied"></span> · Contenu sous licence CC BY-SA 4.0 · Tout fonctionne dans votre navigateur : aucune donnée n'est envoyée.
+</footer>
+
+<dialog id="apercu" aria-labelledby="apercu-titre">
+  <div class="dlg">
+    <div class="dlg-tete"><h3 id="apercu-titre"></h3><button class="btn" type="button" id="fermer">Fermer</button></div>
+    <iframe id="apercu-cadre" sandbox="" title="Aperçu de la fiche"></iframe>
+  </div>
+</dialog>
+
+<script type="application/json" id="kb-data">__KB_DATA__</script>
+
+<script>
+/* Cœur sans DOM : filtres et formats d'export (testable hors navigateur). */
+(function (g) {
+  "use strict";
+  function cleTech(f) { var c = f.c.split(" > "); return c.slice(0, 2).join(" > "); }
+  function normaliser(s) { return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function correspond(f, q) {
+    if (!q) return true;
+    var champ = normaliser(f.id + " " + f.t + " " + f.k.join(" ") + " " + f.s.join(" "));
+    return normaliser(q).split(/\s+/).filter(Boolean).every(function (m) { return champ.indexOf(m) !== -1; });
+  }
+  function filtrer(fiches, crit) {
+    return fiches.filter(function (f) {
+      return crit.techs.has(cleTech(f)) && crit.niveaux.has(f.n) && (!crit.faq || f.q) && correspond(f, crit.q);
+    });
+  }
+  function csv(lignes, sep) {
+    return lignes.map(function (l) {
+      return l.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(sep);
+    }).join("\r\n") + "\r\n";
+  }
+  function corps(f) { var p = f.raw.split("---\n"); return p.slice(2).join("---\n").trim() + "\n"; }
+  function csvGlpi(sel, prefixeNiveau) {
+    var l = [["id", "titre", "categorie", "niveau", "faq", "mots_cles", "contenu_html"]];
+    sel.forEach(function (f) { l.push([f.id, prefixeNiveau ? "[" + f.n + "] " + f.t : f.t, f.c, f.n, f.q ? "1" : "0", f.k.join(", "), f.h]); });
+    return csv(l, ";");
+  }
+  function csvCategories(sel) {
+    var ch = {};
+    sel.forEach(function (f) { var p = f.c.split(" > "); for (var i = 1; i <= p.length; i++) ch[p.slice(0, i).join(" > ")] = 1; });
+    var tri = Object.keys(ch).sort(function (a, b) { var d = a.split(">").length - b.split(">").length; return d || (a < b ? -1 : a > b ? 1 : 0); });
+    var l = [["nom", "parent", "chemin_complet"]];
+    tri.forEach(function (c) { var p = c.split(" > "); l.push([p[p.length - 1], p.slice(0, -1).join(" > "), c]); });
+    return csv(l, ";");
+  }
+  function csvGenerique(sel) {
+    var l = [["id", "titre", "categorie", "sous_categorie", "chemin_categorie", "niveau", "faq", "mots_cles", "etiquettes", "resume", "contenu_html", "contenu_markdown", "maj", "source"]];
+    sel.forEach(function (f) {
+      var c = f.c.split(" > ");
+      l.push([f.id, f.t, c[0], c.slice(1).join(" > "), f.c, f.n, f.q ? "oui" : "non", f.k.join(", "), f.e.join(" "), f.u, f.h, corps(f), f.m, f.src]);
+    });
+    return "﻿" + csv(l, ",");
+  }
+  function jsonl(sel, licence) {
+    return sel.map(function (f) {
+      return JSON.stringify({ id: f.id, titre: f.t, categorie: f.c, niveau: f.n, faq: f.q, mots_cles: f.k, systemes: f.s, maj: f.m, resume: f.u, contenu_markdown: corps(f), source: f.src, licence: licence });
+    }).join("\n") + "\n";
+  }
+  /* ZIP minimal (méthode « stockée », sans compression), noms UTF-8. */
+  var TABLE = (function () { var t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = TABLE[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(fichiers) {
+    var enc = new TextEncoder(), morceaux = [], central = [], decalage = 0;
+    function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+    var heure = 0, date = ((2026 - 1980) << 9) | (1 << 5) | 1;
+    fichiers.forEach(function (f) {
+      var nom = enc.encode(f.nom), data = typeof f.data === "string" ? enc.encode(f.data) : f.data, crc = crc32(data);
+      var tete = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(heure), u16(date), u32(crc), u32(data.length), u32(data.length), u16(nom.length), u16(0));
+      morceaux.push(new Uint8Array(tete), nom, data);
+      central.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(heure), u16(date), u32(crc), u32(data.length), u32(data.length), u16(nom.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(decalage))), nom);
+      decalage += tete.length + nom.length + data.length;
+    });
+    var tailleCentral = central.reduce(function (s, b) { return s + b.length; }, 0);
+    var fin = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(fichiers.length), u16(fichiers.length), u32(tailleCentral), u32(decalage), u16(0)));
+    return morceaux.concat(central, [fin]);
+  }
+  function zipMarkdown(sel, licence) {
+    var f = sel.map(function (x) { return { nom: x.zp, data: x.raw }; });
+    f.push({ nom: "glpi-kb-fr/LICENSE.txt", data: "Contenu sous licence " + licence + " — https://creativecommons.org/licenses/by-sa/4.0/deed.fr\nSource : https://github.com/peahfr/glpi-kb-fr\n" });
+    return zip(f);
+  }
+  function selection(sel, crit) {
+    return JSON.stringify({ format: "glpi-kb-fr-selection", version: 1, genere: new Date().toISOString(), ids: sel.map(function (f) { return f.id; }),
+      criteres: { niveaux: Array.from(crit.niveaux), faq: crit.faq, recherche: crit.q, technologies: Array.from(crit.techs) } }, null, 2) + "\n";
+  }
+  g.KBCore = { cleTech: cleTech, filtrer: filtrer, csvGlpi: csvGlpi, csvCategories: csvCategories, csvGenerique: csvGenerique, jsonl: jsonl, zip: zip, zipMarkdown: zipMarkdown, selection: selection, crc32: crc32, corps: corps };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var C = window.KBCore, KB = JSON.parse(document.getElementById("kb-data").textContent);
+  var F = KB.fiches, $ = function (s) { return document.querySelector(s); };
+  var racines = [], parRacine = {};
+  F.forEach(function (f) {
+    var r = f.c.split(" > ")[0], t = C.cleTech(f);
+    if (!parRacine[r]) { parRacine[r] = { prefixe: f.id.split("-")[0], techs: [] }; racines.push(r); }
+    if (parRacine[r].techs.indexOf(t) === -1) parRacine[r].techs.push(t);
+  });
+  racines.forEach(function (r) { parRacine[r].techs.sort(); });
+  var crit = { techs: new Set(F.map(C.cleTech)), niveaux: new Set(["N1", "N2", "N3"]), faq: false, q: "" };
+  var exclues = new Set();
+
+  var PROFILS = [
+    { nom: "Tout", prefixes: null, niveaux: ["N1", "N2", "N3"] },
+    { nom: "Support utilisateurs (N1)", prefixes: null, niveaux: ["N1"] },
+    { nom: "Environnement Microsoft", prefixes: ["UTIL", "POSTE", "MSO", "IMP", "ADS", "ENTRA", "AZ", "SEC", "GLPI"], niveaux: ["N1", "N2", "N3"] },
+    { nom: "Réseau et sécurité", prefixes: ["NET", "FW", "SEC", "SUP"], niveaux: ["N1", "N2", "N3"] },
+    { nom: "Linux et DevOps", prefixes: ["LIN", "DEB", "WEB", "BDD", "VIRT", "DOCK", "K8S", "CICD", "IAC", "SUP", "MW"], niveaux: ["N2", "N3"] },
+    { nom: "Cloud", prefixes: ["AZ", "AWS", "GCP", "K8S", "IAC"], niveaux: ["N2", "N3"] }
+  ];
+
+  var OUTILS = {
+    glpi: { cmd: "python tools/kb.py push --cible glpi --selection selection.json", actions: ["selection", "glpi"], aide: "Sans script : importez le CSV des catégories puis celui des fiches avec le plugin Data Injection (voir IMPORT.md)." },
+    confluence: { cmd: "python tools/kb.py push --cible confluence --selection selection.json", actions: ["selection"], aide: "Les fiches arrivent dans l'espace Confluence lié à votre projet Jira Service Management." },
+    servicenow: { cmd: "python tools/kb.py push --cible servicenow --selection selection.json", actions: ["selection", "generique"], aide: "Sans script : le CSV générique se charge par un Import Set avec une Transform Map vers kb_knowledge." },
+    zendesk: { cmd: "python tools/kb.py push --cible zendesk --selection selection.json", actions: ["selection"], aide: "Les fiches arrivent dans Zendesk Guide : une catégorie par domaine, une section par technologie." },
+    freshservice: { cmd: "python tools/kb.py push --cible freshservice --selection selection.json", actions: ["selection", "generique"], aide: "Les fiches arrivent dans Solutions : une catégorie par domaine, un dossier par technologie." },
+    itop: { cmd: "python tools/kb.py push --cible itop --selection selection.json", actions: ["selection"], aide: "Les fiches arrivent dans le module FAQ d'iTop." },
+    autre: { cmd: "Wiki : archive Markdown · Assistant IA / RAG : JSONL · Autre outil ITSM : CSV générique", actions: ["markdown", "jsonl", "generique"], aide: "Les variables de connexion de chaque outil sont décrites dans IMPORT.md." }
+  };
+  var LIBELLES = { selection: "Télécharger la sélection (.json)", glpi: "CSV GLPI + catégories", generique: "CSV générique", jsonl: "JSONL (RAG)", markdown: "Archive Markdown (.zip)" };
+
+  function selectionnees() { return C.filtrer(F, crit).filter(function (f) { return !exclues.has(f.id); }); }
+  function comptePour(t) {
+    var c = { techs: new Set([t]), niveaux: crit.niveaux, faq: crit.faq, q: crit.q };
+    return C.filtrer(F, c).length;
+  }
+
+  function construireArbre() {
+    var a = $("#arbre"); a.textContent = "";
+    racines.forEach(function (r, i) {
+      var d = document.createElement("details"), s = document.createElement("summary");
+      var fl = document.createElement("span"); fl.className = "fl"; fl.textContent = "›"; fl.setAttribute("aria-hidden", "true");
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.dataset.racine = r; cb.id = "r" + i;
+      cb.setAttribute("aria-label", "Domaine " + r);
+      cb.addEventListener("click", function (e) { e.stopPropagation(); });
+      cb.addEventListener("change", function () { parRacine[r].techs.forEach(function (t) { cb.checked ? crit.techs.add(t) : crit.techs.delete(t); }); rendre(); });
+      var nom = document.createElement("span"); nom.className = "nom"; nom.textContent = r;
+      var cpt = document.createElement("span"); cpt.className = "cpt"; cpt.dataset.cptRacine = r;
+      s.append(fl, cb, nom, cpt); d.append(s);
+      var sous = document.createElement("div"); sous.className = "sous";
+      parRacine[r].techs.forEach(function (t) {
+        var l = document.createElement("label"), c2 = document.createElement("input"); c2.type = "checkbox"; c2.dataset.tech = t;
+        c2.addEventListener("change", function () { c2.checked ? crit.techs.add(t) : crit.techs.delete(t); rendre(); });
+        var n2 = document.createElement("span"); n2.className = "nom"; n2.textContent = t === r ? "(général)" : t.split(" > ")[1];
+        var k2 = document.createElement("span"); k2.className = "cpt"; k2.dataset.cptTech = t;
+        l.append(c2, n2, k2); sous.append(l);
+      });
+      d.append(sous); a.append(d);
+    });
+  }
+
+  function rendre() {
+    var sel = selectionnees();
+    $("#nb").textContent = sel.length;
+    $("#nb-total").textContent = "fiches sur " + F.length;
+    var n = { N1: 0, N2: 0, N3: 0 }; sel.forEach(function (f) { n[f.n]++; });
+    $("#stats-niveaux").textContent = "N1 " + n.N1 + " · N2 " + n.N2 + " · N3 " + n.N3;
+    racines.forEach(function (r) {
+      var techs = parRacine[r].techs, coch = techs.filter(function (t) { return crit.techs.has(t); }).length;
+      var cb = document.querySelector('input[data-racine="' + CSS.escape(r) + '"]');
+      cb.checked = coch === techs.length; cb.indeterminate = coch > 0 && coch < techs.length;
+      var tot = 0;
+      techs.forEach(function (t) {
+        var k = comptePour(t); tot += k;
+        var c2 = document.querySelector('input[data-tech="' + CSS.escape(t) + '"]'); c2.checked = crit.techs.has(t);
+        document.querySelector('[data-cpt-tech="' + CSS.escape(t) + '"]').textContent = k;
+      });
+      document.querySelector('[data-cpt-racine="' + CSS.escape(r) + '"]').textContent = tot;
+    });
+    var ul = $("#fiches"); ul.textContent = "";
+    var visibles = C.filtrer(F, crit);
+    $("#titre-liste").textContent = "Fiches correspondantes (" + visibles.length + ")" + (exclues.size ? " — " + exclues.size + " retirée(s) à la main" : "");
+    if (!visibles.length) { var v = document.createElement("li"); v.className = "vide"; v.textContent = "Aucune fiche ne correspond : élargissez les filtres."; ul.append(v); }
+    var frag = document.createDocumentFragment();
+    visibles.forEach(function (f) {
+      var li = document.createElement("li"); if (exclues.has(f.id)) li.className = "exclue";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !exclues.has(f.id);
+      cb.setAttribute("aria-label", "Garder " + f.id + " " + f.t);
+      cb.addEventListener("change", function () { cb.checked ? exclues.delete(f.id) : exclues.add(f.id); rendre(); });
+      var info = document.createElement("div"); info.className = "info";
+      var b = document.createElement("button"); b.type = "button"; b.className = "titre"; b.textContent = f.t;
+      b.addEventListener("click", function () { apercu(f); });
+      var m = document.createElement("div"); m.className = "meta";
+      var id = document.createElement("span"); id.className = "mono"; id.textContent = f.id;
+      var nv = document.createElement("span"); nv.className = "badge"; nv.textContent = f.n + (f.q ? " · FAQ" : "");
+      var ca = document.createElement("span"); ca.textContent = f.c;
+      m.append(id, nv, ca); info.append(b, m); li.append(cb, info); frag.append(li);
+    });
+    ul.append(frag);
+    rendreOutil();
+  }
+
+  function rendreOutil() {
+    var o = OUTILS[$("#outil").value];
+    $("#cmd").textContent = o.cmd; $("#aide").textContent = o.aide;
+    var a = $("#actions"); a.textContent = "";
+    o.actions.forEach(function (k, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn" + (i === 0 ? " primaire" : "");
+      b.textContent = LIBELLES[k]; b.addEventListener("click", function () { exporter(k); }); a.append(b);
+    });
+  }
+
+  function telecharger(nom, contenu, type) {
+    var blob = new Blob(Array.isArray(contenu) ? contenu : [contenu], { type: type });
+    var u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = nom; document.body.append(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+  }
+
+  function exporter(k) {
+    var sel = selectionnees();
+    if (!sel.length) { alerte("Aucune fiche sélectionnée."); return; }
+    if (k === "selection") telecharger("selection.json", C.selection(sel, crit), "application/json");
+    if (k === "glpi") {
+      telecharger("categories.csv", C.csvCategories(sel), "text/csv;charset=utf-8");
+      setTimeout(function () { telecharger("glpi-kb-fr.csv", C.csvGlpi(sel, false), "text/csv;charset=utf-8"); }, 400);
+    }
+    if (k === "generique") telecharger("kb-generique.csv", C.csvGenerique(sel), "text/csv;charset=utf-8");
+    if (k === "jsonl") telecharger("glpi-kb-fr.jsonl", C.jsonl(sel, KB.licence), "application/x-ndjson");
+    if (k === "markdown") telecharger("glpi-kb-fr-markdown.zip", C.zipMarkdown(sel, KB.licence), "application/zip");
+  }
+
+  function alerte(t) { $("#titre-liste").textContent = t; }
+
+  function apercu(f) {
+    $("#apercu-titre").textContent = f.id + " — " + f.t;
+    $("#apercu-cadre").srcdoc = '<!DOCTYPE html><meta charset="utf-8"><style>body{font:15px/1.5 system-ui,sans-serif;margin:24px;color:#14161a;max-width:780px}pre{background:#f2f3f5;padding:10px;overflow-x:auto}code{font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:4px 8px}</style><h1 style="font-size:22px">' +
+      f.t.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }) + "</h1>" + f.h;
+    $("#apercu").showModal();
+  }
+
+  function appliquerProfil(p) {
+    crit.techs = new Set(F.filter(function (f) { return !p.prefixes || p.prefixes.indexOf(f.id.split("-")[0]) !== -1; }).map(C.cleTech));
+    crit.niveaux = new Set(p.niveaux); exclues.clear();
+    document.querySelectorAll("input[data-niveau]").forEach(function (c) { c.checked = crit.niveaux.has(c.dataset.niveau); });
+    rendre();
+  }
+
+  PROFILS.forEach(function (p) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = p.nom;
+    b.addEventListener("click", function () { appliquerProfil(p); }); $("#presets").append(b);
+  });
+  document.querySelectorAll("input[data-niveau]").forEach(function (c) {
+    c.addEventListener("change", function () { c.checked ? crit.niveaux.add(c.dataset.niveau) : crit.niveaux.delete(c.dataset.niveau); rendre(); });
+  });
+  $("#faq").addEventListener("change", function (e) { crit.faq = e.target.checked; rendre(); });
+  var minuteur; $("#recherche").addEventListener("input", function (e) { clearTimeout(minuteur); minuteur = setTimeout(function () { crit.q = e.target.value.trim(); rendre(); }, 150); });
+  $("#tout").addEventListener("click", function () { crit.techs = new Set(F.map(C.cleTech)); rendre(); });
+  $("#rien").addEventListener("click", function () { crit.techs = new Set(); rendre(); });
+  $("#outil").addEventListener("change", rendreOutil);
+  document.querySelectorAll("[data-export]").forEach(function (b) { b.addEventListener("click", function () { exporter(b.dataset.export); }); });
+  $("#fermer").addEventListener("click", function () { $("#apercu").close(); });
+  $("#charger").addEventListener("change", function (e) {
+    var fi = e.target.files[0]; if (!fi) return;
+    fi.text().then(function (t) {
+      try {
+        var d = JSON.parse(t), ids = new Set(Array.isArray(d) ? d : d.ids);
+        crit = { techs: new Set(F.map(C.cleTech)), niveaux: new Set(["N1", "N2", "N3"]), faq: false, q: "" };
+        document.querySelectorAll("input[data-niveau]").forEach(function (c) { c.checked = true; });
+        $("#faq").checked = false; $("#recherche").value = "";
+        exclues = new Set(F.filter(function (f) { return !ids.has(f.id); }).map(function (f) { return f.id; }));
+        rendre();
+      } catch (err) { alerte("Fichier de sélection illisible."); }
+      e.target.value = "";
+    });
+  });
+  $("#pied").textContent = F.length + " fiches · données du " + KB.genere;
+  construireArbre(); rendre();
+})();
+</script>
+</body>
+</html>

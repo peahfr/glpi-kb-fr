@@ -103,7 +103,7 @@ Le script `tools/kb.py push` sait écrire dans six outils. Le principe est ident
 
 1. il crée l'arborescence de catégories manquante (sans toucher à l'existant) ;
 2. il crée les fiches absentes et **met à jour** celles qui existent déjà (rapprochement par titre exact) : relancer l'import après une mise à jour du dépôt ne crée pas de doublon ;
-3. `--dry-run` affiche ce qui serait fait sans rien écrire, `--brouillon` crée les articles non publiés pour relecture, `--domaine LIN DEB` limite l'import à certains domaines.
+3. `--dry-run` affiche ce qui serait fait sans rien écrire, `--brouillon` crée les articles non publiés pour relecture, `--domaine LIN DEB` limite l'import à certains domaines, `--niveau N1 N2` à certains niveaux, et `--selection selection.json` aux fiches choisies dans le [sélecteur web](https://peahfr.github.io/glpi-kb-fr/).
 
 ```bash
 pip install -r requirements.txt

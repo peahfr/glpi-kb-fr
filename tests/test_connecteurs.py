@@ -103,6 +103,23 @@ class TestRendus(unittest.TestCase):
         self.assertTrue(all(l["contenu_html"] and l["resume"] and l["categorie"] for l in lignes))
 
 
+class TestSelecteurEtListes(unittest.TestCase):
+    def test_liste_apres_paragraphe(self):
+        html = kb.rendu_html(next(f for f in FICHES if f.id == "FW-002"))
+        self.assertIn("<ul>", html.split("Lire la capture")[1][:40])
+        self.assertEqual(kb.preparer_markdown("```\nA\n- pas une liste\n```"), "```\nA\n- pas une liste\n```")
+
+    def test_selecteur_contient_toutes_les_fiches(self):
+        import json, re
+        with contextlib.redirect_stdout(io.StringIO()):
+            kb.construire(FICHES, prefixe_niveau=False)
+        page = (kb.DIST_DIR / "glpi-kb-fr-selecteur.html").read_text(encoding="utf-8")
+        brut = re.search(r'<script type="application/json" id="kb-data">(.*?)</script>', page, re.S).group(1)
+        donnees = json.loads(brut)
+        self.assertEqual({f["id"] for f in donnees["fiches"]}, {f.id for f in FICHES})
+        self.assertNotIn("__KB_DATA__", page)
+
+
 class TestGlpi(Socle):
     serveur_cls, cible = fs.FauxGlpi, "glpi"
     env = {"GLPI_URL": "https://glpi.test", "GLPI_APP_TOKEN": "app", "GLPI_USER_TOKEN": "user"}
@@ -113,6 +130,18 @@ class TestGlpi(Socle):
         self.assertEqual(len(self.srv.cibles), len(ECHANTILLON), "chaque article doit être publié (cible entité)")
         noms = {self.srv._completename(i) for i in self.srv.cats}
         self.assertEqual(len(noms), len(self.srv.cats), "pas de catégorie en double malgré l'encodage HTML")
+
+    def test_selection_et_niveau(self):
+        import json, tempfile
+        ids = [f.id for f in ECHANTILLON[:3]]
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fh:
+            json.dump({"format": "glpi-kb-fr-selection", "ids": ids + ["XXX-999"]}, fh)
+        sortie = self.pousser(selection=fh.name)
+        self.assertIn("✓ 3 créées", sortie)
+        self.assertIn("inconnu", sortie)
+        srv = fs.FauxGlpi(); fs.FausseSession.serveur = srv; self.srv = srv
+        sortie = self.pousser(niveau=["N1"])
+        self.assertEqual(len(srv.articles), sum(1 for f in ECHANTILLON if f.meta["niveau"] == "N1"))
 
     def test_brouillon_sans_cible(self):
         self.pousser(brouillon=True)

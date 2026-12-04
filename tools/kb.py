@@ -18,6 +18,7 @@ Exemples :
   python tools/kb.py new LIN "Le serveur ne répond plus en SSH"
   python tools/kb.py push --cible glpi --dry-run
   python tools/kb.py push --cible confluence --domaine LIN DEB
+  python tools/kb.py push --cible glpi --selection selection.json   (fichier produit par le sélecteur web)
 La configuration de chaque outil se fait par variables d'environnement (voir IMPORT.md).
 """
 from __future__ import annotations
@@ -217,15 +218,33 @@ def _pied(f: Fiche, br: str, hr: str) -> str:
     )
 
 
+_RE_ITEM = re.compile(r"^\s*([-*+]|\d+\.)\s")
+
+
+def preparer_markdown(texte: str) -> str:
+    """Ajoute la ligne vide qu'exige Python-Markdown avant une liste qui suit directement un paragraphe."""
+    lignes, sortie, bloc_code = texte.split("\n"), [], False
+    for i, ligne in enumerate(lignes):
+        if ligne.lstrip().startswith("```"):
+            bloc_code = not bloc_code
+        precedente = lignes[i - 1] if i else ""
+        if (not bloc_code and i and _RE_ITEM.match(ligne) and precedente.strip()
+                and not _RE_ITEM.match(precedente) and not precedente.startswith((" ", "\t", "|"))
+                and not precedente.lstrip().startswith("```")):
+            sortie.append("")
+        sortie.append(ligne)
+    return "\n".join(sortie)
+
+
 def rendu_html(f: Fiche) -> str:
     """HTML classique (GLPI, Zendesk, Freshservice, ServiceNow, iTop, pages statiques)."""
-    corps = markdown.markdown(f.corps, extensions=["fenced_code", "tables", "sane_lists"])
+    corps = markdown.markdown(preparer_markdown(f.corps), extensions=["fenced_code", "tables", "sane_lists"])
     return corps + _pied(f, "<br>", "<hr>")
 
 
 def rendu_xhtml(f: Fiche) -> str:
     """XHTML bien formé (base du format de stockage Confluence)."""
-    corps = markdown.markdown(f.corps, extensions=["fenced_code", "tables", "sane_lists"], output_format="xhtml")
+    corps = markdown.markdown(preparer_markdown(f.corps), extensions=["fenced_code", "tables", "sane_lists"], output_format="xhtml")
     return corps + _pied(f, "<br />", "<hr />")
 
 
@@ -313,7 +332,7 @@ def construire(fiches: list[Fiche], prefixe_niveau: bool) -> None:
             m = f.meta
             fh.write(json.dumps({
                 "id": f.id, "titre": f.titre, "categorie": f.categorie, "niveau": m["niveau"],
-                "faq": m["faq"], "mots_cles": m["mots_cles"], "systemes": m.get("systemes") or [],
+                "faq": m["faq"], "mots_cles": [str(k) for k in m["mots_cles"]], "systemes": [str(x) for x in (m.get("systemes") or [])],
                 "maj": m["maj"], "resume": resume(f), "contenu_markdown": f.corps,
                 "source": f"{REPO_URL}/blob/main/{f.path.relative_to(ROOT).as_posix()}", "licence": LICENCE,
             }, ensure_ascii=False) + "\n")
@@ -345,7 +364,32 @@ def construire(fiches: list[Fiche], prefixe_niveau: bool) -> None:
             z.write(p, f"glpi-kb-fr-html/{p.name}")
         z.write(ROOT / "LICENSE", "glpi-kb-fr-html/LICENSE")
 
+    # 7. Sélecteur web autonome (un seul fichier HTML, données intégrées)
+    construire_selecteur(fiches)
+
     print(f"✓ {len(fiches)} fiches, {len(categories_chemins(fiches))} catégories → {DIST_DIR.relative_to(ROOT)}/")
+
+
+def construire_selecteur(fiches: list[Fiche]) -> Path:
+    """Page HTML autonome pour choisir ses fiches par domaine, technologie et niveau, puis exporter."""
+    donnees = {
+        "genere": dt.date.today().isoformat(), "repo": REPO_URL, "licence": LICENCE,
+        "fiches": [{
+            "id": f.id, "t": f.titre, "c": f.categorie, "n": f.meta["niveau"], "q": bool(f.meta["faq"]),
+            "k": [str(k) for k in f.meta["mots_cles"]], "s": [str(x) for x in (f.meta.get("systemes") or [])],
+            "m": str(f.meta["maj"]), "u": resume(f), "e": etiquettes(f), "h": rendu_html(f),
+            "raw": f.path.read_text(encoding="utf-8"),
+            "zp": "glpi-kb-fr/" + "/".join(slugify(p, 40) for p in f.chemin_categorie) + "/" + f.path.name,
+            "src": f"{REPO_URL}/blob/main/{f.path.relative_to(ROOT).as_posix()}",
+        } for f in fiches],
+    }
+    js = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    modele = (ROOT / "site" / "selecteur.html").read_text(encoding="utf-8")
+    page = modele.replace("__KB_DATA__", js, 1)
+    (DIST_DIR / "selecteur").mkdir(parents=True, exist_ok=True)
+    (DIST_DIR / "selecteur" / "index.html").write_text(page, encoding="utf-8")
+    (DIST_DIR / "glpi-kb-fr-selecteur.html").write_text(page, encoding="utf-8")
+    return DIST_DIR / "glpi-kb-fr-selecteur.html"
 
 
 def statistiques(fiches: list[Fiche]) -> str:
@@ -398,6 +442,8 @@ def main(argv: list[str] | None = None) -> None:
     pu.add_argument("--cible", choices=sorted(CONNECTEURS), default="glpi", help="Outil cible (défaut : glpi)")
     pu.add_argument("--dry-run", action="store_true", help="Simuler sans rien écrire")
     pu.add_argument("--domaine", nargs="*", help="Limiter à certains préfixes (ex. LIN DEB)")
+    pu.add_argument("--niveau", nargs="*", choices=sorted(NIVEAUX), help="Limiter à certains niveaux (ex. N1 N2)")
+    pu.add_argument("--selection", help="Fichier selection.json produit par le sélecteur web")
     pu.add_argument("--brouillon", action="store_true", help="Créer les articles en brouillon (non publiés)")
     pu.add_argument("--prefixe-niveau", action="store_true", help="Titres préfixés par [N1]/[N2]/[N3]")
     pu.add_argument("--entite", type=int, default=0, help="GLPI : entité cible (0 = racine, récursif)")
