@@ -236,6 +236,8 @@ footer{padding:18px 24px;border-top:1px solid var(--line);color:var(--mute);font
     if (!parRacine[r]) { parRacine[r] = { prefixe: f.id.split("-")[0], techs: [] }; racines.push(r); }
     if (parRacine[r].techs.indexOf(t) === -1) parRacine[r].techs.push(t);
   });
+  var ORDRE = ["UTIL", "POSTE", "MSO", "IMP", "ADS", "ENTRA", "NET", "FW", "LIN", "DEB", "WEB", "BDD", "VIRT", "DOCK", "K8S", "CICD", "IAC", "SEC", "SUP", "AZ", "AWS", "GCP", "MW", "GLPI"];
+  racines.sort(function (a, b) { return ORDRE.indexOf(parRacine[a].prefixe) - ORDRE.indexOf(parRacine[b].prefixe); });
   racines.forEach(function (r) { parRacine[r].techs.sort(); });
   var crit = { techs: new Set(F.map(C.cleTech)), niveaux: new Set(["N1", "N2", "N3"]), faq: false, q: "" };
   var exclues = new Set();
