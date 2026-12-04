@@ -7,7 +7,7 @@ body:
     id: domaine
     attributes:
       label: Domaine
-      options: [UTIL, POSTE, MSO, IMP, ADS, ENTRA, NET, LIN, DEB, WEB, BDD, VIRT, DOCK, K8S, CICD, IAC, SEC, SUP, AZ, AWS, GCP, MW, GLPI]
+      options: [UTIL, POSTE, MSO, IMP, ADS, ENTRA, NET, LIN, DEB, WEB, BDD, VIRT, DOCK, K8S, CICD, IAC, SEC, SUP, AZ, AWS, GCP, MW, GLPI, FW]
     validations: { required: true }
   - type: dropdown
     id: niveau

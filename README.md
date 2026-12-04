@@ -2,7 +2,7 @@
 
 **Compatible avec** GLPI · Jira Service Management (Confluence) · ServiceNow · Zendesk · Freshservice · iTop — et tout outil via CSV, Markdown ou JSONL.
 
-**338 fiches de dépannage** pour le support N1, l'administration système et réseau (N2) et l'expertise cloud, DevOps et sécurité (N3), rédigées en français, structurées pour la recherche GLPI **et pour l'IA** (GLPI AI, RAG), importables en une commande.
+**548 fiches de dépannage** pour le support N1, l'administration système et réseau (N2) et l'expertise cloud, DevOps et sécurité (N3), rédigées en français, structurées pour la recherche GLPI **et pour l'IA** (GLPI AI, RAG), importables en une commande.
 
 > Une IA de support ne vaut que ce que vaut sa base de connaissances. Sans fiche pertinente, elle ne peut s'appuyer que sur la description du ticket. Ce dépôt existe pour combler ce vide.
 
@@ -10,32 +10,33 @@
 
 | Domaine | N1 | N2 | N3 | Total |
 |---|---:|---:|---:|---:|
-| Comptes et accès | 9 | 3 | 0 | 12 |
-| Poste de travail Windows | 11 | 7 | 0 | 18 |
-| Microsoft 365 (utilisateurs) | 17 | 0 | 0 | 17 |
-| Impression et périphériques | 7 | 3 | 0 | 10 |
-| Windows Server et Active Directory | 0 | 15 | 3 | 18 |
-| Microsoft 365, Entra ID et Intune (administration) | 0 | 11 | 0 | 11 |
-| Réseau | 0 | 17 | 11 | 28 |
-| Linux | 0 | 30 | 0 | 30 |
-| Debian et Ubuntu | 0 | 15 | 0 | 15 |
-| Serveurs web et certificats | 0 | 10 | 0 | 10 |
-| Bases de données | 0 | 7 | 5 | 12 |
-| Virtualisation et sauvegarde | 1 | 9 | 2 | 12 |
-| Conteneurs (Docker / Podman) | 0 | 0 | 10 | 10 |
-| Kubernetes (dont OpenShift) | 0 | 0 | 23 | 23 |
-| CI/CD (GitHub Actions, GitLab CI, Azure DevOps, Jenkins, Argo CD) | 0 | 1 | 17 | 18 |
-| Infrastructure as Code (Terraform, Ansible, AWX, Vault) | 0 | 0 | 10 | 10 |
-| Sécurité et réponse à incident | 3 | 9 | 5 | 17 |
-| Supervision (Prometheus, Grafana, Zabbix, Datadog, Dynatrace) | 0 | 10 | 0 | 10 |
-| Microsoft Azure | 0 | 13 | 3 | 16 |
-| Amazon Web Services | 0 | 12 | 4 | 16 |
-| Google Cloud | 0 | 4 | 1 | 5 |
-| Middleware (Redis, Varnish, HAProxy, Tomcat, Elasticsearch, Kafka) | 0 | 0 | 10 | 10 |
-| GLPI (dont GLPI AI avec une IA locale : Ollama ou vLLM) | 0 | 8 | 2 | 10 |
-| **Total** | **48** | **184** | **106** | **338** |
+| Comptes et accès | 16 | 4 | 0 | 20 |
+| Poste de travail Windows | 21 | 9 | 0 | 30 |
+| Microsoft 365 (utilisateurs) | 26 | 0 | 0 | 26 |
+| Impression et périphériques | 10 | 6 | 0 | 16 |
+| Windows Server et Active Directory | 0 | 20 | 7 | 27 |
+| Microsoft 365, Entra ID et Intune (administration) | 0 | 17 | 2 | 19 |
+| Réseau (dont Cisco IOS / IOS-XE, Aruba) | 1 | 25 | 16 | 42 |
+| Pare-feu (Fortinet, Cisco ASA / FTD, Palo Alto, Stormshield, pfSense / OPNsense) | 1 | 23 | 22 | 46 |
+| Linux (dont RHEL, Rocky, Alma) | 0 | 40 | 1 | 41 |
+| Debian et Ubuntu | 0 | 18 | 0 | 18 |
+| Serveurs web et certificats (Nginx, Apache, IIS) | 0 | 16 | 0 | 16 |
+| Bases de données (dont SQL Server) | 0 | 10 | 8 | 18 |
+| Virtualisation et sauvegarde (VMware, Proxmox, Hyper-V, Veeam) | 1 | 15 | 6 | 22 |
+| Conteneurs (Docker / Podman) | 0 | 4 | 10 | 14 |
+| Kubernetes (dont OpenShift) | 0 | 3 | 27 | 30 |
+| CI/CD (GitHub Actions, GitLab CI, Azure DevOps, Jenkins, Argo CD) | 0 | 5 | 17 | 22 |
+| Infrastructure as Code (Terraform, Ansible, AWX, Vault, Packer) | 0 | 3 | 12 | 15 |
+| Sécurité et réponse à incident | 3 | 16 | 9 | 28 |
+| Supervision (Prometheus, Grafana, Zabbix, Centreon, Loki, Datadog, Dynatrace) | 0 | 16 | 0 | 16 |
+| Microsoft Azure | 0 | 17 | 5 | 22 |
+| Amazon Web Services | 0 | 17 | 5 | 22 |
+| Google Cloud | 0 | 8 | 2 | 10 |
+| Middleware (Redis, RabbitMQ, Kafka, Elasticsearch, Tomcat, Keycloak…) | 0 | 3 | 11 | 14 |
+| GLPI (dont GLPI AI avec une IA locale : Ollama ou vLLM) | 0 | 11 | 3 | 14 |
+| **Total** | **79** | **306** | **163** | **548** |
 
-Et une [feuille de route](ROADMAP.md) de plus de 150 fiches à venir : la base est faite pour grandir.
+Et une [feuille de route](ROADMAP.md) de près de 90 fiches à venir : la base est faite pour grandir.
 
 ## Démarrage rapide
 
@@ -79,7 +80,7 @@ La CI GitHub Actions vérifie chaque contribution (lint + tests) ; publier une r
 
 ## Utiliser la base avec une IA
 
-- **GLPI AI** : une fois importées, les fiches servent de contexte aux suggestions de résolution et au chat. Pour une IA 100 % locale (Ollama), voir la fiche [GLPI-001](kb/23-glpi/).
+- **GLPI AI** : une fois importées, les fiches servent de contexte aux suggestions de résolution et au chat. Pour une IA 100 % locale, voir les fiches [GLPI-001](kb/23-glpi/) (Ollama) et GLPI-010 (vLLM).
 - **Hors GLPI** : `dist/glpi-kb-fr.jsonl` s'indexe directement dans Open WebUI, AnythingLLM, n8n ou tout pipeline RAG.
 
 ## Contribuer

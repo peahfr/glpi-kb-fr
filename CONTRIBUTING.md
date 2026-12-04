@@ -21,7 +21,7 @@ python tools/kb.py new LIN "Le serveur ne répond plus en SSH après une mise à
 # → crée kb/08-linux/LIN-031-….md à partir du modèle
 ```
 
-Préfixes disponibles : `UTIL POSTE MSO IMP ADS ENTRA NET LIN DEB WEB BDD VIRT DOCK K8S CICD IAC SEC SUP AZ AWS GCP MW GLPI`.
+Préfixes disponibles : `UTIL POSTE MSO IMP ADS ENTRA NET FW LIN DEB WEB BDD VIRT DOCK K8S CICD IAC SEC SUP AZ AWS GCP MW GLPI`.
 
 Puis complétez la fiche en suivant le modèle (`templates/fiche.md`) :
 

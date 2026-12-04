@@ -71,6 +71,7 @@ DOMAINES: dict[str, tuple[str, str]] = {
     "GCP": ("21-gcp", "Google Cloud"),
     "MW": ("22-middleware", "Middleware, cache et messagerie"),
     "GLPI": ("23-glpi", "GLPI"),
+    "FW": ("24-pare-feu", "Pare-feu"),
 }
 
 NIVEAUX = {"N1", "N2", "N3"}
