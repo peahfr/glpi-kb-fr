@@ -12,7 +12,7 @@ maj: 2026-12
 
 ## Symptômes
 
-Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de résolution s'appuyant sur la base de connaissances, classification, recherche de tickets similaires) **sans envoyer les tickets à un fournisseur externe**.
+Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de résolution s'appuyant sur la base de connaissances, classification, recherche de tickets similaires) **sans envoyer les tickets à un fournisseur externe**. Ollama est la voie la plus simple ; pour un serveur de production (requêtes simultanées, clé d'API native), voir GLPI-010 (vLLM).
 
 ## Diagnostic
 

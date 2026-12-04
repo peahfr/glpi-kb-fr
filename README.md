@@ -2,7 +2,7 @@
 
 **Compatible avec** GLPI · Jira Service Management (Confluence) · ServiceNow · Zendesk · Freshservice · iTop — et tout outil via CSV, Markdown ou JSONL.
 
-**337 fiches de dépannage** pour le support N1, l'administration système et réseau (N2) et l'expertise cloud, DevOps et sécurité (N3), rédigées en français, structurées pour la recherche GLPI **et pour l'IA** (GLPI AI, RAG), importables en une commande.
+**338 fiches de dépannage** pour le support N1, l'administration système et réseau (N2) et l'expertise cloud, DevOps et sécurité (N3), rédigées en français, structurées pour la recherche GLPI **et pour l'IA** (GLPI AI, RAG), importables en une commande.
 
 > Une IA de support ne vaut que ce que vaut sa base de connaissances. Sans fiche pertinente, elle ne peut s'appuyer que sur la description du ticket. Ce dépôt existe pour combler ce vide.
 
@@ -32,8 +32,8 @@
 | Amazon Web Services | 0 | 12 | 4 | 16 |
 | Google Cloud | 0 | 4 | 1 | 5 |
 | Middleware (Redis, Varnish, HAProxy, Tomcat, Elasticsearch, Kafka) | 0 | 0 | 10 | 10 |
-| GLPI (dont GLPI AI avec une IA locale) | 0 | 8 | 1 | 9 |
-| **Total** | **48** | **184** | **105** | **337** |
+| GLPI (dont GLPI AI avec une IA locale : Ollama ou vLLM) | 0 | 8 | 2 | 10 |
+| **Total** | **48** | **184** | **106** | **338** |
 
 Et une [feuille de route](ROADMAP.md) de plus de 150 fiches à venir : la base est faite pour grandir.
 

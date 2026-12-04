@@ -8621,7 +8621,7 @@ inter.broker.listener.name=INTERNE
 <h2>Escalader si</h2>
 <p>Authentification SASL/ACL refusée : vérifier les comptes et ACL Kafka avec l'équipe qui administre le cluster.</p><p><strong>Références :</strong></p><ul><li>server.properties : listeners, advertised.listeners, listener.security.protocol.map</li></ul><hr><p><small><strong>Réf. :</strong> MW-010 · <strong>Niveau :</strong> N3 · <strong>Systèmes :</strong> Apache Kafka 3.x/4.x (KRaft) · <strong>Mise à jour :</strong> 2026-12<br><strong>Mots-clés :</strong> Kafka connexion, advertised.listeners, listeners, Connection to node -1 could not be established, bootstrap, KRaft, Docker Kafka, SASL<br>Fiche issue de <a href=""https://github.com/peahfr/glpi-kb-fr"">glpi-kb-fr</a> — licence CC BY-SA 4.0.</small></p>"
 "GLPI-001";"Brancher GLPI AI sur une IA locale (Ollama) hébergée en interne";"GLPI > GLPI AI";"N2";"0";"GLPI AI, Ollama, IA locale, LLM interne, embeddings, bge-m3, Ministral, Mistral, souveraineté, RGPD, plugin glpiai";"<h2>Symptômes</h2>
-<p>Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de résolution s'appuyant sur la base de connaissances, classification, recherche de tickets similaires) <strong>sans envoyer les tickets à un fournisseur externe</strong>.</p>
+<p>Vous voulez utiliser les fonctions IA de GLPI (résumé de ticket, pistes de résolution s'appuyant sur la base de connaissances, classification, recherche de tickets similaires) <strong>sans envoyer les tickets à un fournisseur externe</strong>. Ollama est la voie la plus simple ; pour un serveur de production (requêtes simultanées, clé d'API native), voir GLPI-010 (vLLM).</p>
 <h2>Diagnostic</h2>
 <p>Prérequis à vérifier :
 1. GLPI 11 ou 12 et le plugin <strong>GLPI AI</strong> (disponible avec un abonnement GLPI Network).
@@ -8832,3 +8832,87 @@ sudo -u www-data php bin/console db:check_schema_integrity   # contrôle faculta
 <p>Le client liste les outils MCP de GLPI et répond à une question du type « quels tickets prioritaires sont ouverts sur le groupe Réseau ? » avec des données réelles.</p>
 <h2>Escalader si</h2>
 <p>Besoin d'écriture (création/modification par l'IA) : valider le périmètre avec le responsable sécurité et commencer en lecture seule.</p><p><strong>Références :</strong></p><ul><li><a href=""https://help.glpi-project.org/faq/plugins/glpi-ai"">https://help.glpi-project.org/faq/plugins/glpi-ai</a></li></ul><hr><p><small><strong>Réf. :</strong> GLPI-009 · <strong>Niveau :</strong> N3 · <strong>Systèmes :</strong> GLPI 11/12, plugin GLPI AI 2.x · <strong>Mise à jour :</strong> 2026-12<br><strong>Mots-clés :</strong> MCP, Model Context Protocol, GLPI AI, serveur MCP, Claude Desktop, mcp-remote, App-Token, jeton utilisateur, agent IA<br>Fiche issue de <a href=""https://github.com/peahfr/glpi-kb-fr"">glpi-kb-fr</a> — licence CC BY-SA 4.0.</small></p>"
+"GLPI-010";"Brancher GLPI AI sur une IA locale avec vLLM (API compatible OpenAI)";"GLPI > GLPI AI";"N3";"0";"GLPI AI, vLLM, IA locale, API compatible OpenAI, Ministral, Mistral, bge-m3, embeddings, souveraineté, RGPD, UFW, Docker";"<h2>Symptômes</h2>
+<p>Vous voulez les fonctions IA de GLPI (résumé de ticket, pistes de résolution appuyées sur la base de connaissances, suggestion de catégorie et d'urgence, tickets similaires) <strong>sans qu'aucun ticket ne sorte du réseau interne</strong>, avec un serveur d'inférence de production : <strong>vLLM</strong> plutôt qu'Ollama (plusieurs requêtes simultanées, clé d'API native, API compatible OpenAI). Pour Ollama, voir GLPI-001.</p>
+<h2>Diagnostic</h2>
+<ol>
+<li><strong>GLPI</strong> 11 ou 12, plugin <strong>GLPI AI</strong> 2.x (abonnement GLPI Network). L'assistant du plugin propose un fournisseur <strong>auto-hébergé compatible OpenAI</strong> (clé d'API, URL de l'hôte, modèle, ID de modèle personnalisé). La documentation prévient que des incompatibilités partielles sont possibles selon l'infrastructure : <strong>validez sur une instance de recette</strong>.</li>
+<li><strong>Serveur IA</strong> Linux avec une carte NVIDIA de <strong>16 Go</strong> (ex. RTX 5060 Ti 16 Go) et le pilote propriétaire récent (<code>nvidia-smi</code> doit répondre). vLLM sert <strong>un modèle par processus</strong> : on lance deux services sur la même carte, chacun avec sa part de mémoire.</li>
+<li><strong>Modèles</strong> (Apache 2.0) :
+   - chat et rédaction : <code>mistralai/Ministral-3-8B-Instruct-2512</code> (Mistral AI, poids FP8 officiels, ~9 Go) ;
+   - recherche par le sens : <code>BAAI/bge-m3</code> (embeddings multilingues, ~2 Go).
+   - Le 14B officiel (FP8) demande environ 24 Go : il ne tient pas sur 16 Go. Sur une carte Blackwell, une version quantifiée NVFP4 (<code>RedHatAI/Ministral-3-14B-Instruct-2512-NVFP4</code>) est à tester en recette.</li>
+</ol>
+<h2>Causes probables</h2>
+<p>Échecs les plus fréquents : mémoire GPU insuffisante au démarrage du second service (somme des <code>--gpu-memory-utilization</code> &gt; 0,9), dépôt Hugging Face dont les conditions n'ont pas été acceptées, port exposé à tout le réseau, URL ou nom de modèle mal saisi dans le plugin.</p>
+<h2>Résolution</h2>
+<ol>
+<li><strong>Installer vLLM</strong> dans un environnement dédié :</li>
+</ol>
+<pre><code class=""language-bash"">sudo useradd -r -m -d /srv/vllm vllm
+sudo -u vllm bash -c 'cd /srv/vllm &amp;&amp; curl -LsSf https://astral.sh/uv/install.sh | sh'
+sudo -u vllm bash -c 'cd /srv/vllm &amp;&amp; ~/.local/bin/uv venv venv &amp;&amp; source venv/bin/activate &amp;&amp; ~/.local/bin/uv pip install -U vllm --torch-backend auto'
+</code></pre>
+<ol start=""2"">
+<li><strong>Secrets</strong> dans <code>/etc/vllm/vllm.env</code> (droits <code>600</code>, propriétaire <code>vllm</code>) :</li>
+</ol>
+<pre><code class=""language-ini"">VLLM_API_KEY=une-cle-longue-et-aleatoire     # openssl rand -hex 32
+HF_HOME=/srv/vllm/hf
+HF_TOKEN=hf_xxx                               # si le dépôt demande d'accepter ses conditions
+# HF_HUB_OFFLINE=1                            # à activer après le premier téléchargement
+</code></pre>
+<ol start=""3"">
+<li><strong>Service de chat</strong> <code>/etc/systemd/system/vllm-chat.service</code> :</li>
+</ol>
+<pre><code class=""language-ini"">[Unit]
+Description=vLLM - Ministral 3 8B (chat)
+After=network-online.target
+
+[Service]
+User=vllm
+EnvironmentFile=/etc/vllm/vllm.env
+ExecStart=/srv/vllm/venv/bin/vllm serve mistralai/Ministral-3-8B-Instruct-2512 \
+  --served-model-name ministral --host 0.0.0.0 --port 8000 \
+  --tokenizer_mode mistral --config_format mistral --load_format mistral \
+  --max-model-len 16384 --gpu-memory-utilization 0.75
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<ol start=""4"">
+<li><strong>Service d'embeddings</strong> <code>/etc/systemd/system/vllm-embed.service</code> : même modèle de fichier avec <code>After=vllm-chat.service</code>, et :</li>
+</ol>
+<pre><code class=""language-ini"">ExecStart=/srv/vllm/venv/bin/vllm serve BAAI/bge-m3 \
+  --served-model-name bge-m3 --host 0.0.0.0 --port 8001 \
+  --gpu-memory-utilization 0.15
+</code></pre>
+<pre><code class=""language-bash"">sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now vllm-chat vllm-embed
+journalctl -u vllm-chat -f        # attendre « Application startup complete »
+</code></pre>
+<p>Une fois les modèles téléchargés, décommentez <code>HF_HUB_OFFLINE=1</code> et redémarrez : le serveur ne contacte plus Internet.</p>
+<ol start=""5"">
+<li><strong>Restreindre l'accès</strong> au seul serveur GLPI (vLLM vérifie la clé, le pare-feu limite qui peut essayer) :</li>
+</ol>
+<pre><code class=""language-bash"">sudo ufw allow from 10.0.0.10 to any port 8000:8001 proto tcp   # IP du serveur GLPI
+sudo ufw enable
+</code></pre>
+<p><strong>Attention avec Docker</strong> : si vous lancez vLLM en conteneur (<code>vllm/vllm-openai</code>), les ports publiés avec <code>-p</code> <strong>contournent les règles UFW</strong>. Publiez-les sur l'adresse interne uniquement (<code>-p 10.0.0.20:8000:8000</code>) et filtrez dans la chaîne <code>DOCKER-USER</code>, ou utilisez l'installation systemd ci-dessus.</p>
+<ol start=""6"">
+<li><strong>Configurer le plugin</strong> dans GLPI (assistant GLPI AI) :
+   - fournisseur 1 « vLLM chat » : type auto-hébergé compatible OpenAI, URL <code>http://srv-ia.entreprise.local:8000</code> (selon la version, avec ou sans <code>/v1</code> : utilisez « Tester la connexion »), clé = <code>VLLM_API_KEY</code>, modèle personnalisé <code>ministral</code>, à définir par défaut ;
+   - fournisseur 2 « vLLM embeddings » : même type, port <code>8001</code>, modèle <code>bge-m3</code>, puis <strong>Embeddings › Moteur</strong> = ce fournisseur. Le modèle d'embeddings se choisit une fois pour toutes : en changer impose de réindexer. Si votre version ne propose pas les embeddings pour ce type de fournisseur, la recherche de tickets similaires fonctionne par mots-clés ;
+   - fonctionnalités : Résumer, Assistant de rédaction, Suggérer la catégorie, Suggérer l'urgence ; habilitations : commencer par « Seulement moi » ou un groupe pilote ;
+   - désactiver la tâche <code>updateModelsDevCatalog</code> si le serveur GLPI n'a pas d'accès HTTPS sortant.</li>
+<li><strong>Côté serveur GLPI</strong> (recommandations de la documentation du plugin) : <code>pm.max_children</code> relevé (ex. 40 selon la RAM), et pour nginx sur <code>/plugins/glpiai/</code> : <code>fastcgi_read_timeout 300s; fastcgi_buffering off; gzip off;</code>.</li>
+<li><strong>Importer la base de connaissances</strong> (GLPI-002) puis lancer l'indexation sémantique depuis le plugin.</li>
+</ol>
+<h2>Vérification</h2>
+<p>Depuis le serveur GLPI :</p>
+<pre><code class=""language-bash"">curl -s http://srv-ia.entreprise.local:8000/v1/models -H &quot;Authorization: Bearer $VLLM_API_KEY&quot;   # → &quot;ministral&quot;
+curl -s http://srv-ia.entreprise.local:8001/v1/models -H &quot;Authorization: Bearer $VLLM_API_KEY&quot;   # → &quot;bge-m3&quot;
+curl -s -o /dev/null -w '%{http_code}\n' http://srv-ia.entreprise.local:8000/v1/models          # sans clé → 401
+</code></pre>
+<p>Depuis un autre poste, les ports 8000 et 8001 ne répondent pas. Sur un ticket test, « Résumer » fonctionne et la suggestion cite un article de la base. Sur le serveur IA, <code>nvidia-smi</code> montre les deux processus vLLM (environ 12 Go et 2,4 Go réservés).</p>
+<h2>Escalader si</h2>
+<p>Le second service refuse de démarrer faute de mémoire : baisser <code>--max-model-len</code> (8192) ou <code>--gpu-memory-utilization</code> du chat (0,70). Réponses tronquées ou erreurs de format dans GLPI : vérifier les journaux (<code>journalctl -u vllm-chat</code>) et la version du plugin, la compatibilité OpenAI pouvant être partielle.</p><p><strong>Références :</strong></p><ul><li><a href=""https://help.glpi-project.org/doc-plugins/fr/plugins-glpi-network/glpi-ai"">https://help.glpi-project.org/doc-plugins/fr/plugins-glpi-network/glpi-ai</a></li><li><a href=""https://docs.vllm.ai"">https://docs.vllm.ai</a></li><li><a href=""https://recipes.vllm.ai/mistralai/Ministral-3-14B-Instruct-2512"">https://recipes.vllm.ai/mistralai/Ministral-3-14B-Instruct-2512</a></li><li><a href=""https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"">https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512</a></li></ul><hr><p><small><strong>Réf. :</strong> GLPI-010 · <strong>Niveau :</strong> N3 · <strong>Systèmes :</strong> GLPI 11/12, plugin GLPI AI 2.x, vLLM, Ubuntu 24.04 / Debian 13, NVIDIA 16 Go · <strong>Mise à jour :</strong> 2026-12<br><strong>Mots-clés :</strong> GLPI AI, vLLM, IA locale, API compatible OpenAI, Ministral, Mistral, bge-m3, embeddings, souveraineté, RGPD, UFW, Docker<br>Fiche issue de <a href=""https://github.com/peahfr/glpi-kb-fr"">glpi-kb-fr</a> — licence CC BY-SA 4.0.</small></p>"
